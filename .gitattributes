@@ -1,2 +1,4 @@
 # Supplied client artwork and fonts stay byte-identical on every platform.
 assets/brand-kits/cub-and-co/** -text
+# ARC Labs brand kit masters stay byte-identical too.
+brand-assets/arc-labs/** -text

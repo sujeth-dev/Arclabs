@@ -1,0 +1,97 @@
+{
+  "colour": {
+    "ink": {
+      "hex": "#17181A",
+      "cmyk_starting_point": [
+        12,
+        8,
+        0,
+        90
+      ],
+      "use": "Primary dark ground, all text on ivory, the mark on light grounds."
+    },
+    "ivory": {
+      "hex": "#F1EEE5",
+      "cmyk_starting_point": [
+        0,
+        1,
+        5,
+        5
+      ],
+      "use": "Primary light ground, text and the mark on ink."
+    },
+    "panel": {
+      "hex": "#E8E4D9",
+      "cmyk_starting_point": [
+        0,
+        2,
+        6,
+        9
+      ],
+      "use": "Raised surfaces on ivory: cards, merch fabric, quiet bands."
+    },
+    "rule": {
+      "hex": "#D5D1C6",
+      "cmyk_starting_point": [
+        0,
+        2,
+        7,
+        16
+      ],
+      "use": "Hairlines and dividers on ivory."
+    },
+    "ink-muted": {
+      "hex": "#8B8C90",
+      "cmyk_starting_point": [
+        3,
+        3,
+        0,
+        44
+      ],
+      "use": "Secondary text on ink, large sizes only."
+    },
+    "ink-faint": {
+      "hex": "#5B5C61",
+      "cmyk_starting_point": [
+        6,
+        5,
+        0,
+        62
+      ],
+      "use": "Hairlines and dividers on ink."
+    },
+    "ivory-muted": {
+      "hex": "#6E6C66",
+      "cmyk_starting_point": [
+        0,
+        2,
+        7,
+        57
+      ],
+      "use": "Secondary text and captions on ivory."
+    },
+    "ivory-faint": {
+      "hex": "#9A978E",
+      "cmyk_starting_point": [
+        0,
+        2,
+        8,
+        40
+      ],
+      "use": "Placeholder text and disabled states on ivory, never body copy."
+    }
+  },
+  "type": {
+    "display": "Inter Tight 800 (700 for the wordmark)",
+    "text": "Inter 400/500/600",
+    "hand": "Kalam 400, notes of 2 to 5 words only"
+  },
+  "motion": {
+    "ease": "cubic-bezier(.22,1,.36,1)",
+    "ease_draw": "cubic-bezier(.6,.05,.3,1)",
+    "quick_ms": 200,
+    "base_ms": 450,
+    "slow_ms": 800,
+    "draw_ms": 900
+  }
+}

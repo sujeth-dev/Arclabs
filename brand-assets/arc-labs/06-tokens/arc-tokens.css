@@ -1,0 +1,20 @@
+:root{
+  /* ARC Labs, ARC in Motion. Ink and ivory only, no accent colour. */
+  --arc-ink:#17181A;
+  --arc-ivory:#F1EEE5;
+  --arc-panel:#E8E4D9;
+  --arc-rule:#D5D1C6;
+  --arc-ink-muted:#8B8C90;
+  --arc-ink-faint:#5B5C61;
+  --arc-ivory-muted:#6E6C66;
+  --arc-ivory-faint:#9A978E;
+  --arc-font-display:"Inter Tight",Inter,system-ui,sans-serif;
+  --arc-font-text:Inter,system-ui,sans-serif;
+  --arc-font-hand:Kalam,"Segoe Print",cursive;
+  --arc-ease:cubic-bezier(.22,1,.36,1);
+  --arc-ease-draw:cubic-bezier(.6,.05,.3,1);
+  --arc-dur-quick:200ms;
+  --arc-dur-base:450ms;
+  --arc-dur-slow:800ms;
+  --arc-dur-draw:900ms;
+}
