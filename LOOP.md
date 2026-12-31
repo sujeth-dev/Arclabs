@@ -15,6 +15,10 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [ ] 11. Speed on the main pages: mobile performance 95 or higher, nothing jumping while loading
 - [ ] 12. Final full run of every check in `README.md`, then update `REDESIGN-PLAN.md`, `TODO.md` and `HANDOFF.md`
 
+## Review changes
+
+- [x] Header and footer: glass, one-sided, more of the ARC mark
+
 ## Needs owner
 
 - Release approval, client sign-off, form ID, analytics ID and Privacy page review (see `TODO.md`).

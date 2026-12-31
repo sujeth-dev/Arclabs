@@ -45,3 +45,4 @@ Choices not covered by the plan, and why.
 | D39 | Client media appears only on work pages, the photography service page and one showreel on Home. Other picture slots use ARC pattern cards; client tiles use the client's logo and pattern. | Requested by the owner on 31 December 2026. A test guards it. |
 | D40 | The patterns on the Melukote Cafe and Tesorio tiles are ARC rings and arches in the client's logo colours. | Neither client supplied a pattern. Nook 43 and Quarter Stories use their own. |
 | D41 | The system "reduce motion" setting is followed again. | Accessibility. Replaces D28. |
+| D42 | The header is a floating glass bar and the footer is one-sided, with a glass panel over the ARC rings. | Requested by the owner on 31 December 2026. |

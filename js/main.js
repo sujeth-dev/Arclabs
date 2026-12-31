@@ -40,6 +40,41 @@ const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 8);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+/* The point from the mark rests over the current page and hops to the link in use. */
+const links = document.querySelector("[data-nav-links]"), point = links.querySelector(".nav__dot");
+const home = links.querySelector("a[aria-current]");
+let at = null;
+const hop = (a) => {
+  if (a === at) return;
+  if (!a) { at = null; point.classList.remove("is-on"); return; }
+  const from = at, x = a.getBoundingClientRect(), box = links.getBoundingClientRect();
+  if (!from) { point.classList.remove("is-ready"); }
+  point.style.transform = `translateX(${x.left + x.width / 2 - box.left}px)`;
+  point.classList.add("is-on");
+  if (from && !reduced()) point.firstElementChild.animate([{ transform: "none" }, { transform: "translateY(-11px)", easing: "cubic-bezier(.5, 0, .8, .6)" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2, .5, .5, 1)" });
+  at = a;
+  requestAnimationFrame(() => point.classList.add("is-ready"));
+};
+const reset = () => { at = null; hop(home); };
+reset();
+document.fonts?.ready.then(reset);
+addEventListener("resize", reset);
+for (const a of links.querySelectorAll("ul:first-of-type > li > a")) {
+  a.addEventListener("pointerenter", () => hop(a));
+  a.addEventListener("focus", () => hop(a));
+}
+links.addEventListener("pointerleave", () => hop(home));
+links.addEventListener("focusout", (e) => { if (!links.contains(e.relatedTarget)) hop(home); });
+
+/* footer: the points settle on their rings; local time in Bengaluru */
+const rings = document.querySelector("[data-footer-rings]");
+onceInView(rings, () => rings.classList.add("is-in"));
+const clock = document.querySelector("[data-clock]"), hour = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+const tick = () => { clock.lastElementChild.textContent = hour.format(new Date()); };
+tick();
+clock.hidden = false;
+setInterval(tick, 20000);
+
 const flyBtn = document.querySelector("[data-fly]"), fly = document.getElementById("fly-services");
 const setFly = (open) => { flyBtn.setAttribute("aria-expanded", String(open)); fly.hidden = !open; };
 flyBtn.addEventListener("click", () => setFly(fly.hidden));

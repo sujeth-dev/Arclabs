@@ -57,9 +57,9 @@ const theme = `<button class="tool" type="button" data-theme-toggle aria-pressed
 const cur = (path, href) => (path === href ? ' aria-current="page"' : path.startsWith(href) ? ' aria-current="true"' : "");
 
 export const header = (path) => `<header class="nav">
-  <div class="wrap nav__in">
+  <div class="nav__in">
     ${lockup}
-    <nav class="nav__links" aria-label="Primary"><ul role="list">${NAV.map(([h, n]) => h === "/services/"
+    <nav class="nav__links" aria-label="Primary" data-nav-links><span class="nav__dot" aria-hidden="true"><i></i></span><ul role="list">${NAV.map(([h, n]) => h === "/services/"
       ? `<li class="fly"><a href="${h}"${cur(path, h)}>${n}</a><button class="fly__btn" type="button" aria-expanded="false" aria-controls="fly-services" data-fly><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Show all services</span></button><div class="fly__panel" id="fly-services" hidden>${pillars.map((p) => `<div><p>${p.name}</p><ul role="list">${p.services.map((s) => services.find((x) => x.slug === s)).map((s) => `<li><a href="${serviceHref(s)}">${esc(s.name)}</a></li>`).join("")}</ul></div>`).join("")}</div></li>`
       : `<li><a href="${h}"${cur(path, h)}>${n}</a></li>`).join("")}</ul></nav>
     <div class="nav__tools">${theme}<a class="btn btn--sm nav__cta" href="/contact/">Start a project</a><button class="btn btn--sm btn--ghost nav__menu" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button></div>
@@ -73,15 +73,21 @@ export const header = (path) => `<header class="nav">
   </div>
 </dialog>`;
 
+/* Rings from the mark, a point riding each one. The glass panel sits over them. */
+const footRings = [150, 270, 390, 510, 630].map((r, i) => `<circle cx="700" cy="700" r="${r}" fill="none" stroke="currentColor" stroke-width="34"/><g class="footer__orbit" style="--from:${[-60, 50, -72, 40, -58][i]}deg;--to:${[22, -38, 12, -52, -8][i]}deg"><circle cx="700" cy="${700 - r}" r="${[30, 38, 30, 44, 34][i]}"/></g>`).join("");
 export const footer = `<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
-      <div class="footer__sign"><svg viewBox="0 0 1730.36 420" role="img" aria-label="ARC Labs"><use href="/assets/brand/arc.svg#lockup"/></svg><p>Design. Build. Grow.</p><p class="muted">A creative, marketing and technology agency in Bengaluru.</p></div>
-      <nav aria-label="Footer"><ul role="list">${NAV.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join("")}</ul></nav>
-      <nav aria-label="Services"><ul role="list">${services.map((s) => `<li><a href="${serviceHref(s)}">${esc(s.name)}</a></li>`).join("")}</ul></nav>
-      <ul role="list"><li><a href="mailto:${contact.email}">${contact.email}</a></li><li><a href="tel:${contact.phoneE164}">+91&nbsp;80885&nbsp;06783</a></li><li>${out(contact.whatsapp, "WhatsApp", "")}</li></ul>
+      <svg class="footer__rings" viewBox="0 0 1400 700" fill="currentColor" aria-hidden="true" focusable="false" data-footer-rings>${footRings}</svg>
+      <nav class="footer__pages" aria-label="Footer"><ul role="list">${NAV.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join("")}</ul></nav>
+      <div class="footer__glass">
+        <p class="footer__line">A creative, marketing and technology agency in Bengaluru.</p>
+        <nav aria-label="Services"><ul role="list">${services.map((s) => `<li><a href="${serviceHref(s)}">${esc(s.name)}</a></li>`).join("")}</ul></nav>
+        <ul class="footer__direct" role="list"><li><a href="mailto:${contact.email}">${contact.email}</a></li><li><a href="tel:${contact.phoneE164}">+91&nbsp;80885&nbsp;06783</a></li><li>${out(contact.whatsapp, "WhatsApp", "")}</li></ul>
+      </div>
     </div>
-    <div class="footer__base"><span>© ARC Labs</span><a href="/privacy/">Privacy</a><button class="plain" type="button" data-consent-open hidden>Cookie settings</button><button class="plain" type="button" data-motion-toggle aria-pressed="false">Reduce motion</button></div>
+    <svg class="footer__sign" viewBox="50 56 1640 308" role="img" aria-label="ARC Labs"><use href="/assets/brand/arc.svg#lockup" width="1730.36" height="420"/></svg>
+    <div class="footer__base"><span>© ARC Labs</span><span data-clock hidden>Bengaluru <time></time></span><a href="/privacy/">Privacy</a><button class="plain" type="button" data-consent-open hidden>Cookie settings</button><button class="plain" type="button" data-motion-toggle aria-pressed="false">Reduce motion</button></div>
   </div>
 </footer>`;
 

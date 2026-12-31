@@ -2,6 +2,12 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Header and footer
+
+**Changed at the owner's request:** the header is now a floating glass bar, and the point from the ARC mark hops along an arc to the link in use. The services panel and the phone menu use the same glass. The footer puts large page links on one side, a glass panel over the ARC rings on the other, and the full-width mark below, with the local time in Bengaluru. The glass turns solid when a visitor asks for less transparency, and the point and rings stay still with reduced motion.
+
+**Validation:** reviewed at 1440, 768 and 390 pixels in both themes. `npm run check` passes (36 HTML files, 885 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit and script budget pass. Mobile Lighthouse on six pages: performance 97 to 100, all other scores 100, no layout shift.
+
 ## 2026-12-31 - Home refinements
 
 **Found and fixed:** on phones the "g" in "Design." ran into "Build."; the work heading left one word on its own line and claimed a result, so it now reads "Work you can walk into."; the "Ready for launch" label wrapped with a stray indent on tablets; the Creators Rush card left half the tablet width empty; the Tesorio logo touched the arch behind it; the closing pattern ran through the text and buttons on phones and tablets. The closing section, Tesorio tile and label fixes apply on every page that uses them.
