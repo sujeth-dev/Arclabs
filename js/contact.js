@@ -1,143 +1,92 @@
-/* ==========================================================================
-   contact.js — Home 06: grouped capability selections, prefill,
-   validation, Formspree (+ honeypot, optional Turnstile), success state.
-   ========================================================================== */
+/* Project, campaign and creator forms. Each checks itself, then sends through
+   Formspree, or opens the visitor's email app when no form ID is set. */
 import { config, contact } from "./config.js";
-import { elements, serviceElements } from "../data/content.js";
+import { capabilities, outcomes } from "../data/capabilities.js";
 import { onceInView } from "./arc.js";
 import { track } from "./analytics.js";
 
-const form = document.querySelector("[data-contact-form]");
-
-/* Individual capability selections are independent of Element interest. */
-function initNeeds() {
-  const boxes = [...form.querySelectorAll('input[name="need"]')];
-  const groups = [...form.querySelectorAll('.contact-needs__group')];
-  const update = () => groups.forEach(group => {
-    const n = group.querySelectorAll('input:checked').length;
-    group.querySelector('[data-need-count]').textContent = n ? n + ' selected' : 'Choose';
-  });
-  const params = new URLSearchParams(location.search);
-  const wanted = (params.get('need') || '').split(',').filter(s => elements.some(e => e.slug === s));
-  boxes.forEach(box => {
-    box.checked = wanted.includes(box.value);
-    if (box.checked) box.closest('details').open = true;
-    box.addEventListener('change', update);
-  });
-  const direction = params.get('element');
-  if (serviceElements.some(e => e.slug === direction)) form.elements.element.value = direction;
-  update();
+const SUBJECT = { project: "Project enquiry", brand: "Creators Rush campaign", creator: "Creators Rush creator" };
+const labelOf = (input) => input.closest("label")?.textContent.trim() || input.form.querySelector(`label[for="${input.id}"]`)?.firstChild.textContent.trim() || input.name;
+const fieldError = (input, text) => {
+  const err = document.getElementById(`${input.id}-err`);
+  err.textContent = text; err.hidden = !text;
+  if (text) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+};
+function check(input) {
+  const v = input.value.trim(), name = labelOf(input).toLowerCase();
+  if (input.required && !v) return `Please add ${/^(your|link|tell|main)/.test(name) ? name.replace(/^tell.*/, "a few words about it").replace(/^main/, "your main").replace(/^link/, "a link") : `your ${name}`}.`;
+  if (v && input.type === "email" && !input.checkValidity()) return "That email address looks incomplete.";
+  if (v && input.type === "url" && !input.checkValidity()) return "Please use a full link, starting with https://.";
+  if (v && input.type === "tel" && v.replace(/\D/g, "").length < 8) return "That phone number looks too short.";
+  return "";
 }
 
-/* ---------- validation ---------------------------------------------------- */
-const MESSAGES = { "f-name": "Please enter your name.", "f-email": "Please enter a valid email address." };
-function validate() {
-  let first = null;
-  for (const id of Object.keys(MESSAGES)) {
-    const input = form.querySelector(`#${id}`);
-    const err = form.querySelector(`#${id}-err`);
-    const ok = input.value.trim() !== "" && input.checkValidity();
-    input.setAttribute("aria-invalid", String(!ok));
-    err.hidden = ok;
-    err.textContent = ok ? "" : MESSAGES[id];
-    if (!ok && !first) first = input;
+for (const form of document.querySelectorAll("[data-form]")) {
+  const kind = form.dataset.form, status = form.querySelector("[data-form-status]"), btn = form.querySelector('[type="submit"]');
+  const inputs = [...form.querySelectorAll(".field input, .field textarea")], reach = inputs.filter((i) => /^(email|tel)$/.test(i.type));
+  form.noValidate = true;
+
+  if (kind === "project") {
+    const q = new URLSearchParams(location.search), about = form.querySelector("[data-form-about]");
+    const needs = (q.get("need") || "").split(",").map((s) => capabilities.find((c) => c.slug === s)).filter(Boolean);
+    const outcome = outcomes.find((o) => o.slug === q.get("element"));
+    const services = [...(q.get("service") || "").split(","), ...needs.map((c) => c.service)];
+    form.querySelectorAll('[name="service"]').forEach((b) => { b.checked = services.includes(b.value); });
+    const topics = [outcome?.name, ...needs.map((c) => c.name)].filter(Boolean);
+    if (topics.length) {
+      about.textContent = `You’re asking about: ${topics.join(", ")}.`; about.hidden = false;
+      form.append(Object.assign(document.createElement("input"), { type: "hidden", name: "about", value: topics.join(", ") }));
+    }
   }
-  if (first) first.focus();
-  return !first;
-}
 
-/* ---------- Turnstile (only when a site key is configured) ----------------- */
-function initTurnstile() {
   const box = form.querySelector("[data-turnstile]");
-  if (!config.turnstileSiteKey || !box) return;
-  onceInView(form, () => {
-    window.onArcTurnstile = () => window.turnstile.render(box, { sitekey: config.turnstileSiteKey, theme: "dark" });
-    const s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onArcTurnstile";
-    s.async = true; s.defer = true;
-    document.head.appendChild(s);
+  if (config.turnstileSiteKey) onceInView(form, () => {
+    const render = () => window.turnstile.render(box, { sitekey: config.turnstileSiteKey });
+    if (window.turnstile) return render();
+    addEventListener("turnstile-ready", render, { once: true });
+    if (window.onArcTurnstile) return;
+    window.onArcTurnstile = () => dispatchEvent(new Event("turnstile-ready"));
+    document.head.append(Object.assign(document.createElement("script"), { async: true, src: "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onArcTurnstile" }));
   }, { threshold: 0 });
-}
 
-/* ---------- submit ------------------------------------------------------- */
-function done() {
-  const doneEl = document.querySelector("[data-form-done]");
-  form.hidden = true;
-  doneEl.hidden = false;
-  doneEl.focus();
-}
+  const done = () => { const el = form.nextElementSibling; form.hidden = true; el.hidden = false; el.focus(); };
+  const mail = (data) => {
+    const picked = [...form.querySelectorAll('[name="service"]:checked')].map(labelOf).join(", ");
+    const lines = [...inputs.filter((i) => i.value.trim()).map((i) => `${labelOf(i)}: ${i.value.trim()}`), picked && `Services: ${picked}`, data.get("about") && `About: ${data.get("about")}`].filter(Boolean);
+    location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`${SUBJECT[kind]}: ${data.get("name")}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  };
 
-// A ready-to-send email: whatever the form already holds, blanks for the rest.
-function mailtoHref(data) {
-  const v = (k) => String(data.get(k) || "").trim();
-  const needs = data.getAll("need").map((s) => elements.find((e) => e.slug === s)?.name).filter(Boolean).join(", ");
-  const lines = [
-    "Hi ARC Labs,", "", "I'd like to talk about a project.", "",
-    `Name: ${v("name")}`, `Business: ${v("business")}`, `Email: ${v("email")}`, `Phone: ${v("phone")}`,
-    `Element: ${serviceElements.find(e => e.slug === v("element"))?.name || "Not sure yet"}`,
-    `Capabilities: ${needs}`, `Budget: ${v("budget")}`,
-    ...(v("message") ? ["", v("message")] : []),
-    "", "Thanks,",
-  ];
-  const subject = v("name") ? `Project enquiry: ${v("name")}` : "Project enquiry";
-  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-}
-function mailtoFallback(data) { location.href = mailtoHref(data); }
-
-/* ---------- Email in "Talk to us directly": opens mail with the form so far -- */
-function initDirectEmail() {
-  const a = document.querySelector("[data-mailto]");
-  if (!a) return;
-  const refresh = () => { a.href = mailtoHref(new FormData(form)); };
-  a.addEventListener("pointerdown", refresh);
-  a.addEventListener("focus", refresh);
-  a.addEventListener("click", refresh);
-}
-
-function initSubmit() {
-  const status = form.querySelector("[data-form-status]");
-  const btn = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     status.textContent = "";
-    if (!validate()) return;
+    inputs.forEach((i) => fieldError(i, check(i)));
+    if (reach.every((i) => !i.value.trim())) fieldError(reach[0], "Please add an email or a phone number, so we can reply.");
+    const bad = inputs.find((i) => i.getAttribute("aria-invalid") === "true");
+    if (bad) { bad.focus(); return; }
     const data = new FormData(form);
-    data.set("element_name", serviceElements.find(e => e.slug === data.get("element"))?.name || "");
-    data.set("capabilities", data.getAll("need").map(slug => elements.find(e => e.slug === slug)?.name).filter(Boolean).join(", "));
-    if (data.get("_gotcha")) { done(); return; }   // honeypot: quietly drop bots
+    if (data.get("_gotcha")) return done(); // a bot filled the hidden field
     if (!config.formspreeId) {
-      mailtoFallback(data);
-      status.textContent = "Your email app should open with your message ready to send.";
-      track("enquiry_sent", { method: "email", needs: data.getAll("need").join(","), element: data.get("element") || "" });
+      mail(data);
+      status.textContent = `Your email app should open with this filled in. If it doesn’t, write to ${contact.email}.`;
+      track("email_opened", { form: kind });
       return;
     }
+    data.set("_subject", `${SUBJECT[kind]}: ${data.get("name")}`);
     btn.disabled = true;
     status.textContent = "Sending…";
     try {
-      const res = await fetch(`https://formspree.io/f/${encodeURIComponent(config.formspreeId)}`, {
-        method: "POST", body: data, headers: { Accept: "application/json" },
-      });
+      const res = await fetch(`https://formspree.io/f/${encodeURIComponent(config.formspreeId)}`, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));
-      track("enquiry_sent", { method: "form", needs: data.getAll("need").join(","), element: data.get("element") || "" });
+      track("enquiry_sent", { form: kind });
       done();
     } catch {
-      status.textContent = `That didn't send. Please try again, or email ${contact.email}.`;
-      btn.disabled = false;
-    }
+      status.textContent = `That didn’t send. Please try again, or email ${contact.email}.`;
+      window.turnstile?.reset?.();
+    } finally { btn.disabled = false; }
   });
-  // Clear an error as soon as the field is fixed.
   form.addEventListener("input", (e) => {
-    const err = form.querySelector(`#${e.target.id}-err`);
-    if (err && !err.hidden && e.target.value.trim() && e.target.checkValidity()) {
-      err.hidden = true; e.target.setAttribute("aria-invalid", "false");
-    }
+    const t = e.target;
+    if (t.getAttribute("aria-invalid") === "true" && !check(t)) fieldError(t, "");
+    if (reach.includes(t) && t.value.trim() && !check(reach[0])) fieldError(reach[0], "");
   });
-}
-
-if (form) {
-  form.noValidate = true;
-  initNeeds();
-  initTurnstile();
-  initSubmit();
-  initDirectEmail();
 }

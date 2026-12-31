@@ -6,6 +6,21 @@
   "outputDirectory": ".",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/lab/index.html", "destination": "/work/", "permanent": true },
+    { "source": "/lab", "destination": "/work/", "permanent": true },
+    { "source": "/lab/", "destination": "/work/", "permanent": true },
+    { "source": "/lab/websites/index.html", "destination": "/work/digital-experiences/", "permanent": true },
+    { "source": "/lab/websites", "destination": "/work/digital-experiences/", "permanent": true },
+    { "source": "/lab/websites/", "destination": "/work/digital-experiences/", "permanent": true },
+    { "source": "/lab/logos/index.html", "destination": "/work/brand-identity/", "permanent": true },
+    { "source": "/lab/logos", "destination": "/work/brand-identity/", "permanent": true },
+    { "source": "/lab/logos/", "destination": "/work/brand-identity/", "permanent": true },
+    { "source": "/lab/brand-kits/index.html", "destination": "/work/brand-identity/", "permanent": true },
+    { "source": "/lab/brand-kits", "destination": "/work/brand-identity/", "permanent": true },
+    { "source": "/lab/brand-kits/", "destination": "/work/brand-identity/", "permanent": true },
+    { "source": "/lab/digital-growth/index.html", "destination": "/work/social-campaigns/", "permanent": true },
+    { "source": "/lab/digital-growth", "destination": "/work/social-campaigns/", "permanent": true },
+    { "source": "/lab/digital-growth/", "destination": "/work/social-campaigns/", "permanent": true },
     { "source": "/elements/index.html", "destination": "/services/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/:path*/index.html", "destination": "/:path*/", "permanent": true },
@@ -25,6 +40,7 @@
       ]
     },
     { "source": "/(assets|media)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/media/work/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] },
     { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/(css|js|data)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ]

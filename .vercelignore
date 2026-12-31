@@ -7,3 +7,5 @@ package-lock.json
 *.md
 .env*
 brand-assets
+*.pdf
+assets/cursors
