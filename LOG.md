@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Website project pages in each client's brand
+
+**Changed at the owner's request:** LMF, The Possah, Velmont Design, Zingara, Assetly, Fitness Garage, Aivora India and NUANSE Studio now follow the client pages: logo and pattern, name, one line, a link to the live site and up to three screens. The brief, approach, facts and deliverables text is gone. The patterns are drawn from each brand's own shapes; LMF uses its own. Headings use the closest open-licence typeface; LMF uses Unbounded, named on its brand board.
+
+**Found and fixed:** two phone screenshots, Aivora India and NUANSE Studio, were caught during an animation and are no longer shown, nor is a half-faded NUANSE desktop screenshot; the LMF page took 3.2 seconds to show its largest element on mobile, now 2.3 seconds.
+
+**Validation:** reviewed at 1440, 768 and 390 pixels in both themes. `npm run check` passes (763 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Mobile Lighthouse performance: 98 or 99 on all eight pages.
+
 ## 2026-12-31 - Client pages in each client's brand
 
 **Changed at the owner's request:** Tesorio, Nook 43, Quarter Stories and Melukote Cafe each have a page in their own brand: logo and pattern first, then name, one line, the Instagram name where confirmed, and six pictures or reels. The brief, approach and deliverables text is gone. Cream shows the brand by day and Ink by evening. Headings use Playfair Display for Tesorio and Fraunces for Nook 43, both under the SIL Open Font License.

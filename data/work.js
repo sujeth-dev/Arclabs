@@ -11,7 +11,7 @@
    cover   { still } or { film } plus alt, ratio (grid crop) and span (columns)
    grid    client page in the client's own brand: six pictures or reels, no case study
    handle  Instagram name, only when confirmed
-   story   website and platform projects: wide, pair, screens, words
+   screens website projects: one large screen, then a second screen beside a phone
 */
 
 export const collections = [
@@ -114,17 +114,12 @@ export const work = [
     description: "Brand guidelines and platform design for LMF, Leon Maestro de Fitness. A project in progress at ARC Labs, Bengaluru.",
     cover: { still: "lmf/home", alt: "Design for the LMF website home page" },
     hero: { still: "lmf/home", alt: "Design for the LMF website home page" },
-    brief: "LMF is building a coaching business that lives online. It needs one identity and one place where people can find a plan, sign up and train.",
-    approach: "We are designing the brand and the product side by side, so the type, colour and tone on the first page carry through to the training screens.",
-    story: [
-      { wide: { still: "lmf/board", alt: "LMF brand board showing logo, type and colour" } },
-      { pair: [
-        { still: "lmf/pattern-plate", alt: "LMF brand pattern: brushed steel plates with a red line" },
-        { still: "lmf/pattern-compass", alt: "LMF brand pattern: a slanted grid with rings, ticks and red bars" },
-      ], note: "Two patterns from the brand kit." },
-      { words: "This project is still being built. What you see here is design work, not a live website." },
+    screens: [
+      { still: "lmf/home", alt: "Design for the LMF home page: Forge your strength" },
+      { still: "lmf/board", alt: "LMF brand board with the lion badge, colours and lettering" },
+      { still: "lmf/home-mobile", alt: "Design for the LMF home page on a phone" },
     ],
-    deliverables: ["Brand guidelines", "Website and mobile interface design", "Platform planning"],
+    note: "Design work in progress, not a live website yet.",
     links: [], services: ["web-technology", "branding-creative-design"],
   },
   {
@@ -134,10 +129,12 @@ export const work = [
     scope: ["E-commerce", "Product storytelling", "Payments"],
     description: "E-commerce website for The Possah, a contemporary Indian fashion label. Work by ARC Labs, Bengaluru.",
     cover: { still: "the-possah/desktop-2", alt: "New arrivals on The Possah's online store" },
-    brief: "A contemporary Indian fashion label needed a store where products are discovered, not just listed.",
-    approach: "Shoppers browse by mood and occasion, so the store does too. Category navigation, product stories and a made-to-measure flow lead to a short checkout.",
+    screens: [
+      { still: "the-possah/desktop", alt: "The Possah home page in deep green: she wants what she wants" },
+      { still: "the-possah/desktop-2", alt: "New arrivals in The Possah store" },
+      { still: "the-possah/mobile", alt: "The Possah store on a phone" },
+    ],
     ground: "#1F3A2D",
-    deliverables: ["Online store design and build", "Category and product pages", "Made-to-measure flow", "Payments"],
     links: [{ label: "Visit thepossah.com", url: "https://thepossah.com" }], services: ["web-technology"],
   },
   {
@@ -147,10 +144,12 @@ export const work = [
     scope: ["Website design", "Portfolio structure", "Development"],
     description: "Portfolio-led website for Velmont Design, a turnkey commercial interiors company. Work by ARC Labs, Bengaluru.",
     cover: { still: "velmont/desktop", alt: "Velmont Design home page: Commercial interiors built to the highest standard" },
-    brief: "A turnkey interiors company working across workplace, healthcare and hospitality needed a site that shows its full scope before a client ever calls.",
-    approach: "The work comes first, then the scope, then one step to enquire. A quiet stone and charcoal palette and large type leave the talking to the photography.",
+    screens: [
+      { still: "velmont/desktop", alt: "Velmont Design home page: Commercial interiors built to the highest standard" },
+      { still: "velmont/desktop-2", alt: "The studio section of the Velmont Design website" },
+      { still: "velmont/mobile", alt: "The Velmont Design website on a phone" },
+    ],
     ground: "#23211f",
-    deliverables: ["Website design and build", "Project portfolio", "Enquiry path on every page"],
     links: [{ label: "Visit velmontdesign.com", url: "https://www.velmontdesign.com" }], services: ["web-technology"],
   },
   {
@@ -160,10 +159,12 @@ export const work = [
     scope: ["Website design", "Copy", "Ordering links"],
     description: "Restaurant website for Zingara, known for Mysore-style white biryani. Work by ARC Labs, Bengaluru.",
     cover: { still: "zingara/desktop", alt: "Zingara home page with a steaming pot of white biryani" },
-    brief: "A restaurant with a rare dish, Mysore-style white biryani, needed a site as distinctive as its food.",
-    approach: "The site leads with the dish and its history, then the menu. Ordering on Swiggy, Zomato or WhatsApp is always one tap away.",
+    screens: [
+      { still: "zingara/desktop", alt: "Zingara home page with a steaming pot of white biryani" },
+      { still: "zingara/desktop-2", alt: "The story section of the Zingara website" },
+      { still: "zingara/mobile", alt: "The Zingara website on a phone" },
+    ],
     ground: "#1C1A18",
-    deliverables: ["Website design and build", "Heritage-led copy", "Menu presentation", "Swiggy, Zomato and WhatsApp ordering"],
     links: [{ label: "Visit zingararestaurant.co.in", url: "https://www.zingararestaurant.co.in" }], services: ["web-technology"],
   },
   {
@@ -173,10 +174,12 @@ export const work = [
     scope: ["Website design", "Content structure", "Development"],
     description: "Website for Assetly, a business asset-leasing company. Work by ARC Labs, Bengaluru.",
     cover: { still: "assetly/desktop-2", alt: "Assetly page comparing leasing, loans and purchase" },
-    brief: "An asset-leasing company needed to explain a financial idea simply: get equipment without tying up capital.",
-    approach: "The benefit comes first and the process second. Lease, loan and purchase sit side by side, so the difference is visible before it is explained.",
+    screens: [
+      { still: "assetly/desktop", alt: "Assetly home page: The lighter balance sheet" },
+      { still: "assetly/desktop-2", alt: "Assetly page comparing leasing, loans and purchase" },
+      { still: "assetly/mobile", alt: "The Assetly website on a phone" },
+    ],
     ground: "#dcd8c4",
-    deliverables: ["Website design and build", "Plain-language content", "Comparison views", "Enquiry flow"],
     links: [{ label: "Visit assetly.lease", url: "https://assetly.lease" }], services: ["web-technology"],
   },
   {
@@ -186,10 +189,12 @@ export const work = [
     scope: ["Website design", "Trial booking", "Development"],
     description: "Website for Fitness Garage, a Bengaluru gym, with programs, plans and WhatsApp trial booking. Work by ARC Labs.",
     cover: { still: "fitness-garage/desktop", alt: "Fitness Garage Bengaluru home page with the gym floor in black and white" },
-    brief: "A Bengaluru gym needed its programs, memberships and enquiries in one place.",
-    approach: "People choose a gym quickly, on their phone. One page shows every program and plan, and books a free trial over WhatsApp.",
+    screens: [
+      { still: "fitness-garage/desktop", alt: "Fitness Garage home page with the gym floor in black and white" },
+      { still: "fitness-garage/desktop-2", alt: "The welcome section of the Fitness Garage website" },
+      { still: "fitness-garage/mobile", alt: "The Fitness Garage website on a phone" },
+    ],
     ground: "#0c0c0c",
-    deliverables: ["Website design and build", "Program and membership pages", "WhatsApp trial booking", "Google reviews"],
     links: [{ label: "Visit fitness-garage.in", url: "https://www.fitness-garage.in" }], services: ["web-technology"],
   },
   {
@@ -199,10 +204,11 @@ export const work = [
     scope: ["Website design", "Product catalogue", "Development"],
     description: "Website for Aivora India, a business and labelling solutions company. Work by ARC Labs, Bengaluru.",
     cover: { still: "aivora-india/desktop", alt: "Aivora India home page showing label printers" },
-    brief: "A business-solutions company needed to explain its offering clearly and make the next step easy.",
-    approach: "Buyers arrive knowing the job, not the model number. Products are grouped by use, with one clear message and one clear action on each page.",
+    screens: [
+      { still: "aivora-india/desktop", alt: "Aivora India home page showing label printers" },
+      { still: "aivora-india/desktop-2", alt: "Product categories on the Aivora India website" },
+    ],
     ground: "#12467D",
-    deliverables: ["Website design and build", "Product categories", "Enquiry path"],
     links: [{ label: "Visit aivoraindia.com", url: "https://www.aivoraindia.com" }], services: ["web-technology"],
   },
   {
@@ -212,10 +218,10 @@ export const work = [
     scope: ["Website design", "Audit flow", "Development"],
     description: "Website for NUANSE Studio, a Bangalore brand studio, with an eight-question brand audit. Work by ARC Labs.",
     cover: { still: "nuanse/desktop", alt: "NUANSE Studio home page: We design websites for businesses that refuse to be ordinary" },
-    brief: "A brand studio working across strategy, identity, websites, content and film needed one clear place to bring it all together.",
-    approach: "The work leads. Services and approach follow, and an eight-question brand audit turns interest into a conversation.",
+    screens: [
+      { still: "nuanse/desktop", alt: "NUANSE Studio home page: We design websites for businesses that refuse to be ordinary" },
+    ],
     ground: "#e4dccd",
-    deliverables: ["Website design and build", "Selected projects", "Brand audit flow"],
     links: [{ label: "Visit thenuanse.com", url: "https://thenuanse.com/" }], services: ["web-technology"],
   },
 ];

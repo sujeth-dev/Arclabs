@@ -46,4 +46,4 @@ Choices not covered by the plan, and why.
 | D40 | The patterns on the Melukote Cafe and Tesorio tiles are ARC rings and arches in the client's logo colours. | Neither client supplied a pattern. Nook 43 and Quarter Stories use their own. |
 | D41 | The system "reduce motion" setting is followed again. | Accessibility. Replaces D28. |
 | D42 | The header is a floating glass bar and the footer is one-sided, with a glass panel over the ARC rings. | Requested by the owner on 31 December 2026. |
-| D43 | Client pages use the client's own colours, lettering, pattern and logo, with six pictures in an Instagram-style grid and no case study text. Cream shows the brand by day, Ink by evening. The header takes the client's colours; the footer stays ARC Labs. | Requested by the owner on 31 December 2026. |
+| D43 | Client pages use the client's own colours, lettering, pattern and logo, with six pictures in an Instagram-style grid, or up to three screens for website projects, and no case study text. Cream shows the brand by day, Ink by evening. The header takes the client's colours; the footer stays ARC Labs. | Requested by the owner on 31 December 2026. |

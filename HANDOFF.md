@@ -23,7 +23,7 @@ npm run serve        # http://localhost:4321
 ## Rules the owner has set
 
 - Client photos, posters and films stay on work pages, the photography service page and the one Home showreel. Use a few chosen pieces, never repeats on a page.
-- Each client page is in the client's own brand: logo, colours, lettering, pattern, Instagram name and six pictures (`grid` in `data/work.js`). Keep the text to one line.
+- Each client page is in the client's own brand: logo, colours, lettering, pattern, then six pictures (`grid`) or up to three website screens (`screens`) from `data/work.js`. Keep the text to one line.
 - Everywhere else use the ARC cards in `scripts/site/cards.mjs`. The site should feel like ARC Labs first.
 - Ink and ivory only for ARC Labs. Colour comes from client work.
 - Few films. Cut-outs only for logos or inside a finished poster.

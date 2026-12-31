@@ -109,7 +109,25 @@ const clients = {
 };
 export const clientGround = { "melukote-cafe": "#5A2F16", tesorio: "#4A2113", "nook-43": "#8F4526", "quarter-stories": "#3A0A12" };
 export const clientCard = (slug) => clients[slug]?.();
-/* The same card, large, at the top of the client's own page. */
+/* Website clients: the logo over a pattern drawn from the brand's own shapes. */
+const motif = (body) => `<svg class="cc__art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body}</svg>`;
+const petal = `<path d="M0 -8C14 -26 14 -50 0 -70C-14 -50 -14 -26 0 -8Z"/>`;
+const anise = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="currentColor">${range(8).map((i) => `<g transform="rotate(${i * 45})">${petal}</g>`).join("")}</g>`;
+const gem = (x, y) => `<path d="M${x} ${y - 13}L${x + 10} ${y}L${x} ${y + 13}L${x - 10} ${y}Z" fill="currentColor"/>`;
+const site = (slug, ext, w, h, ground, color, pattern) => `<div class="cc cc--${slug}" style="--g:${ground};--c:${color}">${pattern}${logo(`/assets/clients/${slug}.${ext}`, w, h)}</div>`;
+const sites = {
+  lmf: () => site("lmf", "webp", 412, 400, "#0B0B0C", "#fff", pic("lmf/pattern-compass", { eager: true, cls: "cc__photo" })),
+  "the-possah": () => site("the-possah", "webp", 453, 77, "#1F3A2D", "#6F8A6C", motif(`${range(5).map((i) => `<rect x="${60 + i * 26}" y="${-60 + i * 26}" width="${1080 - i * 52}" height="${720 - i * 52}" fill="none" stroke="currentColor" stroke-width="1.5" opacity="${1 - i * 0.16}"/>`).join("")}${gem(600, 180)}${gem(600, 440)}`)),
+  velmont: () => site("velmont", "webp", 1000, 112, "#EDE8DF", "#CFC6B8", motif(range(13).map((i) => `<path d="M${i * 100} -10V610M-10 ${i * 100}H1210M${i * 100 - 50} -10V610" fill="none" stroke="currentColor" stroke-width="${i % 3 ? 1 : 2.5}"/>`).join(""))),
+  zingara: () => site("zingara", "webp", 545, 489, "#1C1A18", "#4A221D", motif(range(5).flatMap((r) => range(9).filter((c) => !(r === 2 && c === 4)).map((c) => anise(c * 160 - 40 + (r % 2) * 80, r * 140 + 20, 0.85))).join(""))),
+  assetly: () => site("assetly", "webp", 263, 267, "#20241A", "#39402D", motif(range(20).filter((i) => i < 7 || i > 12).map((i) => { const h = 90 + ((i * 7) % 11) * 38; return `<rect x="${i * 60 + 6}" y="${600 - h}" width="48" height="${h}" fill="currentColor"/>`; }).join(""))),
+  "fitness-garage": () => site("fitness-garage", "webp", 1000, 287, "#0C0C0C", "#2C2C2E", motif(range(9).map((i) => ring(600, 300, 90 + i * 74, i % 2 ? 26 : 8)).join(""))),
+  "aivora-india": () => site("aivora-india", "webp", 914, 262, "#0E2F57", "#2F7FC4", motif(range(120).map((i) => { const x = (i * 97) % 1200, y = (i * 53) % 600, d = Math.hypot(x - 600, y - 300) / 670; return d < 0.34 ? "" : `<rect x="${x}" y="${y}" width="${f(8 + d * 34)}" height="${f(8 + d * 34)}" fill="currentColor" opacity="${f(0.12 + d * 0.5)}"/>`; }).join(""))),
+  nuanse: () => site("nuanse", "png", 128, 184, "#F0E7D8", "#131F4B", motif(`<circle cx="600" cy="300" r="190" fill="currentColor"/>`)),
+};
+/* The client's logo and pattern, large, at the top of their own page. */
 export const brandCover = (slug) => slug === "quarter-stories"
   ? pic("quarter-stories/crest", { eager: true, cls: "brand__crest" })
-  : clientCard(slug).replace('loading="lazy" decoding="async"', 'fetchpriority="high"');
+  : (clients[slug] || sites[slug])().replace('loading="lazy" decoding="async"', 'fetchpriority="high"');
+/* The lettering closest to each brand; everyone else uses the ARC display font. */
+export const brandFont = { tesorio: "playfair-display-800", "nook-43": "fraunces-500", lmf: "unbounded-700", "the-possah": "playfair-display-500", velmont: "manrope-600", zingara: "cormorant-garamond-600", assetly: "dm-serif-display-400", "fitness-garage": "bebas-neue-400", "aivora-india": "space-grotesk-700", nuanse: "dm-serif-display-400" };

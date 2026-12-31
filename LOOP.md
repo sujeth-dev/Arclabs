@@ -7,7 +7,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [ ] 3. Creators Rush, including both forms
 - [ ] 4. Work page, filters and the four collections
 - [x] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
-- [ ] 6. The eight website project pages
+- [x] 6. The eight website project pages
 - [ ] 7. About, Contact, Privacy and 404
 - [ ] 8. Copy on every page: plain, short, specific, no repeated phrases, no claims we cannot prove
 - [ ] 9. Motion: smooth, purposeful, and still when reduced motion is on
@@ -20,13 +20,16 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 
 - [x] Header and footer: glass, one-sided, more of the ARC mark
 - [x] Client pages: full brand feel, name, logo, pattern, Instagram, a short grid, very little text
-- [ ] The eight website project pages: same treatment, each in its own brand (do with item 6)
+- [x] The eight website project pages: same treatment, each in its own brand
 
 ## Later: needs time or new files
 
 - Nook 43: larger exports of the three Instagram posts (`ig-lamps`, `ig-corner`, `ig-pincode` are only 440 pixels wide).
 - Melukote Cafe: a larger logo and the brand's own pattern and lettering, if they exist.
 - Tesorio: the brand's own pattern and lettering files, if they exist.
+- Aivora India: a new phone screenshot, and a home page screenshot between slides. The old phone one shows two slides overlapping.
+- NUANSE Studio: a new phone screenshot and a second desktop one, both taken after the text animation ends; a larger logo.
+- LMF, The Possah and Assetly: larger logo files. The LMF badge is cut from the brand board.
 
 ## Needs owner
 
