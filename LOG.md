@@ -2,6 +2,12 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Creators Rush and its forms
+
+**Found and fixed:** four boxes that may be left empty were not marked optional; a profile typed as `instagram.com/name` was refused, and `https://` is now added for the visitor; the steps put posting before approval; two brand form labels were unclear and now read "Who do you want to reach?" and "What are you promoting?"; the contact row sat slightly out of line; the three picture cards were taller than needed on phones. On wide screens the form heading now stays in view beside its form.
+
+**Validation:** reviewed at 1440, 768 and 390 pixels in both themes, with empty, error and completed forms. The creator form test now also covers a link typed without `https://`. No real enquiry was sent. `npm run check` passes (768 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Mobile Lighthouse: all six pages pass; Creators Rush performance 100. After the last change, card shape on phones, the site check, behaviour and page suites were run again.
+
 ## 2026-12-31 - Website project pages in each client's brand
 
 **Changed at the owner's request:** LMF, The Possah, Velmont Design, Zingara, Assetly, Fitness Garage, Aivora India and NUANSE Studio now follow the client pages: logo and pattern, name, one line, a link to the live site and up to three screens. The brief, approach, facts and deliverables text is gone. The patterns are drawn from each brand's own shapes; LMF uses its own. Headings use the closest open-licence typeface; LMF uses Unbounded, named on its brand board.

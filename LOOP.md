@@ -4,7 +4,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 
 - [x] 1. Home
 - [x] 2. Services and the six service pages
-- [ ] 3. Creators Rush, including both forms
+- [x] 3. Creators Rush, including both forms
 - [ ] 4. Work page, filters and the four collections
 - [x] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
 - [x] 6. The eight website project pages

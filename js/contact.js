@@ -12,11 +12,13 @@ const fieldError = (input, text) => {
   err.textContent = text; err.hidden = !text;
   if (text) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
 };
+/* "instagram.com/name" is a fine answer: add the https:// for them. */
+const fullLink = (v) => (/^[\w-]+(\.[\w-]+)+([/?#].*)?$/.test(v) ? `https://${v}` : v);
 function check(input) {
   const v = input.value.trim(), name = labelOf(input).toLowerCase();
   if (input.required && !v) return `Please add ${/^(your|link|tell|main)/.test(name) ? name.replace(/^tell.*/, "a few words about it").replace(/^main/, "your main").replace(/^link/, "a link") : `your ${name}`}.`;
   if (v && input.type === "email" && !input.checkValidity()) return "That email address looks incomplete.";
-  if (v && input.type === "url" && !input.checkValidity()) return "Please use a full link, starting with https://.";
+  if (v && input.type === "url" && !input.checkValidity() && fullLink(v) === v) return "That link looks incomplete. Try instagram.com/yourname.";
   if (v && input.type === "tel" && v.replace(/\D/g, "").length < 8) return "That phone number looks too short.";
   return "";
 }
@@ -59,7 +61,7 @@ for (const form of document.querySelectorAll("[data-form]")) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     status.textContent = "";
-    inputs.forEach((i) => fieldError(i, check(i)));
+    inputs.forEach((i) => { if (i.type === "url") i.value = fullLink(i.value.trim()); fieldError(i, check(i)); });
     if (reach.every((i) => !i.value.trim())) fieldError(reach[0], "Please add an email or a phone number, so we can reply.");
     const bad = inputs.find((i) => i.getAttribute("aria-invalid") === "true");
     if (bad) { bad.focus(); return; }

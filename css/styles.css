@@ -483,6 +483,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .markstory__art svg { width: 100%; height: auto; }
 .markstory p { margin-top: 24px; font-size: clamp(18px, 1.4vw, 21px); }
 .formgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px calc(var(--gap) * 3); align-items: start; }
+@media (min-width: 900px) { .formgrid > div:first-child { position: sticky; top: calc(var(--nav-h) + 32px); } }
 .formgrid > div:first-child > p { margin-top: 20px; max-width: 26em; }
 .direct a { display: block; padding-block: 18px; border-top: 1px solid var(--rule); }
 .direct a > span:first-child { display: block; color: var(--muted); font-size: 15px; }
@@ -492,10 +493,9 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .direct .muted a { display: inline; padding: 0; border: 0; }
 .form { display: grid; gap: 26px; }
 .form fieldset { border: 0; padding: 0; min-width: 0; }
-.form legend { font-weight: 600; margin-bottom: 14px; }
+.form legend { padding: 0; font-weight: 600; margin-bottom: 14px; }
 .form legend .muted, .field label .muted { font-weight: 400; }
-.pairfield .field { display: inline-block; vertical-align: top; width: calc(50% - 12px); }
-.pairfield .field + .field { margin-left: 20px; }
+.pairfield { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
 .field label { display: block; font-weight: 600; margin-bottom: 8px; }
 .field :is(input, textarea) { width: 100%; min-height: 54px; padding: 14px 16px; background: var(--surface); border: 1.5px solid var(--rule-strong); border-radius: 0; }
 .field textarea { resize: vertical; }
@@ -566,6 +566,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .hero__act .actions { flex-direction: row; }
   .hero__reel { height: 112vw; margin-top: 32px; }
   .tiles, .ways, .formats { grid-template-columns: minmax(0, 1fr); }
+  .formats .card { aspect-ratio: 1; }
   .tile, .tile:not([style*="--span:12;"], [style*="--span:4;"]) { grid-column: auto; }
   .tile .tile__media, .tile:not([style*="--span:12;"]) .tile__media { aspect-ratio: 5 / 4; }
   .outcomes { grid-template-columns: minmax(0, 1fr); }
@@ -585,8 +586,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .clients img { height: 44px; }
   .clients li:first-child img { height: 68px; }
   .clients li:last-child img { height: 20px; }
-  .pairfield .field { display: block; width: 100%; }
-  .pairfield .field + .field { margin: 18px 0 0; }
+  .pairfield { grid-template-columns: minmax(0, 1fr); }
   .subhead { flex-wrap: wrap; }
   .close { padding-bottom: 64vw; }
   .close__pattern { right: 0; bottom: -5vw; height: auto; width: 66vw; }
