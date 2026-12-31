@@ -8,7 +8,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [x] 4. Work page, filters and the four collections
 - [x] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
 - [x] 6. The eight website project pages
-- [ ] 7. About, Contact, Privacy and 404
+- [x] 7. About, Contact, Privacy and 404
 - [ ] 8. Copy on every page: plain, short, specific, no repeated phrases, no claims we cannot prove
 - [ ] 9. Motion: smooth, purposeful, and still when reduced motion is on
 - [ ] 10. Search: titles, descriptions, headings, internal links, structured data and share images

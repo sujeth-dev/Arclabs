@@ -19,7 +19,15 @@ function loadScript(src, attrs = {}) {
   document.head.appendChild(s);
 }
 
+/* Changing your mind stops Google Analytics on this page and clears its cookies. */
+function stopGA4() {
+  window[`ga-disable-${ga4Id}`] = true;
+  const parts = location.hostname.split("."), hosts = ["", ...parts.map((_, i) => `;domain=.${parts.slice(i).join(".")}`)];
+  for (const c of document.cookie.split("; ")) if (c.startsWith("_ga")) for (const d of hosts) document.cookie = `${c.split("=")[0]}=;path=/;max-age=0${d}`;
+}
+
 function loadGA4() {
+  window[`ga-disable-${ga4Id}`] = false;
   if (loaded || !ga4Id) return;
   loaded = true;
   window.dataLayer = window.dataLayer || [];
@@ -54,7 +62,7 @@ function banner() {
     const b = e.target.closest("[data-consent]");
     if (!b) return;
     store.set(KEY, b.dataset.consent);
-    if (b.dataset.consent === "granted") loadGA4();
+    if (b.dataset.consent === "granted") loadGA4(); else stopGA4();
     el.remove();
   });
   document.body.appendChild(el);

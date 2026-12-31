@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - About, Contact, Privacy and 404
+
+**Found and fixed:** the About heading split "growth-minded" across two lines on phones; on Contact the business box was not marked optional, the button only said "Send", one divider was short and the service choices took seven rows on phones, now five; Privacy did not mention the cookies Google Analytics sets when allowed; choosing "No thanks" after allowing analytics did not stop it on that page or clear its cookies, and now does; the 404 page has its own ARC drawing. Analytics is still off, because no ID is set.
+
+**Checks added:** a mocked test covers the analytics choice: nothing loads before consent, and a later refusal stops it and clears its cookies.
+
+**Validation:** reviewed at 1440, 768 and 390 pixels in both themes, and About at 320. `npm run check` passes (688 internal references). Behaviour 38/38. Page, width and theme combinations 240/240, after the first run caught the new heading overflowing at 320. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Mobile Lighthouse performance: Home 99, About 100, Contact 99, Privacy 100.
+
 ## 2026-12-31 - Work page, filters and collections
 
 **Found and fixed:** Digital Experiences printed the word "undefined" under all eight projects, left by the earlier website-page rebuild, and now shows each project's line; its faulty Aivora India and NUANSE phone screenshots are gone; when no project matched both filters on Work, the message sat below the screen and the page looked blank; the photography gallery went from 27 photographs to 13 and always ends on a full row, with two filters instead of three; reels no longer leave one alone on tablets; Svojas lists two links instead of five. Brand Identity had no faults and is unchanged.

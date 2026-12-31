@@ -7,7 +7,7 @@ import { logos } from "../../data/logos.js";
 import { films, stills } from "../../data/media.js";
 import { contact } from "../../js/config.js";
 import { esc, icon, arrow, out, btn, pic, loop, reel, media, chips, closing, crumbs } from "./parts.mjs";
-import { card, banner, brandCover, brandFont, clientCard, clientGround } from "./cards.mjs";
+import { card, banner, curve, brandCover, brandFont, clientCard, clientGround } from "./cards.mjs";
 
 const exhibits = (await readFile("scripts/site/brand-exhibits.html", "utf8")).replace(/\r\n/g, "\n");
 const logoMotion = (await readFile("scripts/site/logo-motion.svg", "utf8")).replace(/\r\n/g, "\n").trim();
@@ -303,7 +303,7 @@ const about = {
   path: "/about/", file: "about/index.html", name: "About", og: "about",
   title: "About ARC Labs | Creative, Marketing and Technology in Bengaluru",
   description: "ARC Labs is one Bengaluru team for brand, content, creators, marketing and technology, so you need fewer separate vendors. How we think and how we work.",
-  body: `<section class="top"><div class="wrap"><h1 class="xl">One team. Creative, technical and growth-minded.</h1></div></section>
+  body: `<section class="top"><div class="wrap"><h1 class="xl">One team. Creative, technical and <span class="nobr">growth-minded.</span></h1></div></section>
 ${banner("team")}
 <section class="section" id="approach" aria-labelledby="why-title"><div class="wrap svc"><h2 class="title" id="why-title">Why we exist.</h2><div class="prose"><p class="lead">Most businesses end up with a designer, a page manager, a photographer, an ads person and a developer who have never spoken to each other.</p><p>ARC Labs is all of them in one conversation. The person planning your launch knows what the website will say. The person filming your kitchen knows which shots the menu needs. You explain your business once.</p><p>We work mostly with cafes, restaurants, shops, gyms and growing companies in Bengaluru. We start with what the business needs next, and only then decide what to make.</p></div></div></section>
 <section class="section flip" aria-labelledby="mark-title"><div class="wrap markstory"><div class="markstory__art">${logoMotion.replace("<svg ", '<svg role="img" aria-label="The ARC mark: two points joined by an arc, with a third point resting on top" ').replace(/#F1EEE5/g, "currentColor")}</div><div><h2 class="l" id="mark-title">The mark is the method.</h2><p>Three points and one curve. The two at the base are Design and Build, and they hold everything up. The arc is the work that joins them. The point on top is Grow, the part that lifts off.</p></div></div></section>
@@ -325,12 +325,12 @@ const contactPage = {
   <p class="muted">Are you a creator? <a class="link" href="/creators-rush/#join">Join Creators Rush</a> instead.</p></div>
   <div><form class="form" data-form="project" action="mailto:${contact.email}" method="post">
   <p class="form__about" data-form-about hidden></p>
-  ${field("p-name", "Your name", { auto: "name", required: true })}${field("p-business", "Business or brand", { auto: "organization" })}
+  ${field("p-name", "Your name", { auto: "name", required: true })}${field("p-business", "Business or brand", { optional: true, auto: "organization" })}
   ${reach}${field("p-email", "Email", { type: "email", auto: "email" })}${field("p-phone", "Phone or WhatsApp", { type: "tel", auto: "tel", mode: "tel" })}</fieldset>
   <fieldset class="picks"><legend>What do you need? <span class="muted">Pick any, or none.</span></legend>${services.map((s) => `<label><input type="checkbox" name="service" value="${s.slug}"><span>${esc(s.name)}</span></label>`).join("")}</fieldset>
   ${field("p-message", "Tell us a little more", { area: true, required: true, hint: "What the business does, what you want, and any date we should know about." })}
   ${field("p-budget", "Budget", { optional: true, hint: "A rough range helps us suggest the right size of project." })}
-  ${formTail("p", "Send", "We use this only to reply to you.")}</form>${done("Thanks. We’ll be in touch.", "We read every message ourselves.")}</div></div></section>`,
+  ${formTail("p", "Send enquiry", "We use this only to reply to you.")}</form>${done("Thanks. We’ll be in touch.", "We read every message ourselves.")}</div></div></section>`,
 };
 
 /* ------------------------------------------------------------- Privacy */
@@ -343,14 +343,16 @@ const privacy = {
 <h2 class="title">What you send us</h2><p>When you use the project or campaign form, we receive what you type: your name, business, email or phone number, the services you pick, your budget if you give one, and your message. We use it to reply to you and to talk about your project.</p><p>When you join as a creator, we receive your name, contact details, platform, profile link, what you make, your area and any portfolio link. We use it to contact you about campaigns that may fit. We don’t publish the list. We ask before sharing your contact details with a brand.</p><p>Depending on how the site is set up, a form either opens your own email app or is delivered to our inbox by Formspree. A spam check from Cloudflare Turnstile may run when you submit.</p>
 <h2 class="title">Analytics</h2><p>If you allow it, we use Google Analytics to see which pages are visited and which parts of the site are used, such as opening a project or tapping WhatsApp. What you type in a form is never included. We don’t use it for advertising. If you decline, it isn’t loaded. You can change your choice with “Cookie settings” in the footer.</p>
 <h2 class="title">Films and links</h2><p>Photographs and films on this site are served by us. We don’t embed Instagram posts or other websites. Links to Instagram, WhatsApp and client websites open those services, and their own privacy policies apply there.</p>
-<h2 class="title">What your browser keeps</h2><ul><li>Your theme choice, Cream or Ink.</li><li>Your analytics choice, so we don’t ask again.</li></ul><p>These stay in your browser and are never sent to us. Your motion choice applies to the current page and isn’t saved.</p>
+<h2 class="title">What your browser keeps</h2><ul><li>Your theme choice, Cream or Ink.</li><li>Your analytics choice, so we don’t ask again.</li></ul><p>These stay in your browser and are never sent to us. If you allow analytics, Google Analytics also sets its own cookies. We remove them if you change your mind. Your motion choice applies to the current page and isn’t saved.</p>
 <h2 class="title">Keeping and deleting</h2><p>We keep enquiries and creator details for as long as we need them to respond and to work with you. Email us and we will delete what you sent.</p>
 <p class="caption">Last updated December 2026.</p></div></section>`,
 };
+/* The arc overshoots: it leaves one point, clears the ring it was meant for and lands past it. */
+const missed = `<svg class="nf__art" viewBox="0 0 600 330" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="${curve(60, 520, 270, 215)}" stroke-width="26" stroke-linecap="round"/><circle cx="385" cy="270" r="38" stroke-width="4" stroke-dasharray="9 10"/></g><g fill="currentColor"><circle cx="60" cy="270" r="46"/><circle cx="532" cy="270" r="46"/></g></svg>`;
 const notFound = {
   path: "/404", file: "404.html", name: "Not found", og: "home", noindex: true,
   title: "Page not found | ARC Labs", description: "This page does not exist. Go to the ARC Labs home page or see our work.",
-  body: `<section class="top nf"><div class="wrap"><h1 class="xl">This page didn’t land.</h1><p class="lead top__lead">The link may be old, or it may have a typo.</p><div class="actions">${btn("/", "Go home")}${btn("/work/", "See our work", true)}</div></div></section>`,
+  body: `<section class="top nf"><div class="wrap nf__in"><div><h1 class="xl">This page didn’t land.</h1><p class="lead top__lead">The link may be old, or it may have a typo.</p><div class="actions">${btn("/", "Go home")}${btn("/work/", "See our work", true)}</div></div>${missed}</div></section>`,
 };
 
 export const pages = [home, hub, social, photo, digital, brand, ...projectPages, servicesPage, ...servicePages, rush, about, contactPage, privacy, notFound];

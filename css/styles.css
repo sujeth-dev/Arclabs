@@ -490,7 +490,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .direct a > span:first-child { display: block; color: var(--muted); font-size: 15px; }
 .direct strong { word-spacing: .1em; font: 800 clamp(26px, 2.9vw, 46px)/1.1 var(--display); letter-spacing: -.025em; }
 .direct a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
-.direct p { padding-top: 24px; border-top: 1px solid var(--rule); }
+.formgrid > .direct:first-child > p { max-width: none; padding-top: 24px; border-top: 1px solid var(--rule); }
 .direct .muted a { display: inline; padding: 0; border: 0; }
 .form { display: grid; gap: 26px; }
 .form fieldset { border: 0; padding: 0; min-width: 0; }
@@ -519,6 +519,9 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .form__done:focus { outline: 0; }
 .nf { min-height: 60svh; }
 .nf .actions { margin-top: 36px; }
+.nf__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: center; }
+.nf__art { width: 100%; max-width: 480px; justify-self: end; }
+.nobr { white-space: nowrap; }
 
 /* --------------------------------------------------------- smaller screens */
 @media (max-width: 1099px) {
@@ -540,7 +543,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 }
 @media (max-width: 899px) {
   .head, .case__intro { flex-direction: column; align-items: flex-start; }
-  .expert, .rush__in, .earlier, .filmrow, .screenrow, .markstory, .formgrid, .svc { grid-template-columns: minmax(0, 1fr); }
+  .expert, .rush__in, .earlier, .filmrow, .screenrow, .markstory, .formgrid, .svc, .nf__in { grid-template-columns: minmax(0, 1fr); }
   .expert__stage { display: none; }
   .rush__media { max-width: 420px; }
   .close__pattern { right: -26%; height: 92%; }
@@ -597,6 +600,9 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .footer__base a { margin-right: auto; }
   .nav__in { padding-left: 12px; }
   .direct strong { font-size: clamp(24px, 7.2vw, 34px); }
+  .picks span { padding-inline: 13px; font-size: 14px; }
+  .xl:has(.nobr) { font-size: 12.2vw; }
+  .nf__art { justify-self: start; }
 }
 
 @media (max-width: 899px) { .tiles .tile.tile--record.tile--record .tile__media { aspect-ratio: var(--ratio); } }
