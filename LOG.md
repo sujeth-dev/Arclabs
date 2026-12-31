@@ -2,6 +2,16 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Motion
+
+**Reviewed:** every animation, transition and film on nine page types while scrolling, in three modes: normal, system reduced motion, and the footer switch. Nothing loops except the showreel, and layout shift was 0 in all of them.
+
+**Found and fixed:** the mark on About drew itself on page load, below the screen, and now draws when it is reached; the "Reduce motion" switch made that mark disappear, and it now stays visible; the switch missed small details such as the header shadow; for a visitor whose system asks for less motion, turning motion back on now restores the page's transitions as well as the films. The choice still applies to one page only, as decided in D30.
+
+**Check added:** with the switch on, a full scroll of About must run no animation and the mark must be visible.
+
+**Validation:** About reviewed at 1440 and 390 pixels during and after the drawing. `npm run check` passes (688 internal references). Behaviour 39/39. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Mobile Lighthouse performance: Home 99, About 100, Brand Identity 99.
+
 ## 2026-12-31 - Copy on every page
 
 **Reviewed:** all visible text on the 30 pages, including repeated phrases, numbers and claims. The counts on Brand Identity (thirteen colour pairs, ten marks, two systems) match what the page shows. Client taglines and main headings were left alone.

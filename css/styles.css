@@ -609,8 +609,13 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 
 /* ------------------------------------------------------------- motion */
 @media (prefers-reduced-transparency: reduce) { .nav__in::before, .fly__panel, .footer__glass, .menu { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html.motion { scroll-behavior: auto; } }
-:root[data-motion="reduced"] :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after { animation: none !important; transition: none !important; } html.motion { scroll-behavior: auto; } }
+:root[data-motion="reduced"] *, :root[data-motion="reduced"] *::before, :root[data-motion="reduced"] *::after { animation: none !important; transition: none !important; }
+/* The mark on About draws itself once it is on screen, and is simply there when motion is reduced. */
+.js.motion .markstory:not(.is-in) :is(.sk, .sk path, .cl) { animation-play-state: paused; }
+:root:not(.motion) .markstory .sk { opacity: .22; }
+:root:not(.motion) .markstory .sk path { stroke-dashoffset: 0; }
+:root:not(.motion) .markstory .cl { opacity: 1; }
 @media print { .nav, .footer, .close, .loop__btn { display: none; } }
 /* Keeps the crest clear of the header; the pattern fades in behind the glass. */
 @media (max-width: 899px) {

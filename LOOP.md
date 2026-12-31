@@ -10,7 +10,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [x] 6. The eight website project pages
 - [x] 7. About, Contact, Privacy and 404
 - [x] 8. Copy on every page: plain, short, specific, no repeated phrases, no claims we cannot prove
-- [ ] 9. Motion: smooth, purposeful, and still when reduced motion is on
+- [x] 9. Motion: smooth, purposeful, and still when reduced motion is on
 - [ ] 10. Search: titles, descriptions, headings, internal links, structured data and share images
 - [ ] 11. Speed on the main pages: mobile performance 95 or higher, nothing jumping while loading
 - [ ] 11a. Image and media audit, requested by the owner: look at every picture, poster, film and logo in use; list what to keep, replace or remove, taking off pages anything that is even slightly off; finish with a list of the new image sets needed. Files stay in the repository until the owner approves deleting them.

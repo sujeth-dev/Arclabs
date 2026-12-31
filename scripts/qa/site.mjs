@@ -50,6 +50,12 @@ await test("Cub & Co colourways work by click and arrow key", async (p) => {
   await p.keyboard.press("ArrowRight"); assert.equal(await s.nth(4).getAttribute("aria-pressed"), "true"); assert(await p.evaluate(() => { const r = [...document.querySelectorAll("[data-bk-reveal]")]; return r.length > 10; }));
 });
 await test("reels play on request with controls", async (p) => { await go(p, "/work/melukote-cafe/"); await p.locator("[data-reel]").first().click(); const v = p.locator(".reel video"); assert.equal(await v.count(), 1); assert(await v.evaluate((e) => e.controls && /dosa-reel\.mp4$/.test(e.src))); });
+await test("the Reduce motion switch stills everything and hides nothing", async (p) => {
+  await go(p, "/about/"); await p.evaluate(() => document.querySelector("[data-motion-toggle]").click());
+  assert.equal(await p.locator(".markstory .cl").evaluate((e) => getComputedStyle(e).opacity), "1");
+  const moving = await p.evaluate(async () => { const seen = []; for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); seen.push(...document.getAnimations().map((a) => a.animationName || a.transitionProperty || "script")); } return seen; });
+  assert.deepEqual(moving, []);
+}, { reducedMotion: "no-preference" });
 await test("loops stay still with reduced motion and offer Play", async (p) => { await go(p, "/"); assert.equal(await p.locator("video[src]").count(), 0); assert.equal((await p.locator(".reelwide [data-loop-toggle]").textContent()).trim(), "Play film"); });
 await test("the showreel loads only when it is near the screen", async (p) => { await go(p, "/"); await p.waitForTimeout(400); assert.equal(await p.locator("video[src]").count(), 0); await p.locator(".reelwide").scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector(".reelwide video").src); }, { reducedMotion: "no-preference" });
 for (const [from, to] of Object.entries({

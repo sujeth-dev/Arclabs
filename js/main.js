@@ -125,6 +125,7 @@ document.addEventListener("click", (e) => {
   track("reel_played", { reel: a.pathname.split("/").pop() });
 });
 
+/* Drawings that play once, when they are reached. */
 $$("[data-steps]").forEach((el) => onceInView(el, () => el.classList.add("is-in"), { threshold: 0.4 }));
 syncMotion();
 initAnalytics();
