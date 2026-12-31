@@ -1,4 +1,22 @@
-# TODO — needs your input
+# TODO: needs the owner
+
+## Before release
+
+| Item | What is needed |
+|---|---|
+| Release approval | Owner reviews the preview, then approves the merge to `main`. |
+| Client sign-off | Owner confirms client approvals and credits. Details are kept outside this repository. |
+| Form delivery | Formspree form ID, and a Turnstile key if wanted. Until then forms open the visitor's email app. |
+| Analytics | GA4 or Plausible ID. |
+| Privacy page | Owner review. |
+
+## Can follow
+
+- Official Instagram addresses for Nook 43 and Quarter Stories.
+- Creator content for Creators Rush and team photographs for About.
+- Approve removal of older images the site no longer uses.
+
+## Earlier list (October 2026, before the redesign)
 
 | # | Item | Blocking | What's needed |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 ﻿# ARC Labs - Current State and Direction
 
-Updated 29 October 2026.
+Updated 29 October 2026. The site structure below was replaced in December 2026; see `REDESIGN-PLAN.md`.
 
 ## Purpose and reference
 

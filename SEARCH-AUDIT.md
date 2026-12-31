@@ -16,7 +16,7 @@ Visible content, body markup, CSS, runtime JavaScript, assets and navigation rem
 
 ## Maintenance and validation
 
-`npm run seo` regenerates schema from static page metadata and `data/content.js`. It does not run in the browser or require a deployment build. `npm run qa:search` checks unique metadata, canonical/hreflang/OG agreement, XML syntax, sitemap membership, robots policy, static content, JSON-LD/source agreement, resolved entity references, service anchors, crawler-labelled HTTP responses, rendering assets, redirects, 404s and generator idempotence.
+`npm run build` regenerates schema from static page metadata and `data/`. It does not run in the browser or require a deployment build. `npm run qa:search` checks unique metadata, canonical/hreflang/OG agreement, XML syntax, sitemap membership, robots policy, static content, JSON-LD/source agreement, resolved entity references, service anchors, crawler-labelled HTTP responses, rendering assets, redirects, 404s and generator idempotence.
 
 `node scripts/qa/search.mjs --baseline=765edd4` additionally checks exact body/rendering-head equality, unchanged runtime assets, and pixel-identical full-page screenshots of all eight pages at 390 and 1440 pixels in both themes (32 baseline/new pairs). Screenshots use JavaScript disabled, reduced motion, loaded local media/fonts, and identical blocked third-party resources for determinism. The unchanged body, scripts and styles also establish preservation of the interactive presentation. Existing keyboard and accessibility checks cover running JavaScript.
 

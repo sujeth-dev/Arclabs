@@ -40,3 +40,8 @@ Choices not covered by the plan, and why.
 | D34 | The phone menu follows the page's colours (Ink by default) instead of always being Ink. | Requested: switching Ink/Cream inside an always-Ink menu showed no change and read as broken. |
 | D35 | The mark is drawn with `overflow: visible` (its `<symbol>`, every `<svg>` that uses it, and the share-image/icon generator). The logo path and `assets/logo-mark.svg` are unchanged. | Its round nodes touch the edge of the 6 6 194 136 viewBox, so browsers shaved them flat, most visibly in the header. |
 | D36 | Theme choice is stored as arc-theme and applied before paint on every page; Ink is the first-visit fallback. Motion remains page-local. | Requested 29 October 2026 after Cream reset during navigation. Storage failures are caught, and browser-back / cross-tab changes stay in sync. |
+| D37 | The Lab, Elements and Growth sections are replaced by Work, Services and Creators Rush. Old addresses redirect. | Redesign brief, December 2026. Earlier entries about those sections are superseded. |
+| D38 | Pages are generated locally from `data/` and committed. | One source for facts and navigation, still no hosting build. |
+| D39 | Client media appears only on work pages, the photography service page and one showreel on Home. Other picture slots use ARC pattern cards; client tiles use the client's logo and pattern. | Requested by the owner on 31 December 2026. A test guards it. |
+| D40 | The patterns on the Melukote Cafe and Tesorio tiles are ARC rings and arches in the client's logo colours. | Neither client supplied a pattern. Nook 43 and Quarter Stories use their own. |
+| D41 | The system "reduce motion" setting is followed again. | Accessibility. Replaces D28. |

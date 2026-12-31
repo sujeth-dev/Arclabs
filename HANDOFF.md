@@ -1,0 +1,49 @@
+# Handoff
+
+State on 31 December 2026. Branch: `redesign/arc-in-motion`. The redesign is complete and checked, and is not released. `main` still holds the previous site.
+
+## Read first
+
+1. `README.md`: structure, commands, repository workflow
+2. `REDESIGN-PLAN.md`: checklist, routes, design decisions
+3. `TODO.md`: what is waiting on the owner
+4. `DECISIONS.md` D37 onward, and the newest entry in `LOG.md`
+
+`PLAN.md` and `ARC-LABS-DIRECTION.md` describe the earlier site. Keep them as history.
+
+## Set up
+
+```bash
+npm ci
+npx playwright install chromium
+npm run build && npm run check
+npm run serve        # http://localhost:4321
+```
+
+## Rules the owner has set
+
+- Client photos, posters and films stay on work pages, the photography service page and the one Home showreel. Use a few chosen pieces, never repeats on a page.
+- Everywhere else use the ARC cards in `scripts/site/cards.mjs`. The site should feel like ARC Labs first.
+- Ink and ivory only for ARC Labs. Colour comes from client work.
+- Few films. Cut-outs only for logos or inside a finished poster.
+- No invented results, awards, reviews, staff or client claims.
+- Nothing internal in the repository: prices, contacts, private folders or approvals.
+- Commit messages: short, professional, about the product change only. No tool credits.
+- Do not merge to `main`, deploy or submit real enquiries without the owner's approval.
+
+## How to change things
+
+- Edit `data/` or `scripts/site/`, then `npm run build`. Do not edit generated `index.html` files.
+- `npm run media` only works on the owner's computer, where the original files are. Elsewhere, use the finished files in `media/work/`.
+- After any visual change, look at 1440, 768 and 390 pixels in both themes.
+- Run Lighthouse on its own; other work skews it.
+
+## Next steps
+
+1. Open the preview deployment for this branch and run `QA_BASE=<address> npm run qa:pages` and `npm run qa:site` locally.
+2. Make the owner's review changes.
+3. Add the form and analytics IDs in `js/config.js` when supplied, and test on a preview.
+4. Before release, bring in `main`. Expect conflicts in `LOG.md` and the old `lab/` pages: keep both log histories, and keep this branch for the pages.
+5. After approval: merge, run `npm run qa:search -- --live`, check share previews, and add the result to `LOG.md`.
+
+Rollback: promote the previous deployment in Vercel or revert the merge.

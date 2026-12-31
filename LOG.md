@@ -2,6 +2,20 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - ARC in Motion redesign
+
+**Built:** new Home, Work with four collections and twelve project pages, Services with six service pages, Creators Rush, About, Contact, Privacy and 404. Pages are generated from `data/` by `npm run build` and committed. Dark (Ink) and light (Cream) themes, silent films, filters, photo and logo viewers, project and creator forms.
+
+**Pictures:** client media now appears only on work pages, the photography service page and one showreel on Home. Service lists and heroes, Creators Rush and About use artwork drawn from the ARC mark. Client tiles use each client's logo and colours. All 27 share images were regenerated.
+
+**Removed:** `js/{growth,lab,lab-routing,services,elements}.js`, `data/content.js`, `scripts/media/{process,capture}.mjs` and the test suites `shell, content, growth, services, brand-kits, theme-seo, look, keyboard`. The new pages and checks replace them. Older images were left in place.
+
+**Fixed during review:** the home dome touched the buttons on small laptops and wide screens (now measured at seven widths); two Nook 43 pattern files were missing; brand pages showed another client's photo in the next-project band.
+
+**Validation:** `npm run check` passes (36 HTML files, 885 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. JavaScript is within budget on all pages. IndexNow safeguards 3/3. Mobile Lighthouse on six pages: performance 98 to 100; accessibility, best practices and SEO 100.
+
+**Limits:** not released. Live checks have not been run. Forms open the visitor's email app until an ID is set; sending was tested with a mock only. The Svojas store still answers 403 to the link checker.
+
 ## 2026-10-29 ? Search targeting and production discovery
 
 - Added maintained, page-specific titles and descriptions for brand, Bengaluru/Bangalore websites, branding and marketing searches. Kept the Growth project description branch-specific. Regenerated Open Graph, Twitter and JSON-LD together; page bodies, assets, CSS, navigation and runtime JavaScript are unchanged.

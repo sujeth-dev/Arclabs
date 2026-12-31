@@ -18,7 +18,7 @@ Track ARC alone separately because it is ambiguous. Monitor Banglore/Banglroe on
 
 ## Implemented in the repository
 
-- `scripts/search-config.mjs` holds the approved page-specific metadata. `npm run seo` updates titles, descriptions, Open Graph, Twitter and JSON-LD together. Growth retains its branch-specific description so collaboration wording stays accurate.
+- `scripts/search-config.mjs` holds the approved page-specific metadata. `npm run build` updates titles, descriptions, Open Graph, Twitter and JSON-LD together. Growth retains its branch-specific description so collaboration wording stays accurate.
 - The sitemap already lists the eight canonical pages. Existing lastmod dates remain accurate for this release. For future meaningful page changes, update only the affected URL dates, including pages whose metadata changed. Do not advance every date automatically on every deploy.
 - Public IndexNow ownership key at the origin root. It is intentionally public, not an account credential. No runtime dependency or browser network request was added.
 - `npm run indexnow -- --since=<commit-sha>` previews selected URLs. `--submit` explicitly sends them. Shared rendering changes notify all current pages; docs/QA-only changes notify none. Removed or moved routes require an explicit review and notification adjustment; the current selector covers the existing canonical page registry, not arbitrary deleted routes.
