@@ -70,7 +70,7 @@ const home = {
 <section class="clients" aria-label="Current clients"><div class="wrap"><p>Working with</p><ul role="list">${clientLogos.map(([f, n, s, w, h]) => `<li><a href="/work/${s}/"><img src="/assets/clients/${f}.webp" alt="${esc(n)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a></li>`).join("")}</ul></div></section>
 
 <section class="section flip" id="work" aria-labelledby="work-title"><span id="lab" class="anchor"></span><div class="wrap">
-  <div class="head"><h2 class="l" id="work-title">Work that gets<br>people through the door.</h2><p>${btn("/work/", "See all work", true)}</p></div>
+  <div class="head"><h2 class="l" id="work-title">Work you can<br>walk into.</h2><p>${btn("/work/", "See all work", true)}</p></div>
   <div class="tiles">
     ${["quarter-stories", "melukote-cafe", "tesorio", "nook-43"].map((s) => tile(bySlug(s))).join("\n    ")}
   </div>

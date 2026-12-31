@@ -2,6 +2,12 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Home refinements
+
+**Found and fixed:** on phones the "g" in "Design." ran into "Build."; the work heading left one word on its own line and claimed a result, so it now reads "Work you can walk into."; the "Ready for launch" label wrapped with a stray indent on tablets; the Creators Rush card left half the tablet width empty; the Tesorio logo touched the arch behind it; the closing pattern ran through the text and buttons on phones and tablets. The closing section, Tesorio tile and label fixes apply on every page that uses them.
+
+**Validation:** reviewed Home at 1440, 768 and 390 pixels in both themes. `npm run check` passes (36 HTML files, 885 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages.
+
 ## 2026-12-31 - ARC in Motion redesign
 
 **Built:** new Home, Work with four collections and twelve project pages, Services with six service pages, Creators Rush, About, Contact, Privacy and 404. Pages are generated from `data/` by `npm run build` and committed. Dark (Ink) and light (Cream) themes, silent films, filters, photo and logo viewers, project and creator forms.

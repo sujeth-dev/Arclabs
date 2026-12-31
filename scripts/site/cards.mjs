@@ -99,7 +99,7 @@ export const banner = (name) => `<div class="banner">${art(name, 1600, 620)}</di
 
 /* Client cards: their logo, their colours, their own pattern where they have one. */
 const rings = (n, step, from) => `<svg class="cc__art" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${range(n).map((i) => ring(450, 300, from + i * step, 9)).join("")}</svg>`;
-const ovens = `<svg class="cc__art" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${range(8).map((i) => { const r = 235 + i * 52; return `<path d="M${450 - r} 620V${440}A${r} ${r} 0 0 1 ${450 + r} 440V620" fill="none" stroke="currentColor" stroke-width="16"/>`; }).join("")}</svg>`;
+const ovens = `<svg class="cc__art" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${range(8).map((i) => { const r = 270 + i * 52; return `<path d="M${450 - r} 620V${400}A${r} ${r} 0 0 1 ${450 + r} 400V620" fill="none" stroke="currentColor" stroke-width="16"/>`; }).join("")}</svg>`;
 const logo = (src, w, h, cls = "") => `<img class="cc__logo ${cls}" src="${src}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
 const clients = {
   "melukote-cafe": () => `<div class="cc" style="--g:#EBD9B8;--c:#5A2F16">${rings(11, 40, 186)}${logo("/assets/clients/melukote.webp", 240, 240, "cc__logo--round")}</div>`,
