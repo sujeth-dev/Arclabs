@@ -1,18 +1,9 @@
 // Shared QA helpers (dev only).
 import { chromium } from "playwright";
 import { serve } from "../serve.mjs";
+import { pages } from "../site/pages.mjs";
 
-export const PAGES = [
-  { name: "home", path: "/" },
-  { name: "lab", path: "/lab/" },
-  { name: "websites", path: "/lab/websites/" },
-  { name: "logos", path: "/lab/logos/" },
-  { name: "brand-kits", path: "/lab/brand-kits/" },
-  { name: "growth", path: "/lab/digital-growth/" },
-  { name: "services", path: "/services/" },
-  { name: "privacy", path: "/privacy/" },
-  { name: "404", path: "/this-page-does-not-exist" },
-];
+export const PAGES = pages.map((p) => ({ name: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), path: p.noindex ? "/this-page-does-not-exist" : p.path, file: p.file }));
 export const WIDTHS = [390, 768, 1024, 1440];
 export const ALL_WIDTHS = [390, 480, 768, 1024, 1200, 1440];
 

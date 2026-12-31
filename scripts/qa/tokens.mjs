@@ -1,12 +1,14 @@
-// Fails if a custom property defined in css/styles.css is never used (var(--x) in CSS, HTML or JS).
+// Fails on unused CSS variables and on class names in the pages that no stylesheet or script knows.
 import { readFile, readdir } from "node:fs/promises";
-const css = await readFile("css/styles.css", "utf8");
-const defined = new Set([...css.matchAll(/(?:^|[;{\s])(--[\w-]+)\s*:/gm)].map((m) => m[1]));
-const sources = [css];
-for (const dir of [".", "lab", "elements", "privacy", "js", "data"]) {
-  for (const f of await readdir(dir)) if (/\.(html|js)$/.test(f)) sources.push(await readFile(`${dir}/${f}`, "utf8"));
-}
-const all = sources.join("\n");
-const unused = [...defined].filter((t) => !new RegExp(`var\\(\\s*${t}[\\s,)]|["'\`]${t}["'\`]`).test(all));
-if (unused.length) { console.log("Unused tokens:\n  " + unused.join("\n  ")); process.exit(1); }
-console.log(`tokens: ${defined.size} defined, all used`);
+import { pages } from "../site/pages.mjs";
+const css = await readFile("css/styles.css", "utf8"), ex = await readFile("css/exhibits.css", "utf8");
+const js = (await Promise.all((await readdir("js")).map((f) => readFile(`js/${f}`, "utf8")))).join("\n");
+const html = (await Promise.all(pages.map((p) => readFile(p.file, "utf8")))).join("\n");
+const vars = new Set([...css.matchAll(/[{;\s](--[\w-]+)\s*:/g)].map((m) => m[1]));
+const unused = [...vars].filter((v) => !(css + ex + js + html).includes(`var(${v}`));
+const classes = new Set([...html.matchAll(/ class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)));
+const lost = [...classes].filter((c) => c && !css.includes(`.${c}`) && !ex.includes(`.${c}`) && !js.includes(c));
+if (unused.length) console.log(`Unused variables: ${unused.join(", ")}`);
+if (lost.length) console.log(`Classes without a rule: ${lost.join(", ")}`);
+if (!unused.length) console.log(`tokens: ${vars.size} variables, all used`);
+process.exit(unused.length ? 1 : 0);

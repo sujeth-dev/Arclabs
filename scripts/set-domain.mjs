@@ -1,12 +1,10 @@
-// Rewrites the production origin everywhere it is hard-coded.
-// Usage: node scripts/set-domain.mjs https://arclabs.example
+// Moves the site to another address: config, robots.txt, then every page.
+// Usage: node scripts/set-domain.mjs https://your-domain
 import { readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 const next = (process.argv[2] || "").replace(/\/$/, "");
 if (!/^https:\/\/[\w.-]+$/.test(next)) { console.error("Usage: node scripts/set-domain.mjs https://your-domain"); process.exit(1); }
-const files = ["index.html", "lab/index.html", "elements/index.html", "404.html", "privacy/index.html", "sitemap.xml", "robots.txt", "js/config.js"];
-const current = (await readFile("js/config.js", "utf8")).match(/siteUrl: "([^"]+)"/)[1];
-for (const f of files) {
-  const s = await readFile(f, "utf8");
-  if (s.includes(current)) { await writeFile(f, s.split(current).join(next)); console.log(`updated ${f}`); }
-}
-console.log(`${current} → ${next}`);
+const now = (await readFile("js/config.js", "utf8")).match(/siteUrl: "([^"]+)"/)[1];
+for (const f of ["js/config.js", "robots.txt"]) await writeFile(f, (await readFile(f, "utf8")).split(now).join(next));
+execFileSync("node", ["scripts/site/build.mjs"], { stdio: "inherit" });
+console.log(`${now} to ${next}. Update the host redirects in vercel.json by hand.`);

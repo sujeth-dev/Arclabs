@@ -1,4 +1,4 @@
-// Lighthouse (mobile, default throttling) on /, /lab/, /services/.
+// Lighthouse (mobile, default throttling) on the main pages, or the paths given.
 import { mkdir, writeFile } from "node:fs/promises";
 import lighthouse from "lighthouse";
 import { launch } from "chrome-launcher";
@@ -9,11 +9,11 @@ const external = process.env.QA_BASE;
 const server = external ? null : await serve(4387);
 const base = external || "http://localhost:4387";
 const chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
-const output = process.env.QA_OUTPUT || "qa/final";
+const output = process.env.QA_OUTPUT || "qa/redesign";
 await mkdir(output, { recursive: true });
 const paths = process.argv.slice(2);
 let fail = 0;
-for (const path of (paths.length ? paths : ["/", "/lab/", "/services/"])) {
+for (const path of (paths.length ? paths : ["/", "/work/", "/work/tesorio/", "/services/", "/creators-rush/", "/contact/"])) {
   const { lhr } = await lighthouse(base + path, { port: chrome.port, output: "json", logLevel: "error" });
   const s = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, v.score === null ? null : Math.round(v.score * 100)]));
   const a = lhr.audits;

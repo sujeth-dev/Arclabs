@@ -1,36 +1,28 @@
-// axe-core (WCAG 2.0/2.1 A + AA + best practice) on every page, in Cream and Ink,
-// plus the interactive states: menu open, Lab File open, Element row open, form errors.
-import { mkdir, writeFile } from "node:fs/promises";
+// axe (WCAG 2.2 A and AA, plus best practice) on every page in both themes, and on open states.
 import AxeBuilder from "@axe-core/playwright";
 import { PAGES, start, forcePrefs } from "./lib.mjs";
-
 const { browser, base, stop } = await start(4390);
-const states = [
-  ...PAGES.map((p) => ({ name: p.name, path: p.path })),
-  { name: "home+dialog", path: "/#file-velmont", wait: 900 },
-  { name: "services+row", path: "/services/#redesigns", wait: 1600 },
-  { name: "home+form-errors", path: "/#contact", act: async (page) => { await page.locator('.form button[type="submit"]').click(); } },
-  { name: "lab+menu (390)", path: "/lab/", width: 390, act: async (page) => { await page.locator("[data-menu-open]").click(); } },
-];
-const results = []; let total = 0;
-for (const theme of ["cream", "ink"]) {
-  for (const s of states) {
-    const ctx = await browser.newContext({ viewport: { width: s.width || 1280, height: 900 }, });
-    // Motion off so axe sees settled pages; Cream/Ink set explicitly (Ink is the default).
-    await forcePrefs(ctx, { theme: theme === "ink" ? "dark" : "light", motion: "reduced" });
+const click = (s) => (p) => p.locator(s).first().click();
+const states = [...PAGES.map((p) => ({ path: p.path })),
+  { path: "/", note: "services list", act: click("[data-fly]") }, { path: "/", note: "menu", w: 390, act: click("[data-menu-open]") },
+  { path: "/work/?type=digital&sector=fitness", note: "filtered" }, { path: "/contact/", note: "form errors", act: click(".form [type=submit]") },
+  { path: "/creators-rush/", note: "phone", w: 390, act: click("#join [type=submit]") }, { path: "/services/#websites", note: "open item" },
+  { path: "/work/photography-film/", note: "photo viewer", act: click("[data-shot]") }, { path: "/work/melukote-cafe/", note: "reel", act: click("[data-reel]") }];
+const jobs = ["light", "dark"].flatMap((theme) => states.map((s) => ({ ...s, theme }))), total = jobs.length;
+let bad = 0;
+await Promise.all([1, 2, 3].map(async () => {
+  for (let s; (s = jobs.shift());) {
+    const ctx = await browser.newContext({ viewport: { width: s.w || 1280, height: 900 }, reducedMotion: "reduce" });
+    await forcePrefs(ctx, { theme: s.theme });
     const page = await ctx.newPage();
-    await page.goto(base + s.path, { waitUntil: "networkidle" });
+    await page.goto(base + s.path, { waitUntil: "load" });
     if (s.act) await s.act(page);
-    await page.waitForTimeout(s.wait || 300);
-    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
-    total += r.violations.length;
-    results.push({ theme, state: s.name, violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target.join(" ")).slice(0, 5), help: v.help })) });
-    console.log(`${r.violations.length ? "FAIL" : "ok  "} ${theme.padEnd(5)} ${s.name}${r.violations.map((v) => `\n       ${v.impact} ${v.id}: ${v.help} → ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`).join("")}`);
+    await page.waitForTimeout(250);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    for (const v of violations) { bad++; console.log(`${s.path} ${s.note || ""} ${s.theme}: ${v.id} (${v.impact}) ${v.nodes.slice(0, 4).map((n) => n.target.join(" ")).join(" ; ")} ${v.nodes[0].any[0]?.message || ""}`); }
     await ctx.close();
   }
-}
-await mkdir("qa/final", { recursive: true });
-await writeFile("qa/final/axe.json", JSON.stringify(results, null, 2));
+}));
 await stop();
-console.log(total ? `\n${total} violations` : "\naxe: zero violations");
-process.exit(total ? 1 : 0);
+console.log(bad ? `${bad} violations` : `axe: ${total} states, no violations`);
+process.exit(bad ? 1 : 0);

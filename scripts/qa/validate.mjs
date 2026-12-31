@@ -1,26 +1,17 @@
-// HTML validation for every page (html-validate, recommended rules).
+// HTML validation for every page, and proof that the committed pages match the data.
 import { HtmlValidate, formatterFactory } from "html-validate";
-const files = ["index.html", "lab/index.html", "lab/websites/index.html", "lab/logos/index.html", "lab/digital-growth/index.html", "lab/brand-kits/index.html", "elements/index.html", "services/index.html", "404.html", "privacy/index.html"];
+import { pages, moved } from "../site/pages.mjs";
 const hv = new HtmlValidate({
   extends: ["html-validate:recommended"],
   rules: {
-    "no-inline-style": "off",          // a few computed custom properties (--i, --ratio) are set inline
-    "long-title": "off",
-    "no-trailing-whitespace": "off",
-    "attribute-boolean-style": "off",
-    "void-style": "off",
-    "doctype-style": "off",             // lowercase doctype is valid HTML
-    "no-redundant-role": "off",         // role="list" restores list semantics in Safari when list-style is none
-    "prefer-native-element": ["error", { exclude: ["region", "list"] }],
-    "form-dup-name": ["error", { shared: ["checkbox"] }],  // the "need" checkbox group
+    "no-inline-style": "off", "long-title": "off", "no-trailing-whitespace": "off", "attribute-boolean-style": "off", "void-style": "off", "doctype-style": "off",
+    "no-redundant-role": "off", // role="list" keeps list semantics in Safari when bullets are off
+    "prefer-native-element": ["error", { exclude: ["region", "list", "group"] }],
+    "form-dup-name": ["error", { shared: ["checkbox"] }],
   },
 });
+const files = [...pages.map((p) => p.file), ...Object.keys(moved).map((p) => `${p.slice(1)}index.html`)], text = formatterFactory("text");
 let errors = 0;
-const text = formatterFactory("text");
-for (const f of files) {
-  const report = await hv.validateFile(f);
-  errors += report.errorCount;
-  if (!report.valid) console.log(text(report.results));
-  else console.log(`valid  ${f}`);
-}
+for (const f of files) { const r = await hv.validateFile(f); errors += r.errorCount; if (!r.valid) console.log(text(r.results)); }
+console.log(errors ? `${errors} errors` : `html: ${files.length} files valid`);
 process.exit(errors ? 1 : 0);

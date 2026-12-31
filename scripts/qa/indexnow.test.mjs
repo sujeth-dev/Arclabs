@@ -7,7 +7,7 @@ import {indexNowKey} from '../search-config.mjs';
 
 test('notify changed public pages, skip docs and cover shared rendering changes',()=>{
   assert.deepEqual(changedPages(['LOG.md','SEARCH-AUDIT.md','scripts/qa/search.mjs']),[]);
-  assert.deepEqual(changedPages(['lab/logos/index.html']).map(p=>p.path),['/lab/logos/']);
+  assert.deepEqual(changedPages(['work/brand-identity/index.html']).map(p=>p.path),['/work/brand-identity/']);
   assert.equal(changedPages(['css/styles.css']).length,pages.length);
   assert.equal(changedPages(['assets/og/home.png']).length,pages.length);
 });

@@ -14,6 +14,8 @@ const TYPES = {
   ".avif": "image/avif", ".ico": "image/x-icon", ".woff2": "font/woff2", ".mp4": "video/mp4", ".webm": "video/webm",
   ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json",
 };
+// The same moves as vercel.json, so old links can be tested locally.
+const MOVED = Object.fromEntries(JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8")).redirects.filter((r) => /^\/(lab|elements)/.test(r.source)).map((r) => [r.source.replace(/(\/index\.html|\/)$/, ""), r.destination]));
 const BLOCK = /^\/(node_modules|scripts|qa|\.git)(\/|$)/;
 
 async function resolve(urlPath) {
@@ -34,9 +36,8 @@ async function resolve(urlPath) {
 export function serve(port = PORT) {
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
-    if (/^\/elements(?:\/index\.html|\/)?$/.test(url.pathname)) {
-      res.writeHead(308, { Location: "/services/" + url.search }); return res.end();
-    }
+    const to = MOVED[url.pathname.replace(/(\/index\.html|\/)$/, "")];
+    if (to) { res.writeHead(308, { Location: to + url.search }); return res.end(); }
     if (url.pathname.endsWith('/index.html')) {
       res.writeHead(308, { Location: url.pathname.slice(0, -10) + url.search }); return res.end();
     }

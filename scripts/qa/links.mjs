@@ -1,46 +1,31 @@
-// Link check: every internal href/src resolves (200) and every #anchor exists;
-// external links are requested (HEAD, then GET) and reported.
+// Every internal link, file and #anchor resolves. Outside links are requested and reported.
+// Usage: node scripts/qa/links.mjs [--internal]
 import { readFile } from "node:fs/promises";
+import { pages } from "../site/pages.mjs";
 import { start } from "./lib.mjs";
-import { projects, elements } from "../../data/content.js";
-
-const files = { "/": "index.html", "/lab/": "lab/index.html", "/lab/websites/": "lab/websites/index.html", "/lab/logos/": "lab/logos/index.html", "/lab/digital-growth/": "lab/digital-growth/index.html", "/lab/brand-kits/": "lab/brand-kits/index.html", "/services/": "services/index.html", "/privacy/": "privacy/index.html", "/404": "404.html" };
-const { browser, base, stop } = await start(4388);
-const ids = {}; const internal = new Map(); const external = new Set();
-for (const [path, f] of Object.entries(files)) {
-  const html = await readFile(f, "utf8");
-  ids[path] = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
-  for (const m of html.matchAll(/(?:href|src|srcset|content)="([^"]+)"/g)) {
-    for (const raw of m[1].split(",").map((s) => s.trim().split(" ")[0])) {
-      if (m[0].startsWith("content=") && !/^(https?:|\/)/.test(raw)) continue;  // meta values, not links
-      if (!raw || raw.startsWith("mailto:") || raw.startsWith("tel:") || raw.startsWith("data:")) continue;
-      if (/^https?:/.test(raw)) { if (!raw.includes("arclabs.live")) external.add(raw); continue; }
-      if (raw.startsWith("/") || raw.startsWith("#")) internal.set(raw.startsWith("#") ? path + raw : raw, path);
-    }
+const { base, stop } = await start(4388);
+const ids = {}, inside = new Map(), outside = new Set();
+for (const p of pages) {
+  const h = await readFile(p.file, "utf8");
+  ids[p.path] = new Set([...h.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of h.matchAll(/ (href|src|srcset|data-src|data-src-tall)="([^"]+)"/g)) for (const raw of (m[1] === "srcset" ? m[2].split(",") : [m[2]]).map((s) => s.trim().split(" ")[0].replace(/&amp;/g, "&"))) {
+    if (/^(mailto|tel|data):/.test(raw)) continue;
+    if (/^https?:/.test(raw)) { if (!raw.includes("//arclabs.live")) outside.add(raw); continue; }
+    inside.set(raw.startsWith("#") ? p.path + raw : raw, p.path);
   }
+  for (const m of h.matchAll(/url\((\/[^)]+)\)/g)) inside.set(m[1], p.path);
 }
-// Links built by JS from data/content.js
-for (const p of projects) { internal.set(`/lab/#file-${p.slug}`, "data"); if (p.liveUrl) external.add(p.liveUrl); }
-for (const e of elements) internal.set(`/services/#${e.slug}`, "data");
-external.add("https://wa.me/918088506783");
-
+for (const f of ["css/styles.css", "css/exhibits.css"]) for (const m of (await readFile(f, "utf8")).matchAll(/url\("?(\/[^)"]+)"?\)/g)) inside.set(m[1], f);
 let bad = 0;
-for (const [link, from] of internal) {
-  const [path, hash] = link.split("#");
-  const url = (path || from).split("?")[0];
-  const res = await fetch(base + url, { redirect: "manual" });
-  let ok = res.status === 200 || (url === "/404" && res.status === 404);
-  if (ok && hash) ok = ids[url]?.has(hash) || /^file-/.test(hash) && projects.some((p) => `file-${p.slug}` === hash);
-  if (!ok) { bad++; console.log(`FAIL ${link} (from ${from}) → ${res.status}${hash ? " #" + hash : ""}`); }
+for (const [link, from] of inside) {
+  const [path, hash] = link.split("#"), url = path.split("?")[0];
+  const s = (await fetch(base + url, { method: "GET", redirect: "manual" })).status;
+  if (!(s === 200 || (url === "/404" && s === 404)) || (hash && !url.includes(".svg") && !ids[url]?.has(hash))) { bad++; console.log(`FAIL ${link} on ${from}: ${s}`); }
 }
-console.log(`internal: ${internal.size} checked, ${bad} broken`);
-const ext = [];
-for (const u of external) {
-  let status;
-  try { status = (await fetch(u, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(15000) })).status; if (status >= 400) status = (await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(15000) })).status; }
-  catch (e) { status = `unreachable (${e.cause?.code || e.name})`; }
-  ext.push([u, status]);
-  console.log(`${status === 200 ? "ok  " : "warn"} ${u} → ${status}`);
-}
+console.log(`internal: ${inside.size} checked, ${bad} broken`);
 await stop();
+if (!process.argv.includes("--internal")) await Promise.all([...outside].map(async (u) => {
+  const s = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "Mozilla/5.0" } }).then((r) => r.status, (e) => e.cause?.code || e.name);
+  console.log(`${s === 200 ? "ok  " : "look"} ${s} ${u}`);
+}));
 process.exit(bad ? 1 : 0);

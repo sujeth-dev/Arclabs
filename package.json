@@ -5,20 +5,19 @@
   "private": true,
   "scripts": {
     "serve": "node scripts/serve.mjs",
-    "check": "node scripts/qa/validate.mjs && node scripts/qa/shell.mjs && node scripts/qa/content.mjs && node scripts/qa/og.mjs && node scripts/qa/tokens.mjs",
+    "build": "node scripts/site/build.mjs",
+    "check": "node scripts/site/build.mjs --check && node scripts/qa/validate.mjs && node scripts/qa/meta.mjs && node scripts/qa/tokens.mjs && node scripts/qa/links.mjs --internal",
+    "qa:site": "node scripts/qa/site.mjs",
     "qa:pages": "node scripts/qa/pages.mjs",
-    "qa:keys": "node scripts/qa/keyboard.mjs",
     "qa:a11y": "node scripts/qa/a11y.mjs",
     "qa:lh": "node scripts/qa/lighthouse.mjs",
     "qa:links": "node scripts/qa/links.mjs",
     "qa:js": "node scripts/qa/js-budget.mjs",
     "qa:search": "node scripts/qa/search.mjs",
-    "seo": "node scripts/seo.mjs",
+    "qa:indexnow": "node --test scripts/qa/indexnow.test.mjs",
     "og": "node scripts/og.mjs",
-    "media:capture": "node scripts/media/capture.mjs",
-    "media:process": "node scripts/media/process.mjs",
-    "indexnow": "node scripts/indexnow.mjs",
-    "qa:indexnow": "node --test scripts/qa/indexnow.test.mjs"
+    "media": "node scripts/media/work.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
