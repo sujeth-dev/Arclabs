@@ -36,7 +36,7 @@ await test("work filters combine, share by address and survive Back", async (p) 
   for (const t of ["social", "photo", "digital", "brand"]) { const b = p.locator(`[data-type="${t}"]`); await b.click(); assert.equal(await n(), Number(await b.locator("span").textContent()), t); }
   await p.locator('[data-type="digital"]').focus(); await p.keyboard.press("Enter"); await p.selectOption("[data-sector-select]", "fitness"); assert.equal(await n(), 2); assert.equal(at(p), "/work/?type=digital&sector=fitness");
   await p.reload(); assert.equal(await n(), 2); await p.goBack(); assert.equal(at(p), "/work/?type=digital");
-  await p.locator('[data-type="photo"]').click(); await p.selectOption("[data-sector-select]", "b2b"); assert(await p.locator("[data-empty]").isVisible()); await p.locator("[data-clear]").click(); assert.equal(await n(), all);
+  await p.locator('[data-type="photo"]').click(); await p.selectOption("[data-sector-select]", "b2b"); assert(await p.locator("[data-empty]").isVisible()); assert(await p.locator("[data-empty]").evaluate((e) => e.getBoundingClientRect().top < innerHeight), "the message is on screen"); await p.locator("[data-clear]").click(); assert.equal(await n(), all);
 });
 await test("sector links on Home open filtered work", async (p) => { await go(p, "/"); await p.locator('.sectors a[href*="fitness"]').click(); await p.waitForURL("**/work/?sector=fitness"); assert.equal(await p.locator("[data-tiles] .tile:visible").count(), 2); });
 await test("photo viewer: open, arrow keys, close, focus returns", async (p) => {

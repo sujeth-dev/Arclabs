@@ -169,7 +169,7 @@ const socialReels = [
 ];
 const socialPosts = [["tesorio/post-garden", "Tesorio post: Pull up a chair, showing the garden tables"], ["quarter-stories/poster-2027", "New Year poster for Quarter Stories"], ["nook-43/ig-corner", "Nook 43 post: It started with a corner"], ["tesorio/poster-cupcake", "Christmas poster for Tesorio: a cupcake with a gift tag"], ["nook-43/poster-latte", "Nook 43 poster: a latte"], ["tesorio/post-oven", "Tesorio post: Brick by brick, showing the domed oven"], ["tesorio/poster-goat", "Pizza poster for Tesorio in yellow and red"], ["quarter-stories/poster-ribbon", "Christmas poster for Quarter Stories: a gold ribbon tree"]];
 const earlier = {
-  svojas: { text: "Jewellery needs to be seen up close, then worn and styled. We planned the content around the pieces and the occasions people buy for, with a path from the post to the store.", links: [["Svojas on Instagram", "https://www.instagram.com/svojas.co/"], ["Visit the store", "https://www.svojasshop.in/"], ["Star drop earrings post", "https://www.instagram.com/p/DcwOC1VHWZV/"], ["Wooden bangles post", "https://www.instagram.com/p/DdG6EGZmhNI/"], ["Layered necklaces post", "https://www.instagram.com/p/DdJ_PBvgWX4/"]] },
+  svojas: { text: "Jewellery needs to be seen up close, then worn and styled. We planned the content around the pieces and the occasions people buy for, with a path from the post to the store.", links: [["Svojas on Instagram", "https://www.instagram.com/svojas.co/"], ["Visit the store", "https://www.svojasshop.in/"]] },
   "iconic-bengaluru": { text: "A content collaboration with a Bengaluru discovery page, featuring local places, food and city life.", links: [["Iconic Bengaluru on Instagram", "https://www.instagram.com/iconicbengaluru/"]] },
   "the-shallot-kitchen": { text: "A collaboration on food content with The Shallot Kitchen, a Bengaluru restaurant.", links: [["The Shallot Kitchen on Instagram", "https://www.instagram.com/the_shallot_kitchen/"]] },
 };
@@ -191,14 +191,12 @@ ${records.filter((r) => r.types.includes("social")).map((r) => `<article class="
 ${closing()}`,
 };
 
+/* Sixteen cells, so the grid always ends on a full row: a wide photo takes two. */
 const shots = [
-  ["food menu", "tesorio/pepperoni", "Pepperoni pizza on a wooden board, Tesorio"], ["food", "melukote/cone-dosa", "Cone dosa on a banana leaf, Melukote Cafe"], ["interior", "nook-43/long-table", "The long room at Nook 43 at night"], ["food menu", "tesorio/berry-mint", "Berry drink with mint, Tesorio"],
-  ["food menu", "tesorio/coffee", "Patterned cappuccino, Tesorio"], ["interior", "nook-43/mural", "Mosaic mural, Nook 43"], ["food", "melukote/leaf-meal", "Banana leaf meal, Melukote Cafe"], ["food menu", "tesorio/burrata", "Burrata salad in the garden, Tesorio"],
-  ["interior", "quarter-stories/whiskypedia", "The bar at Quarter Stories"], ["food menu", "tesorio/brownie", "Brownie and ice cream, Tesorio"], ["food menu", "nook-43/croissant", "Benne masala croissant, Nook 43"], ["food menu", "tesorio/kiwi", "Kiwi cooler in the garden, Tesorio"],
-  ["interior", "nook-43/bar-lamps", "Bar and lamps, Nook 43"], ["food menu", "tesorio/mushroom", "Mushroom pizza, Tesorio"], ["food", "melukote/gobi", "Fried starter on a leaf plate, Melukote Cafe"], ["food menu", "tesorio/cheesecake", "Cheesecake with berry sauce, Tesorio"],
-  ["food menu", "nook-43/tres-leches", "Rose milk tres leches, Nook 43"], ["food menu", "tesorio/cannelloni", "Baked cannelloni, Tesorio"], ["food", "quarter-stories/spread", "A full table at Quarter Stories"], ["food menu", "tesorio/iced-tea", "Iced tea with lemon, Tesorio"],
-  ["food menu", "tesorio/skewers", "Grilled skewers, Tesorio"], ["food", "nook-43/latte-cream", "Latte with coffee beans, Nook 43"], ["food menu", "tesorio/cucumber", "Green cooler with a spiced rim, Tesorio"], ["food menu", "melukote/coffee-cup", "Filter coffee, Melukote Cafe"],
-  ["food menu", "tesorio/cream-tart", "Cream dessert on a golden sauce, Tesorio"], ["food menu", "tesorio/bruschetta", "Bruschetta with two dips, Tesorio"], ["food menu", "tesorio/rose-latte", "Latte art and coffee beans, Tesorio"],
+  ["food", "tesorio/pepperoni", "Pepperoni pizza on a wooden board, Tesorio"], ["food", "melukote/cone-dosa", "Cone dosa on a banana leaf, Melukote Cafe"], ["interior", "nook-43/long-table", "The long room at Nook 43 at night"], ["food", "tesorio/berry-mint", "Berry drink with mint, Tesorio"],
+  ["interior", "nook-43/mural", "Mosaic mural, Nook 43"], ["food", "tesorio/burrata", "Burrata salad in the garden, Tesorio"], ["interior", "quarter-stories/whiskypedia", "The bar at Quarter Stories"], ["food", "melukote/leaf-meal", "Banana leaf meal, Melukote Cafe"],
+  ["food", "nook-43/croissant", "Benne masala croissant, Nook 43"], ["food", "melukote/coffee-cup", "Filter coffee, Melukote Cafe"], ["food", "nook-43/tres-leches", "Rose milk tres leches, Nook 43"], ["interior", "nook-43/bar-lamps", "Bar and lamps, Nook 43"],
+  ["food", "tesorio/cheesecake", "Cheesecake with berry sauce, Tesorio"],
 ];
 const photo = {
   path: "/work/photography-film/", file: "work/photography-film/index.html", name: "Photography & Film", og: "photography-film", parent: "/work/", collection: true, scripts: ["gallery"],
@@ -206,7 +204,7 @@ const photo = {
   description: "Food and drink photography, menu shoots, interiors, campaign films and reels by ARC Labs in Bengaluru. Shot on location for cafes, bars and restaurants.",
   body: `${colTop("photo", "Shot where it happens.", "Food, spaces and films, made on location in Bengaluru.")}
 <section class="section section--first" aria-label="Gallery"><div class="wrap">${collectionNav("photo")}
-  <div class="filters" data-gallery-filters hidden><div role="group" aria-label="Filter photographs"><button type="button" data-kind="" aria-pressed="true">All</button><button type="button" data-kind="food" aria-pressed="false">Food &amp; drink</button><button type="button" data-kind="menu" aria-pressed="false">Menu &amp; catalogue</button><button type="button" data-kind="interior" aria-pressed="false">Interiors</button></div></div>
+  <div class="filters" data-gallery-filters hidden><div role="group" aria-label="Filter photographs"><button type="button" data-kind="" aria-pressed="true">All</button><button type="button" data-kind="food" aria-pressed="false">Food &amp; drink</button><button type="button" data-kind="interior" aria-pressed="false">Interiors</button></div></div>
   <div class="gallery" data-gallery>${shots.map(([k, s, a]) => `<a class="shot${stills[s].w > stills[s].h ? " shot--wide" : ""}" href="/media/work/${s}-${stills[s].widths.at(-1)}.webp" data-kinds="${k}" data-shot>${pic(s, { alt: a, sizes: "(min-width:1100px) 25vw, (min-width:600px) 33vw, 50vw" })}</a>`).join("")}</div>
 </div></section>
 <span id="reels" class="anchor"></span><section class="section flip" id="films" aria-labelledby="films-title"><div class="wrap"><h2 class="l" id="films-title">Campaign films.</h2><div class="filmrow">${reel({ film: "tesorio/bocca", title: "The table, Tesorio", alt: "Film: a table at Tesorio fills with pasta and pizza" })}<div class="reels" style="--n:2">${reel({ film: "melukote/leaf-reel", title: "The leaf meal, Melukote Cafe", alt: "Reel: a banana leaf meal being served and eaten" })}${reel({ film: "nook-43/table-reel", title: "The table fills up, Nook 43", alt: "Reel: plates and drinks appear on a cafe table" })}</div></div><p class="caption">Shown without sound.</p></div></section>
@@ -221,8 +219,8 @@ const digital = {
   description: "Websites and online stores by ARC Labs: The Possah, Velmont Design, Zingara, Fitness Garage, Assetly, NUANSE Studio and Aivora India, plus LMF in progress.",
   body: `${colTop("digital", "Digital experiences built around real businesses.", "Every screen here is a real project. Visit the live ones and see for yourself.")}
 <section class="section section--first" id="web-projects" aria-label="Projects"><div class="wrap">${collectionNav("digital")}
-${digitalList.map((w) => `<article class="screenrow" id="file-${w.slug}"><div class="screenrow__media" style="--stage:${w.ground || "#0d0d0e"}">${pic(w.cover.still, { alt: w.cover.alt, sizes: "(min-width:900px) 55vw, 100vw" })}${pic(`${w.slug}/${w.slug === "lmf" ? "home-mobile" : "mobile"}`, { alt: `${w.name} on a phone`, sizes: "14vw" })}</div>
-<div class="screenrow__text"><h2 class="title"><a href="${caseHref(w)}">${esc(w.name)}</a>${status(w.status)}</h2><p class="muted">${esc(w.kind)}</p><p>${esc(w.brief)}</p>${chips(w.scope)}<p class="screenrow__links"><a class="link" href="${caseHref(w)}">Read about ${esc(w.name)}</a>${w.links.map((l) => out(l.url, l.label)).join("")}</p></div></article>`).join("\n")}
+${digitalList.map((w) => `<article class="screenrow" id="file-${w.slug}"><div class="screenrow__media" style="--stage:${w.ground || "#0d0d0e"}">${pic(w.cover.still, { alt: w.cover.alt, sizes: "(min-width:900px) 55vw, 100vw" })}${w.screens[2] ? pic(w.screens[2].still, { alt: w.screens[2].alt, sizes: "14vw" }) : ""}</div>
+<div class="screenrow__text"><h2 class="title"><a href="${caseHref(w)}">${esc(w.name)}</a>${status(w.status)}</h2><p class="muted">${esc(w.kind)}</p><p>${esc(w.line)}</p>${chips(w.scope)}<p class="screenrow__links"><a class="link" href="${caseHref(w)}">Read about ${esc(w.name)}</a>${w.links.map((l) => out(l.url, l.label)).join("")}</p></div></article>`).join("\n")}
 </div></section>
 ${closing({ href: "/contact/?service=web-technology" })}`,
 };

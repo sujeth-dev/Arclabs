@@ -286,8 +286,9 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 :is(.l, .l + .lead) + .tiles { margin-top: clamp(36px, 4.4vw, 72px); }
 .l + .lead, .l + .plain { margin-top: 24px; }
 .collections a { display: inline-block; padding-block: 6px; }
-.empty { padding-block: 64px; }
+.empty { min-height: 60vh; padding-block: 64px; }
 .js .filters:not([hidden]) ~ .tiles { min-height: 60vh; align-content: start; }
+.js .filters:not([hidden]) ~ .tiles:has(+ .empty:not([hidden])) { min-height: 0; }
 
 /* ---------------------------------------------------------------- home */
 .hero { overflow: hidden; }
@@ -427,7 +428,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .screenrow + .screenrow { margin-top: clamp(56px, 7vw, 120px); }
 .screenrow__media { position: relative; background: var(--stage); padding: 7% 14% 7% 7%; }
 .screenrow__media img { width: 100%; }
-.screenrow__media picture:last-child { position: absolute; right: 5%; bottom: -4%; width: 17%; }
+.screenrow__media picture + picture { position: absolute; right: 5%; bottom: -4%; width: 17%; }
 .screenrow__text > * + * { margin-top: 12px; }
 .screenrow__links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .screenrow__links a { padding-block: 6px; }
@@ -522,9 +523,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 /* --------------------------------------------------------- smaller screens */
 @media (max-width: 1099px) {
   .hero__act .actions { flex-direction: column; align-items: flex-start; }
-  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .online { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .formats, .reels--grid { --n: 3; }
 }
 @media (max-width: 1279px) {
   .hero__copy { position: static; gap: 32px; margin-top: 26px; }

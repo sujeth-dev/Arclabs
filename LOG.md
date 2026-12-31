@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Work page, filters and collections
+
+**Found and fixed:** Digital Experiences printed the word "undefined" under all eight projects, left by the earlier website-page rebuild, and now shows each project's line; its faulty Aivora India and NUANSE phone screenshots are gone; when no project matched both filters on Work, the message sat below the screen and the page looked blank; the photography gallery went from 27 photographs to 13 and always ends on a full row, with two filters instead of three; reels no longer leave one alone on tablets; Svojas lists two links instead of five. Brand Identity had no faults and is unchanged.
+
+**Checks added:** `npm run check` now fails if a page prints a missing value, and the filter test makes sure the empty message is on screen. Both were seen to fail on the faulty versions first.
+
+**Validation:** reviewed at 1440, 768 and 390 pixels in both themes, plus filtered and empty views. `npm run check` passes (688 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Mobile Lighthouse performance, before the final empty-message fix: Work 99, Social 98, Photography 100, Digital 100, Brand 99.
+
 ## 2026-12-31 - Creators Rush and its forms
 
 **Found and fixed:** four boxes that may be left empty were not marked optional; a profile typed as `instagram.com/name` was refused, and `https://` is now added for the visitor; the steps put posting before approval; two brand form labels were unclear and now read "Who do you want to reach?" and "What are you promoting?"; the contact row sat slightly out of line; the three picture cards were taller than needed on phones. On wide screens the form heading now stays in view beside its form.
