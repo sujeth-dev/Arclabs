@@ -482,29 +482,23 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .online li::before { content: counter(s); content: counter(s) / ""; display: block; font: 800 64px/1 var(--display); letter-spacing: -.05em; margin-bottom: 18px; }
 .online p { margin-top: 8px; color: var(--muted); }
 .rushtop__name { font-weight: 600; margin-bottom: 20px; }
-/* The creator map. Every route is lit by itself; on the Creators Rush page only the chosen goal is. */
+/* The creator map: rings with points in orbit. The chosen goal fills its creators in. */
 .art__line { stroke: currentColor; }
-.art__off .art__line { stroke: var(--cut); }
-.art__cell { shape-rendering: crispEdges; }
-.art__off { stroke: var(--cut); stroke-width: .8; }
-.net__rings { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .16; }
-.n { --disc: currentColor; --ink: var(--cut); --line: 1; }
-.n path { fill: none; stroke: currentColor; }
-.n__link { stroke-width: 3; opacity: calc(.25 + var(--line) * .75); }
-.n__fan { stroke-width: 1.5; opacity: calc(.12 + var(--line) * .43); }
-.n__crowd { opacity: calc(.25 + var(--line) * .75); }
-.n__disc { fill: var(--disc); stroke: currentColor; stroke-width: 3; }
-.n text { fill: var(--ink); font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
-.n__face, .n .n__face path { fill: var(--ink); stroke: none; }
-.n .n__run { stroke-linecap: round; stroke-dasharray: .001 1; opacity: var(--line); animation: run 2.6s cubic-bezier(.45, 0, .4, 1) var(--d) infinite; }
-@keyframes run { to { stroke-dashoffset: -1; } }
+.art__ink .art__line { stroke: var(--cut); }
+.art__word { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; }
+.net__orbit { animation: net var(--t) linear infinite; }
+@keyframes net { to { transform: rotate(var(--turn)); } }
+.n { --line: 0; }
+.n__disc { fill: var(--bg); stroke: currentColor; stroke-width: 4; }
+.n__halo { fill: var(--bg); stroke: currentColor; stroke-width: 3; opacity: var(--line); }
+.n text { fill: currentColor; stroke: var(--bg); stroke-width: 12px; stroke-linejoin: round; paint-order: stroke; font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
 .net__brand > circle { fill: currentColor; }
 .net__mark { fill: var(--cut); }
 .net__mark path { fill: none; stroke: var(--cut); stroke-width: 9; }
 .net { --cut: var(--bg); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: calc(var(--gap) * 2); align-items: center; }
-.net .n { --disc: var(--bg); --ink: currentColor; --line: 0; }
-.net:has(#goal-1:checked) .g1, .net:has(#goal-2:checked) .g2, .net:has(#goal-3:checked) .g3, .net:has(#goal-4:checked) .g4 { --disc: currentColor; --ink: var(--bg); --line: 1; }
-.net :is(.n__disc, .n text, .n__link, .n__fan, .n__crowd) { transition: fill .35s, opacity .35s; }
+.net:has(#goal-1:checked) .g1, .net:has(#goal-2:checked) .g2, .net:has(#goal-3:checked) .g3, .net:has(#goal-4:checked) .g4 { --line: 1; }
+.net:has(#goal-1:checked) .g1 .n__disc, .net:has(#goal-2:checked) .g2 .n__disc, .net:has(#goal-3:checked) .g3 .n__disc, .net:has(#goal-4:checked) .g4 .n__disc { fill: currentColor; }
+.net :is(.n__disc, .n__halo) { transition: fill .35s, opacity .35s; }
 .net__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .net__svg--tall { display: none; }
 .goals { border: 0; padding: 0; margin: clamp(28px, 3vw, 48px) 0 0; border-top: 1px solid var(--rule); }

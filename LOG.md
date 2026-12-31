@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Creators Rush map and two service patterns
+
+**Requested by the owner:** the connected map looked like a virus; bring back the earlier look of rings with dots. Change the Social Media Marketing, Performance Marketing and Branding & Creative Design patterns: an Instagram-style profile for social and a brand kit for branding.
+
+**Done:** the map is now rings with points in orbit and named creators on them. The four goals work as before and fill in their creators. The Creators Rush card uses the same drawing. Social Media Marketing is a drawn profile named "Your brand", with no follower counts because it is not a real account. Branding & Creative Design is a brand kit: logo, type, colour, pattern, card and app icon. Performance Marketing is a row of columns, each higher than the last. Share images are redrawn to match.
+
+**Validation:** viewed at 1440, 768 and 390 pixels. `npm run check` and the search audit pass. Behaviour 43/43. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Lighthouse mobile performance: Creators Rush 100, Social Media Marketing 100, layout shift 0.
+
 ## 2026-12-31 - New phone number and release
 
 **Requested by the owner:** change the website number to +91 86188 36562, the one in the brochure, and merge to `main`.
