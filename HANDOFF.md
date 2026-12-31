@@ -41,6 +41,8 @@ npm run serve        # http://localhost:4321
 - After any visual change, look at 1440, 768 and 390 pixels in both themes.
 - Run Lighthouse on its own; other work skews it.
 - Client logos on Home: add the file and its size to `clientLogos` in `scripts/site/pages.mjs`, and make the one-tone version with `node scripts/media/client-logos.mjs`.
+- The Nook 43 check is drawn as vector files in `assets/brand-kits/nook-43/`. `logoCard: true` on a website project shows its logo in grids instead of a screenshot.
+- The Creators Rush map is `net()` in `scripts/site/cards.mjs`; its goals and wording are in `scripts/site/pages.mjs`.
 - `npm run og` redraws the share images. Client pages use the client's own cover.
 - `nook-43/menu-evening` in `data/media.js` and the Nook 43 table film cover were made from finished files, so add them to the private source list before running `npm run media`.
 

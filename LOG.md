@@ -2,6 +2,28 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Owner review changes
+
+**Requested by the owner:** client order, an opening pattern that never stops, fewer repeated Christmas posters, a logo for The Possah, a new Creators Rush, a better branding pattern, a sharper Nook 43 background, a better lead photograph for photography, and Instagram links.
+
+**Done:**
+
+- Clients now run Tesorio, Nook 43, Melukote Cafe, Quarter Stories on Home, Work, Social & Campaigns and the logo row.
+- The points on the Home rings keep moving. They rest when off screen and stand still when motion is reduced.
+- Quarter Stories shows one Christmas poster instead of three. Its lattice pattern and a drink photograph take the other places.
+- The Possah shows its logo in every grid. Its page keeps the green opening screen and drops the product screens.
+- Creators Rush is new: a map of creators and their followers, four goals that light up a route, and the campaign steps on one line. The three older format cards are gone. Both forms are unchanged.
+- The branding pattern is redrawn from the ARC mark at several sizes.
+- The Nook 43 check is a vector file, sharp at any size. The page opens on a photograph of the room.
+- Photography & Film leads with the Tesorio sharing board, and Social & Campaigns shows the Nook 43 table film. The brownie pictures are off the site.
+- Nook 43 and Quarter Stories link to the Instagram pages the owner supplied.
+
+**Check changed:** the page validator allows radio buttons in one group to share a name, which HTML requires. The site had none before.
+
+**Validation:** viewed at 1440, 768 and 390 pixels across both themes. `npm run check` passes (619 internal references). Behaviour 42/42 with new tests for the map and the client order. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit and script size pass. Lighthouse mobile performance: Home 100, Creators Rush 100, Nook 43 98, layout shift 0.
+
+**Limits:** Instagram asks for a login, so the links need opening by hand and no pictures were taken from it. No file was deleted.
+
 ## 2026-12-31 - Moving client logos
 
 **Requested by the owner:** all client logos on Home in a continuous, endless loop.

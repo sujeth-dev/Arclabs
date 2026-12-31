@@ -36,7 +36,7 @@ Vercel answers these with a permanent redirect. Old anchors and enquiry links st
 ## Design decisions
 
 - **Ink and ivory only.** Colour comes from client work, so each client card stands out.
-- **One shape language.** A point, the arc curve and rings make every illustration. Each service has its own: a quilt of mark parts for branding, an aperture for photography, pixels for web, a posting rhythm for social, one point reaching many for Creators Rush, rising arcs for performance, a pin on rings for search.
+- **One shape language.** A point, the arc curve and rings make every illustration. Each service has its own: a quilt of mark parts for branding, an aperture for photography, pixels for web, a posting rhythm for social, a map of brand, creators and followers for Creators Rush, rising arcs for performance, a pin on rings for search.
 - **Media has a job.** It proves work on work pages. It is not decoration.
 - **Different from the old site:** direct routes replace the Lab metaphor, client stories lead, and pages are generated from one source.
 - **Different from the reference agency site:** the layout, wording, artwork, motion and code are original and derive from the ARC mark.

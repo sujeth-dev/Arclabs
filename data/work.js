@@ -11,7 +11,8 @@
    cover   { still } or { film } plus alt, ratio (grid crop) and span (columns)
    grid    client page in the client's own brand: six pictures or reels, no case study
    handle  Instagram name, only when confirmed
-   screens website projects: one large screen, then a second screen beside a phone
+   logoCard  show the logo on its pattern in grids, not a screenshot
+  screens website projects: one large screen, then a second screen beside a phone
 */
 
 export const collections = [
@@ -28,26 +29,6 @@ export const sectors = [
 ];
 
 export const work = [
-  {
-    slug: "melukote-cafe", name: "Melukote Cafe", types: ["social", "photo"], sector: "hospitality",
-    kind: "South Indian cafe", status: "Ongoing",
-    line: "The making of a dosa, close enough to feel the heat.",
-    scope: ["Reels", "Food photography", "Social content"],
-    description: "Reels, food photography and social content for Melukote Cafe, a South Indian cafe. Work by ARC Labs, Bengaluru.",
-    cover: { still: "melukote/dosa-tawa", alt: "A masala dosa crisping on a black iron tawa at Melukote Cafe" },
-    hero: { still: "melukote/leaf-meal", alt: "A full South Indian meal laid out on a banana leaf at Melukote Cafe" },
-    handle: "melukotecafeofficial",
-    grid: [
-      { still: "melukote/cone-dosa", alt: "A cone dosa standing on a banana leaf with sambar and chutney" },
-      { still: "melukote/coffee-cup", alt: "Filter coffee in a steel tumbler and davara" },
-      { still: "melukote/gobi", alt: "Crisp fried starter on a banana leaf plate" },
-      { film: "melukote/dosa-reel", title: "From batter to plate", alt: "Reel: a masala dosa made from start to finish" },
-      { still: "melukote/leaf-meal", alt: "A full South Indian meal laid out on a banana leaf" },
-      { still: "melukote/rice-bowl", alt: "Fried rice in a steel bowl on a wooden table" },
-    ],
-    links: [{ label: "Melukote Cafe on Instagram", url: "https://www.instagram.com/melukotecafeofficial/" }],
-    services: ["social-media-marketing", "photography-film"],
-  },
   {
     slug: "tesorio", name: "Tesorio", full: "Tesorio, The Sourdough Pizza Kitchen", types: ["social", "photo", "brand"], sector: "hospitality",
     kind: "Sourdough pizza kitchen", status: "Ongoing",
@@ -79,13 +60,34 @@ export const work = [
     hero: { still: "nook-43/garden-room", alt: "Nook 43's long dining room at night, lined with plants and warm lamps" },
     grid: [
       { still: "nook-43/poster-latte", alt: "Nook 43 poster: Charges my phone, charges me, with a latte" },
-      { still: "nook-43/garden-room", alt: "The long dining room at night, lined with plants and warm lamps" },
+      { still: "nook-43/bar-lamps", alt: "The coffee bar at night, with brewers and glasses under warm shelf lights" },
       { still: "nook-43/croissant", alt: "A benne masala croissant on a ribbed plate" },
       { still: "nook-43/mural", alt: "A mosaic mural of a woman with red flowers in her hair" },
       { still: "nook-43/poster-corner", alt: "Nook 43 poster: a cozy corner cafe, with a croissant and a speaker" },
       { still: "nook-43/latte-check", alt: "A latte in window light on the cream Nook 43 check" },
     ],
-    links: [], services: ["social-media-marketing", "photography-film", "branding-creative-design"],
+    handle: "nook_43_",
+    links: [{ label: "Nook 43 on Instagram", url: "https://www.instagram.com/nook_43_/" }], services: ["social-media-marketing", "photography-film", "branding-creative-design"],
+  },
+  {
+    slug: "melukote-cafe", name: "Melukote Cafe", types: ["social", "photo"], sector: "hospitality",
+    kind: "South Indian cafe", status: "Ongoing",
+    line: "The making of a dosa, close enough to feel the heat.",
+    scope: ["Reels", "Food photography", "Social content"],
+    description: "Reels, food photography and social content for Melukote Cafe, a South Indian cafe. Work by ARC Labs, Bengaluru.",
+    cover: { still: "melukote/dosa-tawa", alt: "A masala dosa crisping on a black iron tawa at Melukote Cafe" },
+    hero: { still: "melukote/leaf-meal", alt: "A full South Indian meal laid out on a banana leaf at Melukote Cafe" },
+    handle: "melukotecafeofficial",
+    grid: [
+      { still: "melukote/cone-dosa", alt: "A cone dosa standing on a banana leaf with sambar and chutney" },
+      { still: "melukote/coffee-cup", alt: "Filter coffee in a steel tumbler and davara" },
+      { still: "melukote/gobi", alt: "Crisp fried starter on a banana leaf plate" },
+      { film: "melukote/dosa-reel", title: "From batter to plate", alt: "Reel: a masala dosa made from start to finish" },
+      { still: "melukote/leaf-meal", alt: "A full South Indian meal laid out on a banana leaf" },
+      { still: "melukote/rice-bowl", alt: "Fried rice in a steel bowl on a wooden table" },
+    ],
+    links: [{ label: "Melukote Cafe on Instagram", url: "https://www.instagram.com/melukotecafeofficial/" }],
+    services: ["social-media-marketing", "photography-film"],
   },
   {
     slug: "quarter-stories", name: "Quarter Stories", full: "Quarter Stories Bar & Kitchen", types: ["social", "photo", "brand"], sector: "hospitality",
@@ -100,11 +102,12 @@ export const work = [
       { still: "quarter-stories/whiskypedia", alt: "The neon Whiskypedia sign over the bar" },
       { still: "quarter-stories/poster-2027", alt: "New Year 2027 poster with a mirror ball" },
       { still: "quarter-stories/spread", alt: "Shared plates and colourful drinks on a dark marble table" },
-      { still: "quarter-stories/poster-hohoho", alt: "Christmas poster in red: Ho ho ho" },
-      { still: "quarter-stories/poster-whisky", alt: "Christmas poster in green: a small tree in a whisky glass" },
+      { still: "quarter-stories/pattern-lattice", alt: "The Quarter Stories lattice pattern in gold on maroon" },
+      { still: "quarter-stories/blue", alt: "A bright blue drink with a citrus garnish" },
     ],
     note: "Drinks in posters are styled artwork.",
-    links: [], services: ["social-media-marketing", "branding-creative-design", "photography-film"],
+    handle: "quarter.stories",
+    links: [{ label: "Quarter Stories on Instagram", url: "https://www.instagram.com/quarter.stories/" }], services: ["social-media-marketing", "branding-creative-design", "photography-film"],
   },
   {
     slug: "lmf", name: "LMF", full: "LMF, Leon Maestro de Fitness", types: ["digital", "brand"], sector: "fitness",
@@ -128,13 +131,11 @@ export const work = [
     line: "Modern Indian fashion, made to be discovered.",
     scope: ["E-commerce", "Product storytelling", "Payments"],
     description: "E-commerce website for The Possah, a contemporary Indian fashion label. Work by ARC Labs, Bengaluru.",
-    cover: { still: "the-possah/desktop-2", alt: "New arrivals on The Possah's online store" },
+    cover: { still: "the-possah/desktop", alt: "The Possah home page in deep green: she wants what she wants" },
     screens: [
       { still: "the-possah/desktop", alt: "The Possah home page in deep green: she wants what she wants" },
-      { still: "the-possah/desktop-2", alt: "New arrivals in The Possah store" },
-      { still: "the-possah/mobile", alt: "The Possah store on a phone" },
     ],
-    ground: "#1F3A2D",
+    ground: "#1F3A2D", logoCard: true,
     links: [{ label: "Visit thepossah.com", url: "https://thepossah.com" }], services: ["web-technology"],
   },
   {

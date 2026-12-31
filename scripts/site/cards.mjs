@@ -12,21 +12,53 @@ const range = (n) => Array.from({ length: n }, (_, i) => i);
 /* One person: a point over an arc. */
 const person = (x, y, s) => dot(x, y - s * 0.98, s * 0.27) + line(curve(x - s * 0.5, x + s * 0.5, y, s * 0.6), f(s * 0.17));
 
+/* The Creators Rush map: your brand in the middle, creators around it, their followers beyond.
+   Each creator carries the goals it helps with (g1 to g4), so the page can light up one route. */
+const creators = [["Food", "g1 g3"], ["City life", "g1 g2"], ["Music", "g2 g4"], ["Students", "g4 g2"], ["Fitness", "g4"], ["Homes", "g3"], ["Style", "g2 g3"], ["Families", "g1"]];
+export function net(w, h, { labels = true, top = 0.5 } = {}) {
+  const cx = w / 2, cy = h * top, R = labels ? Math.min(w, h) * (w > h ? 0.088 : 0.1) : Math.min(w, h) * 0.062, B = R * 1.32;
+  const at = (i, k) => { const a = ((i - 2.5) / creators.length) * Math.PI * 2 + 0.2 * (w > h ? 1 : 0.4); return [cx + Math.cos(a) * w * k * (i % 2 ? 1 : 0.94), cy + Math.sin(a) * h * k * (i % 2 ? 0.94 : 1), a]; };
+  const nodes = creators.map(([name, goals], i) => {
+    const [x, y, a] = at(i, w > h ? 0.3 : 0.31), bend = (i % 2 ? 1 : -1) * 0.16;
+    const link = `M${f(cx)} ${f(cy)}Q${f((cx + x) / 2 - (y - cy) * bend)} ${f((cy + y) / 2 + (x - cx) * bend)} ${f(x)} ${f(y)}`;
+    const fans = range(7).map((k) => { const t = a + (k - 3) * 0.3, d = R * (1.75 + ((k * 5 + i * 3) % 4) * 0.33); return [x + Math.cos(t) * d, y + Math.sin(t) * d, R * (0.09 + ((k * 3 + i) % 3) * 0.045)]; });
+    return `<g class="n ${goals}" style="--d:${f((i * 0.37) % 2.6)}s"><path class="n__link" d="${link}"/><path class="n__fan" d="${fans.map(([p, q]) => `M${f(x)} ${f(y)}L${f(p)} ${f(q)}`).join("")}"/><path class="n__run" pathLength="1" d="${link}" style="stroke-width:${f(R * 0.24)}"/><g class="n__crowd">${fans.map((d) => dot(...d)).join("")}</g><circle class="n__disc" cx="${f(x)}" cy="${f(y)}" r="${f(R)}"/>${labels ? `<text x="${f(x)}" y="${f(y)}" dy=".35em" text-anchor="middle" style="font-size:${f(R * (w > h ? 0.4 : 0.42))}px">${name}</text>` : `<g class="n__face">${dot(x, y - R * 0.3, R * 0.24)}<path d="M${f(x - R * 0.48)} ${f(y + R * 0.52)}a${f(R * 0.48)} ${f(R * 0.48)} 0 0 1 ${f(R * 0.96)} 0z"/></g>`}</g>`;
+  }).join("");
+  const s = B / 78;
+  return `<g class="net__rings">${range(5).map((i) => `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(w * (0.12 + i * 0.1))}" ry="${f(h * (0.12 + i * 0.1))}"/>`).join("")}</g>${nodes}<g class="net__brand"><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(B)}"/><g class="net__mark" transform="translate(${f(cx)} ${f(cy + 4 * s)}) scale(${f(s * 100) / 100})">${dot(0, -36, 13)}<path d="${curve(-38, 38, 22, 40)}"/>${dot(-38, 22, 13)}${dot(38, 22, 13)}</g></g>`;
+}
+
 const draw = {
-  /* Identity: a quilt cut from the parts of the mark. */
+  /* Identity: the mark and its parts at every size, cut into one quilt. */
   "branding-creative-design"(w, h) {
-    const c = 100, cols = Math.ceil(w / c), rows = Math.ceil(h / c), plan = "ADBCFBEADCDFBAECCBADFEAFCBD";
+    const c = 100;
     let on = "", off = "";
-    for (const r of range(rows)) for (const k of range(cols)) {
-      const x = k * c, y = r * c, t = plan[(r * 7 + k * 5 + ((r * k) % 3)) % plan.length], solid = (r + k) % 2 === 0;
-      const shape = {
-        A: `<path d="M${x} ${y + c}A${c} ${c} 0 0 1 ${x + c} ${y}V${y + c}Z"/>`, B: dot(x + 50, y + 50, 31),
-        C: `<path d="M${x} ${y}A${c} ${c} 0 0 0 ${x + c} ${y + c}V${y + 62}A62 62 0 0 1 ${x + 38} ${y}Z"/>`, D: `<path d="M${x} ${y + c}A50 50 0 0 1 ${x + c} ${y + c}Z"/>` + dot(x + 50, y + 26, 17),
-        E: range(4).map((i) => dot(x + 27 + (i % 2) * 46, y + 27 + (i > 1) * 46, 14)).join(""), F: `<path d="M${x} ${y}H${x + c}A${c} ${c} 0 0 1 ${x} ${y + c}Z"/>`,
-      }[t];
-      if (solid) { on += `<path d="M${x} ${y}h${c}v${c}h-${c}z"/>`; off += shape; } else on += shape;
-    }
-    return `<g stroke="currentColor" stroke-width=".8">${on}</g><g class="art__cut" stroke="var(--cut)" stroke-width="1.6">${off}</g>`;
+    const add = (x, y, n, dark, body) => { if (dark) { on += `<path class="art__cell" d="M${x} ${y}h${c * n}v${c * n}h-${c * n}z"/>`; off += body; } else on += body; };
+    const pie = (x, y, n, q, cuts) => { // quarter discs stacked from one corner
+      const [cx, cy] = [[x, y], [x + c * n, y], [x + c * n, y + c * n], [x, y + c * n]][q], [p, r] = [[1, 1], [-1, 1], [-1, -1], [1, -1]][q];
+      const q1 = (R) => `M${cx} ${cy}h${f(p * R)}A${f(R)} ${f(R)} 0 0 ${p * r > 0 ? 1 : 0} ${cx} ${f(cy + r * R)}Z`;
+      return `<path fill-rule="evenodd" d="${cuts.map((k) => q1(k * c * n)).join("")}"/>`;
+    };
+    const mark = (x, y) => dot(x + 100, y + 48, 25) + `<path d="${curve(x + 40, x + 160, y + 150, 66)}" fill="none" stroke-width="17" class="art__line"/>` + dot(x + 40, y + 150, 25) + dot(x + 160, y + 150, 25);
+    const dots = (x, y) => range(9).map((i) => dot(x + 20 + (i % 3) * 30, y + 20 + Math.floor(i / 3) * 30, 8.5)).join("");
+    const block = (x, y) => {
+      add(x, y, 2, true, pie(x, y, 2, 3, [1, 0.8, 0.6, 0.4, 0.2]));
+      add(x + 200, y, 1, false, pie(x + 200, y, 1, 1, [1]));
+      add(x + 300, y, 1, true, dots(x + 300, y));
+      add(x + 200, y + 100, 1, true, dot(x + 250, y + 150, 32));
+      add(x + 300, y + 100, 1, false, pie(x + 300, y + 100, 1, 3, [1, 0.66, 0.33]));
+      add(x, y + 200, 1, false, pie(x, y + 200, 1, 0, [1, 0.5]));
+      add(x, y + 300, 1, true, pie(x, y + 300, 1, 1, [1]));
+      add(x + 100, y + 200, 2, false, mark(x + 100, y + 200));
+      add(x + 300, y + 200, 1, true, pie(x + 300, y + 200, 1, 2, [1, 0.5]));
+      add(x + 300, y + 300, 1, false, dots(x + 300, y + 300));
+      add(x, y + 400, 1, false, dot(x + 50, y + 450, 32));
+      add(x + 100, y + 400, 1, true, pie(x + 100, y + 400, 1, 3, [1]));
+      add(x + 200, y + 400, 1, true, pie(x + 200, y + 400, 1, 2, [1]));
+      add(x + 300, y + 400, 1, true, pie(x + 300, y + 400, 1, 0, [1, 0.66, 0.33]));
+    };
+    for (let k = 0; k * 400 < w; k++) for (let y = -(k % 2) * 200; y < h; y += 500) block(k * 400, y);
+    return `<g class="art__on">${on}</g><g class="art__cut art__off">${off}</g>`;
   },
   /* Photography: the arc turned eight times makes an aperture. */
   "photography-film"(w, h) {
@@ -50,11 +82,8 @@ const draw = {
     const rows = [[0.27, 2.4, 0.2], [0.5, 4.4, 0.13], [0.66, 7, 0.075], [0.86, 3.2, 0.15]];
     return rows.map(([y, n, k], r) => { const step = (w / n) * Math.max(1, 1), wide = Math.min(step, h * 0.42), off = -wide * (0.3 + r * 0.17); let s = ""; for (let x = off; x < w + wide; x += wide) s += line(curve(x, x + wide, h * y, h * k), 9) + dot(x, h * y, 13); return s; }).join("");
   },
-  /* Creators: one idea, landing in many places. */
-  "creators-rush"(w, h) {
-    const x = w / 2, y = h * 0.9, ends = range(13).map((i) => { const a = Math.PI * (0.04 + (i / 12) * 0.92), r = [0.94, 0.72, 0.86][i % 3]; return [x - Math.cos(a) * w * 0.47 * r, y - Math.sin(a) * h * 0.8 * r, [15, 9, 21][i % 3]]; });
-    return ends.map(([a, b, r]) => line(`M${f(x)} ${f(y)}Q${f(x + (a - x) * 0.18)} ${f(b + (y - b) * 0.12)} ${f(a)} ${f(b)}`, 5) + dot(a, b, r)).join("") + dot(x, y, 34);
-  },
+  /* Creators: one brand, the people who talk about it, and the people who listen. */
+  "creators-rush"(w, h) { return net(w, h, { labels: false, top: 0.47 }); },
   /* Performance: each run lands higher than the last. */
   "performance-marketing"(w, h) {
     const y = h * 0.88, x0 = w * 0.06, step = (w * 0.88) / 5;
@@ -67,21 +96,10 @@ const draw = {
       `<path class="art__cut" d="M${f(x)} ${f(y + 14)}C${f(x - r * 0.4)} ${f(y - r * 0.6)} ${f(x - r - 12)} ${f(cy + r * 0.8)} ${f(x - r - 12)} ${f(cy)}A${f(r + 12)} ${f(r + 12)} 0 0 1 ${f(x + r + 12)} ${f(cy)}C${f(x + r + 12)} ${f(cy + r * 0.8)} ${f(x + r * 0.4)} ${f(y - r * 0.6)} ${f(x)} ${f(y + 14)}Z"/>` +
       `<path fill-rule="evenodd" d="M${f(x)} ${f(y)}C${f(x - r * 0.3)} ${f(y - r * 0.6)} ${f(x - r)} ${f(cy + r * 0.7)} ${f(x - r)} ${f(cy)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(cy)}C${f(x + r)} ${f(cy + r * 0.7)} ${f(x + r * 0.3)} ${f(y - r * 0.6)} ${f(x)} ${f(y)}ZM${f(x - r * 0.42)} ${f(cy)}a${f(r * 0.42)} ${f(r * 0.42)} 0 1 0 ${f(r * 0.84)} 0a${f(r * 0.42)} ${f(r * 0.42)} 0 1 0 -${f(r * 0.84)} 0Z"/>`;
   },
-  /* Creators Rush formats */
+  /* A point and who it reaches */
   local(w, h) {
     const x = w / 2, y = h * 0.43, pts = [[1, 210, 13], [2, 330, 17], [2, 120, 11], [3, 35, 15], [3, 250, 19], [4, 160, 15], [4, 300, 12], [5, 70, 17], [5, 215, 12]];
     return range(6).map((i) => ring(x, y, 46 + i * 42, 3.5)).join("") + dot(x, y, 27) + pts.map(([i, a, r]) => dot(x + Math.cos(a * Math.PI / 180) * (46 + i * 42 - 42 + 42), y + Math.sin(a * Math.PI / 180) * (46 + i * 42), r)).join("");
-  },
-  page(w, h) {
-    const s = h * 0.62, pw = s * 0.52, x = w / 2 - pw / 2, y = h * 0.16;
-    const phone = (dx, dy, cls) => `<g class="${cls}" transform="translate(${f(dx)} ${f(dy)})"><rect class="art__cut" x="${f(x)}" y="${f(y)}" width="${f(pw)}" height="${f(s)}" rx="26" stroke="currentColor" stroke-width="7"/>`;
-    return phone(-w * 0.27, h * 0.07, "") + `${person(x + w * 0.135, y + s * 0.56, 74)}</g>` + phone(w * 0.27, h * 0.07, "") + `${person(x + pw - w * 0.135, y + s * 0.56, 74)}</g>` +
-      phone(0, 0, "") + `<rect x="${f(x)}" y="${f(y)}" width="${f(pw)}" height="${f(s)}" rx="26"/><g class="art__cut"><path d="M${f(x + pw * 0.38)} ${f(y + s * 0.34)}v${f(s * 0.2)}l${f(pw * 0.32)} -${f(s * 0.1)}z"/><rect x="${f(x + 24)}" y="${f(y + s - 62)}" width="${f(pw * 0.6)}" height="9" rx="4.5"/><rect x="${f(x + 24)}" y="${f(y + s - 40)}" width="${f(pw * 0.38)}" height="9" rx="4.5"/></g></g>`;
-  },
-  campus(w, h) {
-    let s = ""; const rows = 5;
-    for (const r of range(rows)) { const z = 46 + r * 15, y = h * (0.15 + r * 0.2), gap = z * 1.28, n = Math.ceil(w / gap) + 2; for (const i of range(n)) s += person((i - 0.5 + (r % 2) * 0.5) * gap, y - ((i * 5 + r * 3) % 4 === 0 ? z * 0.24 : 0), z); }
-    return s;
   },
   /* The supergraphic rings from the brand kit. */
   rings(w, h) { return range(12).map((i) => ring(w / 2, h, 70 + i * 62, 22)).join("") + dot(w / 2, h, 34); },
@@ -92,6 +110,7 @@ const draw = {
   },
 };
 
+export const netArt = (w, h, cls) => `<svg class="net__svg ${cls}" viewBox="0 0 ${w} ${h}" fill="currentColor" aria-hidden="true" focusable="false">${net(w, h)}</svg>`;
 export const art = (name, w = 400, h = 500) => `<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" fill="currentColor" aria-hidden="true" focusable="false">${draw[name](w, h)}</svg>`;
 /* A designed card: art above, the mark and a name on the footer line. */
 export const card = (name, { label, soft = false, cls = "" } = {}) => `<div class="card${soft ? " card--soft" : ""}${cls ? ` ${cls}` : ""}"><div class="card__art">${art(name)}</div>${label ? `<p class="card__foot">${icon("mark", "card__mark")}<span>${label}</span></p>` : ""}</div>`;
@@ -125,8 +144,12 @@ const sites = {
   "aivora-india": () => site("aivora-india", "webp", 914, 262, "#0E2F57", "#2F7FC4", motif(range(120).map((i) => { const x = (i * 97) % 1200, y = (i * 53) % 600, d = Math.hypot(x - 600, y - 300) / 670; return d < 0.34 ? "" : `<rect x="${x}" y="${y}" width="${f(8 + d * 34)}" height="${f(8 + d * 34)}" fill="currentColor" opacity="${f(0.12 + d * 0.5)}"/>`; }).join(""))),
   nuanse: () => site("nuanse", "png", 128, 184, "#F0E7D8", "#131F4B", motif(`<circle cx="600" cy="300" r="190" fill="currentColor"/>`)),
 };
-/* The client's logo and pattern, large, at the top of their own page. */
-export const brandCover = (slug) => slug === "quarter-stories"
+/* In grids, a website shows its logo instead of a screenshot when the project asks for it. */
+export const siteCard = (slug) => sites[slug]();
+/* The client's logo and pattern, large, at the top of their own page. Nook 43 shows the room itself. */
+export const brandCover = (slug) => slug === "nook-43"
+  ? `<div class="cc cc--room">${pic("nook-43/garden-room", { eager: true, cls: "cc__photo" })}${logo("/assets/clients/nook-43.webp", 670, 240, "cc__logo--plate").replace(' loading="lazy" decoding="async"', "")}</div>`
+  : slug === "quarter-stories"
   ? pic("quarter-stories/crest", { eager: true, cls: "brand__crest" })
   : (clients[slug] || sites[slug])().replace('loading="lazy" decoding="async"', 'fetchpriority="high"');
 /* The lettering closest to each brand; everyone else uses the ARC display font. */

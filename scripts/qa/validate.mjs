@@ -8,7 +8,7 @@ const hv = new HtmlValidate({
     "no-inline-style": "off", "long-title": "off", "no-trailing-whitespace": "off", "attribute-boolean-style": "off", "void-style": "off", "doctype-style": "off",
     "no-redundant-role": "off", // role="list" keeps list semantics in Safari when bullets are off
     "prefer-native-element": ["error", { exclude: ["region", "list", "group"] }],
-    "form-dup-name": ["error", { shared: ["checkbox"] }],
+    "form-dup-name": ["error", { shared: ["checkbox", "radio"] }],
   },
 });
 const files = [...pages.map((p) => p.file), ...Object.keys(moved).map((p) => `${p.slice(1)}index.html`)], text = formatterFactory("text");

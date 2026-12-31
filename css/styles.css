@@ -233,7 +233,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .tile .cc__logo { position: relative; width: 62%; height: auto; object-fit: contain; }
 .tile .cc__logo--round { width: 41%; }
 .tile .cc__logo--stack { width: 32%; }
-.cc--check { background: url("/media/work/nook-43/check-rust-960.webp") center / cover var(--g); }
+.cc--check { background: url("/assets/brand-kits/nook-43/check-rust.svg") center / cover var(--g); }
 .tile .cc__logo--plate { width: 58%; padding: 6.5% 7%; background: var(--g); }
 .tile .cc__fill { position: absolute; inset: 0; }
 
@@ -303,8 +303,9 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .hero__reel { margin-top: clamp(40px, 4vw, 78px); position: relative; overflow: hidden; height: 56vw; color: var(--bg); }
 .hero__disc { fill: var(--fg); }
 .hero__rings { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
-.hero__orbit { transform-origin: 800px 900px; transform: rotate(var(--to)); animation: orbit 3.2s var(--ease) both; }
-@keyframes orbit { from { transform: rotate(var(--from)); } }
+.hero__orbit { transform-origin: 800px 900px; transform: rotate(var(--at)); animation: orbit var(--t) linear infinite; }
+.hero__reel.is-away .hero__orbit { animation-play-state: paused; }
+@keyframes orbit { to { transform: rotate(calc(var(--at) + var(--turn))); } }
 .reelwide .loop { aspect-ratio: 16 / 9; }
 /* Client logos: one slow, endless row. Without motion they stand still and wrap. */
 .clients { padding-block: clamp(32px, 3.4vw, 56px); }
@@ -325,7 +326,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 @keyframes clients { to { transform: translateX(-50%); } }
 
 .rush { position: relative; overflow: hidden; }
-.rush__pattern, .rushtop__pattern { --c: circle at 78% 112%; position: absolute; inset: 0; opacity: .1; background: repeating-radial-gradient(var(--c), transparent 0 3.6vw, var(--fg) 3.65vw 6vw, transparent 6.05vw 6.1vw); mask: radial-gradient(var(--c), #000 48.8vw, transparent 48.85vw); }
+.rush__pattern { --c: circle at 78% 112%; position: absolute; inset: 0; opacity: .1; background: repeating-radial-gradient(var(--c), transparent 0 3.6vw, var(--fg) 3.65vw 6vw, transparent 6.05vw 6.1vw); mask: radial-gradient(var(--c), #000 48.8vw, transparent 48.85vw); }
 .rush__in { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: calc(var(--gap) * 3.4); align-items: center; padding-block: var(--section); }
 .rush__text > * + * { margin-top: 24px; }
 .rush__text p:not(.lead) { max-width: 34em; }
@@ -388,8 +389,10 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .brand__cover > .brand__crest { height: clamp(400px, 56.25vw, 100svh); }
 .brand__cover img.cc__logo { position: relative; height: auto; width: clamp(150px, 19vw, 300px); margin-top: 48px; }
 .brand__cover img.cc__logo--plate { width: clamp(260px, 34vw, 520px); padding: 3% 3.4%; background: var(--g); }
-.brand__cover .cc--check { background-image: url("/media/work/nook-43/check-rust-1920.webp"); }
-:root[data-theme="light"] .brand__cover .cc--check { background-image: url("/media/work/nook-43/check-brass-1920.webp"); }
+.brand__cover .cc--room { --g: #2A1A12; }
+.brand__cover .cc--room .cc__photo { opacity: 1; }
+[data-brand="nook-43"] .brand__cover::after { content: ""; display: block; height: clamp(48px, 5vw, 84px); background: url("/assets/brand-kits/nook-43/check-rust.svg") center / max(900px, 70vw) auto; }
+:root[data-theme="light"] [data-brand="nook-43"] .brand__cover::after { background-image: url("/assets/brand-kits/nook-43/check-brass.svg"); }
 .brand__crest img { width: 100%; height: 100%; object-fit: cover; }
 [data-brand="tesorio"] .brand__cover::after { content: ""; display: block; height: 32px; background: repeating-conic-gradient(#F7F0E0 0 25%, #A32A1C 0 50%) 0 0 / 32px 32px; }
 .brand__head { padding-block: clamp(28px, 3vw, 48px) clamp(40px, 5vw, 80px); }
@@ -438,6 +441,9 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .screenrow + .screenrow { margin-top: clamp(56px, 7vw, 120px); }
 .screenrow__media { position: relative; background: var(--stage); padding: 7% 14% 7% 7%; }
 .screenrow__media img { width: 100%; }
+.screenrow__media--logo { padding: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.screenrow__media--logo .cc { height: 100%; }
+.screenrow__media--logo .cc__logo { position: relative; width: 58%; height: auto; }
 .screenrow__media picture + picture { position: absolute; right: 5%; bottom: -4%; width: 17%; }
 .screenrow__text > * + * { margin-top: 12px; }
 .screenrow__links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
@@ -475,13 +481,44 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .online li { counter-increment: s; }
 .online li::before { content: counter(s); content: counter(s) / ""; display: block; font: 800 64px/1 var(--display); letter-spacing: -.05em; margin-bottom: 18px; }
 .online p { margin-top: 8px; color: var(--muted); }
-.rushtop { position: relative; overflow: hidden; }
-.rushtop .wrap { position: relative; }
-.rushtop__pattern { --c: circle at 92% 104%; }
 .rushtop__name { font-weight: 600; margin-bottom: 20px; }
-.formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); margin-top: clamp(32px, 4vw, 64px); }
-.formats .card { margin-bottom: 22px; }
-.formats p { margin-top: 8px; max-width: 30em; }
+/* The creator map. Every route is lit by itself; on the Creators Rush page only the chosen goal is. */
+.art__line { stroke: currentColor; }
+.art__off .art__line { stroke: var(--cut); }
+.art__cell { shape-rendering: crispEdges; }
+.art__off { stroke: var(--cut); stroke-width: .8; }
+.net__rings { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .16; }
+.n { --disc: currentColor; --ink: var(--cut); --line: 1; }
+.n path { fill: none; stroke: currentColor; }
+.n__link { stroke-width: 3; opacity: calc(.25 + var(--line) * .75); }
+.n__fan { stroke-width: 1.5; opacity: calc(.12 + var(--line) * .43); }
+.n__crowd { opacity: calc(.25 + var(--line) * .75); }
+.n__disc { fill: var(--disc); stroke: currentColor; stroke-width: 3; }
+.n text { fill: var(--ink); font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+.n__face, .n .n__face path { fill: var(--ink); stroke: none; }
+.n .n__run { stroke-linecap: round; stroke-dasharray: .001 1; opacity: var(--line); animation: run 2.6s cubic-bezier(.45, 0, .4, 1) var(--d) infinite; }
+@keyframes run { to { stroke-dashoffset: -1; } }
+.net__brand > circle { fill: currentColor; }
+.net__mark { fill: var(--cut); }
+.net__mark path { fill: none; stroke: var(--cut); stroke-width: 9; }
+.net { --cut: var(--bg); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: calc(var(--gap) * 2); align-items: center; }
+.net .n { --disc: var(--bg); --ink: currentColor; --line: 0; }
+.net:has(#goal-1:checked) .g1, .net:has(#goal-2:checked) .g2, .net:has(#goal-3:checked) .g3, .net:has(#goal-4:checked) .g4 { --disc: currentColor; --ink: var(--bg); --line: 1; }
+.net :is(.n__disc, .n text, .n__link, .n__fan, .n__crowd) { transition: fill .35s, opacity .35s; }
+.net__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.net__svg--tall { display: none; }
+.goals { border: 0; padding: 0; margin: clamp(28px, 3vw, 48px) 0 0; border-top: 1px solid var(--rule); }
+.goal { position: relative; display: block; padding: 18px 0 18px 40px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.goal input { appearance: none; position: absolute; left: 0; top: 21px; width: 20px; height: 20px; margin: 0; border: 2px solid currentColor; border-radius: 50%; cursor: pointer; }
+.goal input:checked { background: currentColor; box-shadow: inset 0 0 0 3px var(--bg); }
+.goal__name { display: block; font: 700 clamp(20px, 1.7vw, 26px)/1.15 var(--display); letter-spacing: -.02em; }
+.goal__text { display: none; margin-top: 8px; max-width: 30em; }
+.goal input:checked ~ .goal__text { display: block; }
+.route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(40px, 4.4vw, 72px) 0 0; padding: 0; list-style: none; }
+.route li { position: relative; padding: 44px 24px 0 0; }
+.route li::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: currentColor; }
+.route li:not(:last-child)::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: currentColor; }
+.route p { margin-top: 8px; color: var(--muted); }
 .prose { max-width: calc(44em + var(--gutter) * 2); margin-inline: 0; }
 .wrap.prose { margin-inline: max(0px, (100% - var(--max)) / 2); }
 .prose p + p { margin-top: 16px; }
@@ -553,7 +590,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 }
 @media (max-width: 899px) {
   .head, .case__intro { flex-direction: column; align-items: flex-start; }
-  .expert, .rush__in, .earlier, .filmrow, .screenrow, .markstory, .formgrid, .svc, .nf__in { grid-template-columns: minmax(0, 1fr); }
+  .expert, .rush__in, .net, .earlier, .filmrow, .screenrow, .markstory, .formgrid, .svc, .nf__in { grid-template-columns: minmax(0, 1fr); }
   .expert__stage { display: none; }
   .rush__media { max-width: 420px; }
   .close__pattern { right: -26%; height: 92%; }
@@ -575,8 +612,12 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .hero__lead, .hero__act { width: 100%; font-size: 17px; }
   .hero__act .actions { flex-direction: row; }
   .hero__reel { height: 112vw; margin-top: 32px; }
-  .tiles, .ways, .formats { grid-template-columns: minmax(0, 1fr); }
-  .formats .card { aspect-ratio: 1; }
+  .tiles, .ways { grid-template-columns: minmax(0, 1fr); }
+  .net__svg--wide { display: none; }
+  .net__svg--tall { display: block; }
+  .route { grid-template-columns: minmax(0, 1fr); }
+  .route li { padding: 0 0 32px 44px; }
+  .route li:not(:last-child)::after { left: 10px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
   .tile, .tile:not([style*="--span:12;"], [style*="--span:4;"]) { grid-column: auto; }
   .tile .tile__media, .tile:not([style*="--span:12;"]) .tile__media { aspect-ratio: 5 / 4; }
   .outcomes { grid-template-columns: minmax(0, 1fr); }
@@ -627,6 +668,4 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .brand__crest img { transform: translateY(38px); -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
 }
 @media (max-width: 759px) {
-  .brand__cover .cc--check { background-image: url("/media/work/nook-43/check-rust-960.webp"); }
-  :root[data-theme="light"] .brand__cover .cc--check { background-image: url("/media/work/nook-43/check-brass-960.webp"); }
 }

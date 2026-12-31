@@ -12,9 +12,9 @@ const big = (k) => `/media/work/${k}-${stills[k].widths.at(-1)}.webp`;
 /* General pages and services use ARC art; only a project's own page shows its brand. */
 const cards = {
   home: ["Design. Build. Grow.", null, "rings"], work: ["Work that moves brands forward.", null, "branding-creative-design"],
-  services: ["Everything your brand needs.", null, "social-media-marketing"], creators: ["Creators Rush.", null, "campus"],
+  services: ["Everything your brand needs.", null, "social-media-marketing"], creators: ["Creators Rush.", null, "creators-rush"],
   about: ["One team.", null, "team"], contact: ["Tell us what you’re building.", null, "google-setup-seo"],
-  "social-campaigns": ["Content built to be seen.", null, "social-media-marketing"], "photography-film": ["Shot where it happens.", big("tesorio/brownie-wide")],
+  "social-campaigns": ["Content built to be seen.", null, "social-media-marketing"], "photography-film": ["Shot where it happens.", big("tesorio/table-wide")],
   "digital-experiences": ["Digital experiences.", null, "web-technology"], "brand-identity": ["Small marks. Whole identities.", null, "branding-creative-design"],
   ...Object.fromEntries(work.map((w) => [w.slug, [w.name, null, null, w.slug]])),
   // The photography service shares its name with the collection; that card is used for both.

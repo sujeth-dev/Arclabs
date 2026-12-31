@@ -22,3 +22,7 @@ open();
 /* After keyboard focus leaves the logo row, it goes back to its place and moves on. */
 const row = document.querySelector(".clients__view");
 row?.addEventListener("focusout", (e) => { if (!row.contains(e.relatedTarget)) row.scrollLeft = 0; });
+
+/* The rings on Home keep turning while they are on screen. */
+const orbit = document.querySelector(".hero__reel");
+if (orbit) new IntersectionObserver(([e]) => orbit.classList.toggle("is-away", !e.isIntersecting)).observe(orbit);

@@ -111,6 +111,17 @@ const mock = async (p, status) => {
   await p.route("https://formspree.io/**", (r) => { sent.push(r.request().postData()); return r.fulfill({ status, headers: { "access-control-allow-origin": "*" }, body: "{}" }); }); return sent;
 };
 const fill = async (p) => { await p.fill("#p-name", "Test Person"); await p.fill("#p-email", "test@example.com"); await p.fill("#p-message", "A test"); await p.locator('.picks input[value="creators-rush"]').check(); await p.locator(".form [type=submit]").click(); };
+await test("the creator map lights only the chosen goal", async (p) => {
+  await go(p, "/creators-rush/");
+  const lit = () => p.locator(".net__svg--wide .n").evaluateAll((l) => l.filter((n) => getComputedStyle(n).getPropertyValue("--line").trim() === "1").map((n) => n.textContent).sort().join());
+  assert.equal(await lit(), "City life,Families,Food");
+  await p.locator("#goal-1").focus(); await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown");
+  assert.equal(await lit(), "Fitness,Music,Students"); assert(await p.locator("#goal-4-text").isVisible()); assert(!(await p.locator("#goal-1-text").isVisible()));
+});
+await test("clients on Home follow the agreed order", async (p) => {
+  await go(p, "/"); const names = await p.locator("#work .tiles").first().locator("h3 a").allTextContents();
+  assert.deepEqual(names, ["Tesorio", "Nook 43", "Melukote Cafe", "Quarter Stories"]);
+});
 await test("a sent form shows thanks and counts once (mocked)", async (p) => { const sent = await mock(p, 200); await go(p, "/contact/"); await fill(p); await p.locator("[data-form-done]").waitFor({ state: "visible" }); assert.equal(sent.length, 1); assert(/creators-rush/.test(sent[0]) && /test@example\.com/.test(sent[0])); assert.deepEqual(await p.evaluate(() => window.ev), ["enquiry_sent"]); });
 await test("a failed send keeps the text and says so (mocked)", async (p) => { const sent = await mock(p, 500); await go(p, "/contact/"); await fill(p); await p.waitForFunction(() => /didn’t send/.test(document.querySelector("[data-form-status]").textContent)); assert.equal(sent.length, 1); assert.equal(await p.inputValue("#p-message"), "A test"); assert(await p.locator(".form [type=submit]").isEnabled()); assert.deepEqual(await p.evaluate(() => window.ev), []); });
 await test("a bot that fills the hidden field sends nothing (mocked)", async (p) => { const sent = await mock(p, 200); await go(p, "/contact/"); await p.evaluate(() => { document.querySelector("#p-gotcha").value = "x"; }); await fill(p); await p.locator("[data-form-done]").waitFor({ state: "visible" }); assert.equal(sent.length, 0); });

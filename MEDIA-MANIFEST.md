@@ -151,8 +151,8 @@ What is in `media/work/` and where it is used. Source locations are kept private
 | File | Type | Used on |
 |---|---|---|
 | desktop | still | /work/the-possah/ |
-| desktop-2 | still | /, /services/web-technology/, /work/, /work/digital-experiences/, /work/the-possah/ |
-| mobile | still | /work/digital-experiences/, /work/the-possah/ |
+| desktop-2 | still | not used |
+| mobile | still | not used |
 
 ## velmont
 

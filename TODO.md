@@ -14,12 +14,11 @@
 
 ## Can follow
 
-- Official Instagram addresses for Nook 43 and Quarter Stories.
 - Creator content for Creators Rush and team photographs for About.
 - New pictures, listed in order in `MEDIA-AUDIT.md`.
 - Paid ads or search work to show on Performance Marketing and Google Setup & SEO.
 - Approve removal of older images the site no longer uses (`MEDIA-AUDIT.md`).
-- Open the five Instagram links and the Svojas shop link by hand. Those sites refuse automatic checks.
+- Open the seven Instagram links and the Svojas shop link by hand. Those sites refuse automatic checks.
 
 ## Earlier list (October 2026, before the redesign)
 

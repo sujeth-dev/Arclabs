@@ -15,7 +15,7 @@ export const services = [
     helps: "You post when you remember to, and it shows. We give your page a clear idea, a regular schedule and work that looks like it came from one place.",
     deliverables: ["Audience and competitor research", "Content pillars and a monthly calendar", "Reels, posts, carousels and stories", "Creative direction and copy", "Publishing and community replies", "A monthly report in plain words"],
     supply: ["Access to your accounts", "One person who can approve work", "Time on site for shoots"],
-    engagement: ["Ongoing", "Campaign"], examples: ["melukote-cafe", "tesorio", "quarter-stories"],
+    engagement: ["Ongoing", "Campaign"], examples: ["tesorio", "melukote-cafe", "quarter-stories"],
     note: "Follower growth depends on many things we don’t control, so we report what happened rather than promise a number.",
   },
   {
@@ -48,7 +48,7 @@ export const services = [
     slug: "photography-film", name: "Photography & Film", need: "art-film",
     search: "Food, menu, product and interior photography in Bengaluru, with reels and brand films. Shot on location and edited for your menu, website and social pages.",
     line: "Food, spaces and people, shot where they actually are.",
-    hero: { still: "tesorio/brownie-wide", alt: "A brownie with ice cream in a cast-iron pan" },
+    hero: { still: "tesorio/table-wide", alt: "Garlic bread on a wooden board, surrounded by nine small pots of toppings" },
     helps: "One good shoot can feed your menu, your website and your posts. We plan it that way from the start.",
     deliverables: ["Menu and catalogue photography", "Food and drink", "Product and e-commerce", "Interiors", "Brand and campaign films", "Reels", "Retouching, editing and exports for every format"],
     supply: ["The space, the product and someone who knows both", "A shot list we agree together", "Permission from anyone who appears"],
@@ -62,7 +62,7 @@ export const services = [
     helps: "A logo is the start. We build the system around it, then make the things your customers actually hold, read and photograph.",
     deliverables: ["Brand strategy and identity", "Logo design and guidelines", "Menus, including QR menus", "Packaging and catalogues", "Signage and print", "Social and campaign creatives"],
     supply: ["Whatever you have today, good or bad", "Who you want to reach", "A decision-maker in the room"],
-    engagement: ["Project"], examples: ["nook-43", "tesorio", "lmf"],
+    engagement: ["Project"], examples: ["tesorio", "nook-43", "lmf"],
     more: [{ label: "Cub & Co and SanDune identities", url: "/work/brand-identity/" }],
   },
   {

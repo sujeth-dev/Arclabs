@@ -7,7 +7,7 @@ import { logos } from "../../data/logos.js";
 import { films, stills } from "../../data/media.js";
 import { contact } from "../../js/config.js";
 import { esc, icon, arrow, out, btn, pic, loop, reel, media, chips, closing, crumbs } from "./parts.mjs";
-import { art, card, banner, curve, brandCover, brandFont, clientCard, clientGround } from "./cards.mjs";
+import { art, card, banner, curve, brandCover, brandFont, clientCard, clientGround, netArt, siteCard } from "./cards.mjs";
 
 const exhibits = (await readFile("scripts/site/brand-exhibits.html", "utf8")).replace(/\r\n/g, "\n");
 const logoMotion = (await readFile("scripts/site/logo-motion.svg", "utf8")).replace(/\r\n/g, "\n").trim();
@@ -20,7 +20,7 @@ const status = (s) => (s === "In progress" || s === "Ready for launch" ? `<span 
 /* One project in a grid. Picture first, then the name, one sentence and the scope. */
 function tile(w, { span = 6, ratio = "3/2", sizes, level = 3, id = "", eager = false, cover, solo = false } = {}) {
   const c = cover || w.cover, size = sizes || `(min-width:900px) ${Math.round((span / 12) * 100)}vw, 100vw`;
-  const pict = !cover && clientCard(w.slug) || (c.film ? loop(c.film, { alt: c.alt, eager }) : pic(c.still, { alt: c.alt, sizes: size }));
+  const pict = !cover && (w.logoCard ? siteCard(w.slug) : clientCard(w.slug)) || (c.film ? loop(c.film, { alt: c.alt, eager }) : pic(c.still, { alt: c.alt, sizes: size }));
   return `<article class="tile${solo ? " tile--solo" : ""}" style="--span:${span};--ratio:${ratio}"${id ? ` id="${id}"` : ""} data-types="${w.types.join(" ")}" data-sector="${w.sector}">
   <div class="tile__media">${pict}</div>
   <div class="tile__text"><h${level} class="title"><a href="${caseHref(w)}">${esc(w.name)}</a>${status(w.status)}</h${level}><p>${esc(w.line)}</p>${chips(w.scope.slice(0, 3))}</div>
@@ -37,7 +37,7 @@ function recordTile(r, { span = 4, ratio = "3/2", level = 3 } = {}) {
 
 /* ------------------------------------------------------------------ Home */
 /* One-tone logos, [file, page, width, height, height on the page], sized so each carries the same weight. */
-const clientLogos = [["tesorio", "tesorio", 476, 160, 56], ["the-possah", "the-possah", 453, 77, 38], ["melukote", "melukote-cafe", 160, 160, 74], ["velmont", "velmont", 1000, 112, 28], ["fitness-garage", "fitness-garage", 557, 160, 54], ["nook-43", "nook-43", 447, 160, 56], ["zingara", "zingara", 178, 160, 66], ["quarter-stories", "quarter-stories", 900, 111, 36], ["lmf", "lmf", 167, 160, 72], ["aivora-india", "aivora-india", 558, 160, 54], ["assetly", "assetly", 173, 160, 50], ["nuanse", "nuanse", 111, 160, 58]];
+const clientLogos = [["tesorio", "tesorio", 476, 160, 56], ["nook-43", "nook-43", 447, 160, 56], ["melukote", "melukote-cafe", 160, 160, 74], ["quarter-stories", "quarter-stories", 900, 111, 36], ["the-possah", "the-possah", 453, 77, 38], ["velmont", "velmont", 1000, 112, 28], ["fitness-garage", "fitness-garage", 557, 160, 54], ["zingara", "zingara", 178, 160, 66], ["lmf", "lmf", 167, 160, 72], ["aivora-india", "aivora-india", 558, 160, 54], ["assetly", "assetly", 173, 160, 50], ["nuanse", "nuanse", 111, 160, 58]];
 /* The row is printed twice so the loop has no seam; the copy is hidden from keyboards and screen readers. */
 const logoRow = (copy) => `<ul role="list"${copy ? ' aria-hidden="true" inert' : ""}>${clientLogos.map(([f, s, w, h, size]) => `<li><a href="/work/${s}/"${copy ? ' tabindex="-1"' : ""}><img src="/assets/clients/mono/${f}.webp" alt="${copy ? "" : esc(bySlug(s).name)}" width="${w}" height="${h}" style="--h:${size}" fetchpriority="low" decoding="async"></a></li>`).join("")}</ul>`;
 const steps = [["Discover", "Your business, your customers and the real problem."], ["Plan", "What to make, in what order, and how we will know it worked."], ["Create &amp; Build", "Designed, shot, written and built by one team."], ["Improve &amp; Grow", "Keep what works, change what doesn’t, and do more of it."]];
@@ -53,8 +53,8 @@ const serviceRows = (withMedia = true) => `<div class="expert" data-expert>
   ${withMedia ? `<div class="expert__stage" aria-hidden="true">${pillars.flatMap((p) => p.services).map(serviceBySlug).map((s, i) => `<div class="expert__img${i ? "" : " is-on"}" data-for="${s.slug}">${card(s.slug, { label: esc(s.name) })}</div>`).join("")}</div>` : ""}
 </div>`;
 
-/* Rings from the supergraphic pattern. A point rides each one. */
-const heroRings = '<circle class="hero__disc" cx="800" cy="900" r="800"/>' + [112, 212, 312, 412, 512, 612, 712].map((r, i) => `<circle cx="800" cy="900" r="${r}" fill="none" stroke="currentColor" stroke-width="30"/><g class="hero__orbit" style="--from:${[-70, 64, -40, 78, -62, 44, -74][i]}deg;--to:${[14, -26, 34, -12, 24, -33, 9][i]}deg"><circle cx="800" cy="${900 - r}" r="${[30, 26, 38, 30, 44, 28, 38][i]}"/></g>`).join("") + '<circle cx="800" cy="900" r="52"/>';
+/* Rings from the supergraphic pattern. Two points ride each ring, opposite each other, so one is always above the edge. */
+const heroRings = '<circle class="hero__disc" cx="800" cy="900" r="800"/>' + [112, 212, 312, 412, 512, 612, 712].map((r, i) => `<circle cx="800" cy="900" r="${r}" fill="none" stroke="currentColor" stroke-width="30"/><g class="hero__orbit" style="--at:${[14, -26, 34, -12, 24, -33, 9][i]}deg;--turn:${i % 2 ? -360 : 360}deg;--t:${[38, 52, 46, 64, 58, 76, 88][i]}s"><circle cx="800" cy="${900 - r}" r="${[30, 26, 38, 30, 44, 28, 38][i]}"/><circle cx="800" cy="${900 + r}" r="${[26, 32, 28, 40, 30, 42, 30][i]}"/></g>`).join("") + '<circle cx="800" cy="900" r="52"/>';
 const home = {
   path: "/", file: "index.html", name: "Home", og: "home", scripts: ["home"],
   title: "ARC Labs | Creative and Digital Marketing Agency in Bengaluru",
@@ -77,7 +77,7 @@ const home = {
 <section class="section flip" id="work" aria-labelledby="work-title"><span id="lab" class="anchor"></span><div class="wrap">
   <div class="head"><h2 class="l" id="work-title">Work you can<br>walk into.</h2><p>${btn("/work/", "See all work", true)}</p></div>
   <div class="tiles">
-    ${["quarter-stories", "melukote-cafe", "tesorio", "nook-43"].map((s) => tile(bySlug(s))).join("\n    ")}
+    ${["tesorio", "nook-43", "melukote-cafe", "quarter-stories"].map((s) => tile(bySlug(s))).join("\n    ")}
   </div>
   <div class="subhead"><h3 class="title">Digital experiences</h3><a class="link" href="/work/digital-experiences/">All eight projects</a></div>
   <div class="tiles">
@@ -94,7 +94,7 @@ const home = {
 
 <section class="rush flip" aria-labelledby="rush-title"><div class="rush__pattern" aria-hidden="true"></div><div class="wrap rush__in">
   <div class="rush__media">${card("creators-rush", { label: "Creators Rush" })}</div>
-  <div class="rush__text"><h2 class="l" id="rush-title">Good stories travel further.</h2><p class="lead">Creators Rush matches your brand with people your customers already listen to.</p><p>We find the right local creators and communities, agree the terms, write the brief and run it through to the report. That covers creator visits, content made for your own page, and college campaigns.</p><div class="actions">${btn("/creators-rush/", "See Creators Rush")}</div></div>
+  <div class="rush__text"><h2 class="l" id="rush-title">Good stories travel further.</h2><p class="lead">Creators Rush matches your brand with people your customers already listen to.</p><p>We find the right creators, agree the terms, write the brief and run it through to the report. Pick a goal and see who carries it.</p><div class="actions">${btn("/creators-rush/", "See Creators Rush")}</div></div>
 </div></section>
 
 <section class="section" aria-labelledby="film-title"><div class="wrap"><div class="head"><h2 class="l" id="film-title">Shot where<br>it happens.</h2><p>${btn("/work/photography-film/", "See photography and film", true)}</p></div><div class="reelwide">${loop("reel/arc-showreel", { alt: "Our showreel, starting with a pizza leaving the wood-fired oven at Tesorio" })}</div><p class="caption">Filmed for Melukote Cafe, Tesorio, Nook 43 and Quarter Stories.</p></div></section>
@@ -169,7 +169,7 @@ const colTop = (type, h1, lead) => `<section class="top"><div class="wrap">${cru
 const socialReels = [
   { film: "melukote/dosa-reel", title: "From batter to plate, Melukote Cafe", alt: "Reel: a masala dosa made from start to finish" },
   { film: "tesorio/last-slice", title: "The last slice, Tesorio", alt: "Reel: hands compete for the last slice of pizza" },
-  { film: "nook-43/brownie-reel", title: "Gone, Nook 43", alt: "Reel: a walnut brownie disappears bite by bite" },
+  { film: "nook-43/table-reel", title: "The table fills up, Nook 43", alt: "Reel: plates and drinks appear on a cafe table" },
   { film: "tesorio/kombucha", title: "Kombucha, three ways, Tesorio", alt: "Reel: three kombucha bottles on a wooden bar" },
 ];
 const socialPosts = [["tesorio/post-garden", "Tesorio post: Pull up a chair, showing the garden tables"], ["quarter-stories/poster-2027", "New Year poster for Quarter Stories"], ["nook-43/ig-corner", "Nook 43 post: It started with a corner"], ["tesorio/poster-shake", "Tesorio poster: a cheesecake shake on pink"], ["nook-43/poster-latte", "Nook 43 poster: a latte"], ["tesorio/post-oven", "Tesorio post: Brick by brick, showing the domed oven"], ["tesorio/poster-goat", "Pizza poster for Tesorio in yellow and red"], ["quarter-stories/poster-ribbon", "Christmas poster for Quarter Stories: a gold ribbon tree"]];
@@ -184,7 +184,7 @@ const social = {
   description: "Reels, posts and campaigns by ARC Labs for Melukote Cafe, Tesorio, Nook 43 and Quarter Stories, with earlier work for Svojas, Iconic Bengaluru and The Shallot Kitchen.",
   body: `${colTop("social", "Content built to be seen.", "Reels, posts and campaigns for places people actually go.")}
 <section class="section section--first" aria-labelledby="posts-title"><div class="wrap">${collectionNav("social")}<h2 class="vh" id="posts-title">Posts and posters</h2><div class="wallgrid">${socialPosts.map(([s, a]) => pic(s, { alt: a, sizes: "(min-width:900px) 25vw, 50vw" })).join("")}</div><p class="caption">Posts and posters for Tesorio, Nook 43 and Quarter Stories. Food in posters is styled artwork.</p></div></section>
-<section class="section flip" id="brands" aria-labelledby="brands-title"><div class="wrap"><h2 class="l" id="brands-title">Current clients.</h2><div class="tiles">${["melukote-cafe", "tesorio", "nook-43", "quarter-stories"].map((s) => tile(bySlug(s))).join("")}</div></div></section>
+<section class="section flip" id="brands" aria-labelledby="brands-title"><div class="wrap"><h2 class="l" id="brands-title">Current clients.</h2><div class="tiles">${["tesorio", "nook-43", "melukote-cafe", "quarter-stories"].map((s) => tile(bySlug(s))).join("")}</div></div></section>
 <section class="section" id="reels" aria-labelledby="reels-title"><div class="wrap"><h2 class="l" id="reels-title">Reels.</h2><div class="reels reels--grid">${socialReels.map(reel).join("")}</div><p class="caption">Shown without sound.</p></div></section>
 <section class="section section--tight" aria-labelledby="earlier-title"><div class="wrap"><h2 class="l" id="earlier-title">Earlier work and collaborations.</h2>
 ${records.filter((r) => r.types.includes("social")).map((r) => `<article class="earlier" id="${r.slug}"><div class="earlier__media">${recordMedia(r)}</div><div><h3 class="title">${esc(r.name)}</h3><p class="muted">${esc(r.kind)}</p><p>${earlier[r.slug].text}</p><ul class="plainlist" role="list">${earlier[r.slug].links.map(([l, u]) => `<li>${out(u, l)}</li>`).join("")}</ul></div></article>`).join("\n")}
@@ -222,9 +222,9 @@ const digital = {
   path: "/work/digital-experiences/", file: "work/digital-experiences/index.html", name: "Digital Experiences", og: "digital-experiences", parent: "/work/", collection: true,
   title: "Website and E-commerce Design Work | ARC Labs Bengaluru",
   description: "Websites and online stores by ARC Labs: The Possah, Velmont Design, Zingara, Fitness Garage, Assetly, NUANSE Studio and Aivora India, plus LMF in progress.",
-  body: `${colTop("digital", "Digital experiences built around real businesses.", "Every screen here is a real project. Visit the live ones and see for yourself.")}
+  body: `${colTop("digital", "Digital experiences built around real businesses.", "Every project here is real. Visit the live ones and see for yourself.")}
 <section class="section section--first" id="web-projects" aria-label="Projects"><div class="wrap">${collectionNav("digital")}
-${digitalList.map((w) => `<article class="screenrow" id="file-${w.slug}"><div class="screenrow__media" style="--stage:${w.ground || "#0d0d0e"}">${pic(w.cover.still, { alt: w.cover.alt, sizes: "(min-width:900px) 55vw, 100vw" })}${w.screens[2] ? pic(w.screens[2].still, { alt: w.screens[2].alt, sizes: "14vw" }) : ""}</div>
+${digitalList.map((w) => `<article class="screenrow" id="file-${w.slug}"><div class="screenrow__media${w.logoCard ? " screenrow__media--logo" : ""}" style="--stage:${w.ground || "#0d0d0e"}">${w.logoCard ? siteCard(w.slug) : pic(w.cover.still, { alt: w.cover.alt, sizes: "(min-width:900px) 55vw, 100vw" })}${!w.logoCard && w.screens[2] ? pic(w.screens[2].still, { alt: w.screens[2].alt, sizes: "14vw" }) : ""}</div>
 <div class="screenrow__text"><h2 class="title"><a href="${caseHref(w)}">${esc(w.name)}</a>${status(w.status)}</h2><p class="muted">${esc(w.kind)}</p><p>${esc(w.line)}</p>${chips(w.scope)}<p class="screenrow__links"><a class="link" href="${caseHref(w)}">See ${esc(w.name)}</a>${w.links.map((l) => out(l.url, l.label)).join("")}</p></div></article>`).join("\n")}
 </div></section>
 ${closing({ href: "/contact/?service=web-technology" })}`,
@@ -286,16 +286,16 @@ const formTail = (id, label, note) => `<div class="form__hp" aria-hidden="true">
 const done = (t, l) => `<div class="form__done" data-form-done tabindex="-1" hidden><p class="title">${t}</p><p>${l}</p></div>`;
 const reach = `<fieldset class="pairfield"><legend>How can we reach you? <span class="muted">One is enough.</span></legend>`;
 const faqs = [["How do you choose creators?", "We look at who follows them, what they usually post and whether they would plausibly walk into your business. Follower count comes after that."], ["How long does a campaign take?", "It depends on the number of creators and how quickly content is approved. We agree dates with you before anyone is booked."], ["Who owns the content?", "Usage is agreed in writing before the shoot: where you can post it, for how long, and whether it can run as an ad."], ["What does it cost?", "Creator fees, our fee and any ad spend are listed separately, so you can see what you are paying for."], ["Do we approve posts first?", "Yes. You see the content before it goes live. We check facts, prices and disclosure at the same time."], ["What do we get at the end?", "A report with every post, the numbers each platform shows, and what we would do differently."]];
+const goals = [["Bring people in", "Food, city and family creators visit, try it and show their followers the way to your door."], ["Launch something new", "Several voices in the same few days, so an opening or a new product feels like news."], ["Fill your own page", "Creators shoot, you post. Steady, natural footage for your feed and your ads."], ["Reach students", "Student pages, clubs and events, with an offer worth passing on."]];
 const rush = {
   path: "/creators-rush/", file: "creators-rush/index.html", name: "Creators Rush", og: "creators", scripts: ["contact"], serviceNode: "creators-rush",
   title: "Creators Rush: Influencer and UGC Campaigns in Bengaluru | ARC Labs",
-  description: "Creators Rush by ARC Labs plans and runs creator campaigns in Bengaluru: local creators, UGC and college communities, from shortlist and usage rights to the final report.",
-  body: `<section class="top rushtop"><div class="rushtop__pattern" aria-hidden="true"></div><div class="wrap"><p class="rushtop__name">Creators Rush</p><h1 class="xl">Creators that connect brands with real people.</h1><div class="case__intro"><p class="lead">From the right creator to the right content, we plan and coordinate creator-led campaigns around your audience and goal.</p><div class="actions">${btn("#launch", "Launch a campaign")}${btn("#join", "Join as a creator", true)}</div></div></div></section>
-<section class="section flip" id="formats" aria-labelledby="formats-title"><div class="wrap"><h2 class="l" id="formats-title">Three ways in.</h2>
-<div class="formats"><article>${card("local")}<h3 class="title">Local creators.</h3><p>People from your part of the city visit, try it and say what they think to followers who live nearby.</p></article>
-<article>${card("page", { soft: true })}<h3 class="title">Content for your page.</h3><p>Creators make the videos, you post them. Useful when you need steady, natural footage more than reach.</p></article>
-<article>${card("campus")}<h3 class="title">Campus and community.</h3><p>Student pages, campus events, stalls and shared offers, for launches that need a crowd.</p></article></div></div></section>
-<section class="section" aria-labelledby="run-title"><div class="wrap"><h2 class="l" id="run-title">How a campaign runs.</h2><ol class="online" role="list">${[["Brief and audience", "Who you want to reach and what they should do."], ["Shortlist and rights", "Creators who fit, with terms agreed up front."], ["Shoot", "We coordinate dates, places and people."], ["Approve and publish", "You sign off before anything goes live."], ["Report", "Every post, its numbers and what we learned."]].map(([a, b]) => `<li><h3 class="title">${a}</h3><p>${b}</p></li>`).join("")}</ol></div></section>
+  description: "Creators Rush by ARC Labs plans and runs creator campaigns in Bengaluru: food, style, fitness and student creators, UGC for your page, usage rights and a final report.",
+  body: `<section class="top"><div class="wrap"><p class="rushtop__name">Creators Rush</p><h1 class="xl">One idea.<br>Many voices.</h1><div class="case__intro"><p class="lead">We find the creators your customers already follow, brief them properly and run the campaign to the final report.</p><div class="actions">${btn("#launch", "Launch a campaign")}${btn("#join", "Join as a creator", true)}</div></div></div></section>
+<section class="section flip" id="map" aria-labelledby="map-title"><div class="wrap net">
+<div class="net__side"><h2 class="l" id="map-title">Pick a goal.<br>See the route.</h2><fieldset class="goals"><legend class="vh">Your goal</legend>${goals.map(([t, l], i) => `<label class="goal"><input type="radio" name="route" id="goal-${i + 1}"${i ? "" : " checked"} aria-describedby="goal-${i + 1}-text"><span class="goal__name">${t}</span><span class="goal__text" id="goal-${i + 1}-text">${l}</span></label>`).join("")}</fieldset></div>
+<div class="net__map">${netArt(1000, 860, "net__svg--wide")}${netArt(600, 760, "net__svg--tall")}</div></div></section>
+<section class="section" aria-labelledby="run-title"><div class="wrap"><h2 class="l" id="run-title">How a campaign runs.</h2><ol class="route" role="list">${[["Brief", "Who you want to reach and what they should do."], ["Shortlist", "Creators who fit, with fees and rights agreed up front."], ["Shoot", "We coordinate dates, places and people."], ["Approve", "You sign off before anything goes live."], ["Report", "Every post, its numbers and what we learned."]].map(([a, b]) => `<li><h3 class="title">${a}</h3><p>${b}</p></li>`).join("")}</ol></div></section>
 <section class="section section--tight" aria-labelledby="faq-title"><div class="wrap svc"><h2 class="title" id="faq-title">Common questions.</h2><div class="caps caps--one">${faqs.map(([q, a]) => `<details><summary><span>${q}</span></summary><div><p>${a}</p></div></details>`).join("")}</div></div></section>
 <section class="section flip" id="launch" aria-labelledby="launch-title"><div class="wrap formgrid"><div><h2 class="l" id="launch-title">Launch a campaign.</h2><p>For brands. Tell us who you want to reach and what for.</p></div><div>
 <form class="form" data-form="brand" action="mailto:${contact.email}" method="post">${field("b-name", "Your name", { auto: "name", required: true })}${field("b-business", "Brand or business", { auto: "organization", required: true })}${reach}${field("b-email", "Email", { type: "email", auto: "email" })}${field("b-phone", "Phone or WhatsApp", { type: "tel", auto: "tel", mode: "tel" })}</fieldset>${field("b-audience", "Who do you want to reach?", { optional: true, hint: "For example, students around Kalyan Nagar" })}${field("b-goal", "What are you promoting?", { area: true, optional: true, hint: "A launch, an offer, an event or a product" })}${field("b-budget", "Budget", { optional: true })}${formTail("b", "Send campaign brief", "We use this only to reply to you.")}</form>${done("Thanks. We’ll be in touch.", "We read every brief ourselves.")}</div></div></section>
