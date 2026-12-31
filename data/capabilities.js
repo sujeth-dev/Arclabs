@@ -5,7 +5,7 @@ export const capabilities = [
   {
     "slug": "websites",
     "name": "Websites",
-    "line": "Sites that explain what you do, earn trust and make the next step obvious.",
+    "line": "Pages that say what you do, load fast on a phone and show people how to reach you.",
     "solves": "Customers can't tell what you do or why to trust you.",
     "includes": [
       "structure",
@@ -13,14 +13,15 @@ export const capabilities = [
       "responsive build",
       "speed",
       "search basics",
-      "WhatsApp and Maps"
+      "WhatsApp",
+      "Maps"
     ],
     "service": "web-technology"
   },
   {
     "slug": "e-commerce",
     "name": "E-commerce",
-    "line": "Catalogues, product pages, payments and the systems behind a store that sells.",
+    "line": "An online store with your products, payments and orders in one place.",
     "solves": "You have products, but no easy way for people to buy them online.",
     "includes": [
       "catalogue",
@@ -35,20 +36,20 @@ export const capabilities = [
   {
     "slug": "lead-booking",
     "name": "Lead & Booking Systems",
-    "line": "Forms, WhatsApp, enquiries and bookings joined into one simple path from interest to action.",
+    "line": "Forms, WhatsApp and bookings set up so every enquiry reaches the right person.",
     "solves": "Interested people visit, then leave without getting in touch.",
     "includes": [
       "enquiry forms",
       "WhatsApp",
       "quote requests",
-      "booking and appointments"
+      "bookings"
     ],
     "service": "web-technology"
   },
   {
     "slug": "digital-presence",
     "name": "Digital Presence",
-    "line": "Google, Maps, search and social: everything around your website that helps people find you.",
+    "line": "Google, Maps and social pages that all show the same name, hours and number.",
     "solves": "A good business that's hard to find online.",
     "includes": [
       "Google Business Profile",
@@ -61,7 +62,7 @@ export const capabilities = [
   {
     "slug": "custom-systems",
     "name": "Custom Systems",
-    "line": "Custom applications, portals, internal tools and automation, built around how your business runs.",
+    "line": "Portals, internal tools and automation for the work you now do by hand.",
     "solves": "Work runs on spreadsheets, messages and repeated manual steps.",
     "includes": [
       "dashboards",
@@ -75,7 +76,7 @@ export const capabilities = [
   {
     "slug": "redesigns",
     "name": "Redesigns",
-    "line": "For when the business has moved on and the website hasn't.",
+    "line": "For when the business has moved on and the website hasn’t.",
     "solves": "The site no longer matches the quality of the business.",
     "includes": [
       "restructure",
@@ -88,71 +89,72 @@ export const capabilities = [
   {
     "slug": "branding-design",
     "name": "Branding & Design",
-    "line": "A distinctive identity, from your logo to the places people meet your business.",
+    "line": "A logo, colours and lettering that look the same on a menu, a sign and a phone.",
     "solves": "Your business needs a clear, consistent identity.",
     "includes": [
-      "identity direction",
-      "logo and visual system",
-      "brand applications"
+      "brand direction",
+      "logo",
+      "guidelines",
+      "menus, packaging and signage"
     ],
     "service": "branding-creative-design"
   },
   {
     "slug": "seo",
     "name": "SEO",
-    "line": "Search work that helps the right people discover your business.",
+    "line": "Pages that answer what your customers type into Google.",
     "solves": "Customers are searching, but your business is difficult to find.",
     "includes": [
-      "search and site review",
-      "useful page content",
-      "ongoing measurement"
+      "site and search review",
+      "new and improved pages",
+      "monthly checks"
     ],
     "service": "google-setup-seo"
   },
   {
     "slug": "google-maps-local",
     "name": "Google Maps & Local",
-    "line": "Help nearby customers find the right location and the next step.",
+    "line": "The right pin, hours, photos and phone number when someone nearby looks you up.",
     "solves": "Local customers need accurate information about your business.",
     "includes": [
       "Google Business Profile",
-      "location information",
-      "local search foundations"
+      "address, hours and services",
+      "local search setup"
     ],
     "service": "google-setup-seo"
   },
   {
     "slug": "ai-search",
     "name": "AI Search",
-    "line": "Make your business information clear for search experiences that use AI.",
+    "line": "Clear facts about your business that AI search tools can read and quote.",
     "solves": "Your information needs to be understandable beyond a traditional search listing.",
     "includes": [
-      "clear business information",
-      "useful structured content",
-      "search visibility review"
+      "business facts in one place",
+      "structured page data",
+      "a check of what AI tools say about you"
     ],
     "service": "google-setup-seo"
   },
   {
     "slug": "content",
     "name": "Content",
-    "line": "Useful words and visuals shaped around what your audience needs to know.",
+    "line": "Captions, articles and visuals about the things customers ask you.",
     "solves": "People need a reason to understand, trust and remember your business.",
     "includes": [
-      "content direction",
-      "website and social content",
-      "editorial planning"
+      "topics and calendar",
+      "website and social writing",
+      "photos and graphics"
     ],
     "service": "social-media-marketing"
   },
   {
     "slug": "social-media",
     "name": "Social Media",
-    "line": "A considered presence, with content and a rhythm that fit your business.",
+    "line": "Regular posts and reels, planned ahead and made for your page.",
     "solves": "Your social pages need a clear purpose and consistent direction.",
     "includes": [
-      "social direction",
-      "content planning",
+      "page direction",
+      "monthly plan",
       "publishing and review"
     ],
     "service": "social-media-marketing"
@@ -160,84 +162,85 @@ export const capabilities = [
   {
     "slug": "paid-ads",
     "name": "Paid Ads",
-    "line": "Campaigns built around a clear audience, offer and next step.",
+    "line": "Meta and Google ads built around one offer and the people you want to reach.",
     "solves": "You need to reach people beyond your existing audience.",
     "includes": [
-      "campaign planning",
-      "creative and landing-page direction",
-      "performance review"
+      "campaign plan",
+      "ads and landing page direction",
+      "results review"
     ],
     "service": "performance-marketing"
   },
   {
     "slug": "lead-generation",
     "name": "Lead Generation",
-    "line": "Connect the right audience with a clear reason to get in touch.",
+    "line": "Ads and pages that ask for an enquiry, a call or a booking.",
     "solves": "Attention needs a clearer path to an enquiry.",
     "includes": [
       "audience and offer",
-      "campaign enquiry paths",
-      "lead handover"
+      "enquiry form or WhatsApp link",
+      "handover to your team"
     ],
     "service": "performance-marketing"
   },
   {
     "slug": "art-film",
     "name": "Art & Film",
-    "line": "Images and films that give your business a recognisable point of view.",
+    "line": "Photographs and films of your own place, product and people.",
     "solves": "Your story needs visual work that feels like your business.",
     "includes": [
-      "creative direction",
-      "visual storytelling",
-      "campaign and social assets"
+      "shoot planning",
+      "photography",
+      "filming",
+      "edits for web and social"
     ],
     "service": "photography-film"
   },
   {
     "slug": "conversion",
     "name": "Conversion",
-    "line": "Make the path from interest to action easier to follow.",
+    "line": "We look at where visitors give up, then fix that page or form.",
     "solves": "People reach your site but struggle to take the next step.",
     "includes": [
-      "journey review",
-      "page and form improvements",
-      "measurement"
+      "page-by-page review",
+      "page and form changes",
+      "before and after numbers"
     ],
     "service": "web-technology"
   },
   {
     "slug": "crm",
     "name": "CRM",
-    "line": "Keep enquiries, customer information and follow-up connected.",
+    "line": "One list of customers, enquiries and follow-ups instead of five.",
     "solves": "Customer conversations are scattered across tools and messages.",
     "includes": [
-      "customer workflow planning",
+      "a map of how enquiries move today",
       "CRM setup and connections",
-      "follow-up processes"
+      "follow-up reminders"
     ],
     "service": "web-technology"
   },
   {
     "slug": "loyalty-retention",
     "name": "Loyalty & Retention",
-    "line": "Give customers a reason to return and a useful way to stay in touch.",
+    "line": "Offers, messages and reminders for people who have already bought from you.",
     "solves": "The relationship ends too soon after the first purchase.",
     "includes": [
-      "customer journeys",
-      "return-visit communications",
-      "retention programme planning"
+      "repeat-visit offers",
+      "WhatsApp and email messages",
+      "loyalty programme planning"
     ],
     "service": "web-technology"
   },
   {
     "slug": "analytics",
     "name": "Analytics",
-    "line": "Understand what people do and use that evidence to decide what comes next.",
+    "line": "See which pages, posts and ads bring enquiries, and which don’t.",
     "solves": "You need a clearer view of what is working.",
     "includes": [
-      "measurement planning",
+      "a measurement plan",
       "analytics setup",
-      "reporting and review"
+      "a report you can read"
     ],
     "service": "performance-marketing"
   }
@@ -248,7 +251,7 @@ export const outcomes = [
     "slug": "establish-your-presence",
     "name": "Establish your presence",
     "line": "A credible, distinctive identity.",
-    "need": "Starting something new, or ready for a clearer first impression?",
+    "need": "Starting something new, or outgrown the way you look?",
     "description": "Bring the way your business looks and the way it works online into one considered presence.",
     "capabilities": [
       "branding-design",
@@ -275,7 +278,7 @@ export const outcomes = [
     "slug": "get-found",
     "name": "Get found",
     "line": "Be easy to discover.",
-    "need": "A good business should be easier to find.",
+    "need": "People nearby are searching. Can they find you?",
     "description": "Connect useful content, search foundations and accurate local information around the people looking for you.",
     "capabilities": [
       "seo",
@@ -295,7 +298,7 @@ export const outcomes = [
     "slug": "reach-the-right-people",
     "name": "Reach the right people",
     "line": "Connect with your audience.",
-    "need": "Ready to reach beyond the people who already know you?",
+    "need": "Regulars know you. Now for everyone else.",
     "description": "Give your message a clear audience and a reason to travel, through social content, campaigns and creative work.",
     "capabilities": [
       "social-media",
@@ -318,7 +321,7 @@ export const outcomes = [
     "slug": "convert-and-grow",
     "name": "Convert & grow",
     "line": "Turn attention into customers.",
-    "need": "People are interested. Make the next step easier.",
+    "need": "People look, then leave without asking or buying.",
     "description": "Join the customer journey, enquiries and follow-up, then use what you learn to improve the experience.",
     "capabilities": [
       "conversion",

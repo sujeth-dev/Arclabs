@@ -9,7 +9,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [x] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
 - [x] 6. The eight website project pages
 - [x] 7. About, Contact, Privacy and 404
-- [ ] 8. Copy on every page: plain, short, specific, no repeated phrases, no claims we cannot prove
+- [x] 8. Copy on every page: plain, short, specific, no repeated phrases, no claims we cannot prove
 - [ ] 9. Motion: smooth, purposeful, and still when reduced motion is on
 - [ ] 10. Search: titles, descriptions, headings, internal links, structured data and share images
 - [ ] 11. Speed on the main pages: mobile performance 95 or higher, nothing jumping while loading
@@ -36,3 +36,4 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - Release approval, client sign-off, form ID, analytics ID and Privacy page review (see `TODO.md`).
 - Is there paid ads or search work we may show on Performance Marketing and Google Setup & SEO? Both pages use posters and websites for now.
 - What are the Instagram names for Nook 43 and Quarter Stories? Their pages have no Instagram button until these are confirmed.
+- Read the nineteen service descriptions on the Services page and confirm each one is something ARC Labs offers.

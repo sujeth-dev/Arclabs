@@ -56,7 +56,7 @@ function banner() {
   const el = document.createElement("section");
   el.className = "consent ink";
   el.setAttribute("aria-label", "Analytics consent");
-  el.innerHTML = `<p>We'd like to use Google Analytics to see which pages help visitors. No ads, no selling data. <a class="link" href="/privacy/">Privacy</a></p>
+  el.innerHTML = `<p>We’d like to use Google Analytics to see which pages help visitors. No ads, no selling data. <a class="link" href="/privacy/">Privacy</a></p>
     <div class="consent__actions"><button class="btn btn--sm" type="button" data-consent="granted">Allow</button><button class="btn btn--sm btn--ghost" type="button" data-consent="denied">No thanks</button></div>`;
   el.addEventListener("click", (e) => {
     const b = e.target.closest("[data-consent]");

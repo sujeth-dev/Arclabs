@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Copy on every page
+
+**Reviewed:** all visible text on the 30 pages, including repeated phrases, numbers and claims. The counts on Brand Identity (thirteen colour pairs, ten marks, two systems) match what the page shows. Client taglines and main headings were left alone.
+
+**Changed:** the nineteen specific services on the Services page, which leaned on repeated phrases such as "next step" and "interest to action", now say what the work is; three outcome lines and one question are plainer; "three months of posts" is gone because it cannot be proved; "Most businesses" on About is now "Many businesses"; links to website projects say "See", since those pages now show the work rather than describe it; apostrophes are consistent.
+
+**Validation:** Services reviewed at 1440, 768 and 390 pixels, with every item open. `npm run check` passes (688 internal references). Behaviour 38/38. Page, width and theme combinations 240/240. Axe: 76 states, no violations, run before the last four wording edits. Search audit passes locally on 29 pages.
+
 ## 2026-12-31 - About, Contact, Privacy and 404
 
 **Found and fixed:** the About heading split "growth-minded" across two lines on phones; on Contact the business box was not marked optional, the button only said "Send", one divider was short and the service choices took seven rows on phones, now five; Privacy did not mention the cookies Google Analytics sets when allowed; choosing "No thanks" after allowing analytics did not stop it on that page or clear its cookies, and now does; the 404 page has its own ARC drawing. Analytics is still off, because no ID is set.

@@ -10,11 +10,11 @@ export const services = [
   {
     slug: "social-media-marketing", name: "Social Media Marketing", need: "social-media",
     line: "A page people want to follow, planned, made and posted for you.",
-    helps: "You post when you remember to, and it shows. We give your page a clear idea, a steady rhythm and work that looks like it came from one place.",
+    helps: "You post when you remember to, and it shows. We give your page a clear idea, a regular schedule and work that looks like it came from one place.",
     deliverables: ["Audience and competitor research", "Content pillars and a monthly calendar", "Reels, posts, carousels and stories", "Creative direction and copy", "Publishing and community replies", "A monthly report in plain words"],
     supply: ["Access to your accounts", "One person who can approve work", "Time on site for shoots"],
     engagement: ["Ongoing", "Campaign"], examples: ["melukote-cafe", "tesorio", "quarter-stories"],
-    note: "Follower growth depends on many things we don't control, so we report what happened rather than promise a number.",
+    note: "Follower growth depends on many things we don’t control, so we report what happened rather than promise a number.",
   },
   {
     slug: "creators-rush", name: "Creators Rush", need: "creators-rush", href: "/creators-rush/",
@@ -28,7 +28,7 @@ export const services = [
     deliverables: ["Meta and Google campaign setup", "Audience and offer planning", "Ad creative and copy", "Landing page direction", "Creative testing and retargeting", "Conversion tracking and reporting"],
     supply: ["An ad budget, paid directly to the platform", "Your offer and any limits on it", "Access to your ad accounts and website"],
     engagement: ["Campaign", "Ongoing"], examples: ["quarter-stories"], examplesTitle: "Campaign posters we made.",
-    note: "Your ad spend is separate from our fee. We don't guarantee a return; we do show you where the money went.",
+    note: "Your ad spend is separate from our fee. We don’t guarantee a return; we do show you where the money went.",
   },
   {
     slug: "google-setup-seo", name: "Google Setup & SEO", need: "seo",
@@ -44,7 +44,7 @@ export const services = [
     slug: "photography-film", name: "Photography & Film", need: "art-film",
     line: "Food, spaces and people, shot where they actually are.",
     hero: { still: "tesorio/brownie-wide", alt: "A brownie with ice cream in a cast-iron pan" },
-    helps: "One good shoot can feed your menu, your website and three months of posts. We plan it that way from the start.",
+    helps: "One good shoot can feed your menu, your website and your posts. We plan it that way from the start.",
     deliverables: ["Menu and catalogue photography", "Food and drink", "Product and e-commerce", "Interiors", "Brand and campaign films", "Reels", "Retouching, editing and exports for every format"],
     supply: ["The space, the product and someone who knows both", "A shot list we agree together", "Permission from anyone who appears"],
     engagement: ["Project", "Ongoing"], examples: ["tesorio", "nook-43", "melukote-cafe", "quarter-stories"],
