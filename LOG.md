@@ -2,6 +2,16 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Client pages in each client's brand
+
+**Changed at the owner's request:** Tesorio, Nook 43, Quarter Stories and Melukote Cafe each have a page in their own brand: logo and pattern first, then name, one line, the Instagram name where confirmed, and six pictures or reels. The brief, approach and deliverables text is gone. Cream shows the brand by day and Ink by evening. Headings use Playfair Display for Tesorio and Fraunces for Nook 43, both under the SIL Open Font License.
+
+**Found and fixed:** the Quarter Stories crest sat under the header on small screens; the Tesorio page took 2.8 seconds to show its largest element on mobile because of a heavy logo file, now 2.0 seconds.
+
+**Validation:** reviewed at 1440, 768 and 390 pixels in both themes; a reel plays inside the grid. `npm run check` passes (765 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Mobile Lighthouse performance: Tesorio 99, Nook 43 98, Quarter Stories 98, Melukote Cafe 100.
+
+**Not done yet:** the eight website project pages get the same treatment next. Files needed for later are listed in `LOOP.md`.
+
 ## 2026-12-31 - Services refinements
 
 **Found and fixed:** the photography hero left empty space under its picture; the branding pattern showed hairline seams; example tiles in one row had different heights on tablets; the single example on Performance Marketing filled more than a screen on desktop; intro lines left one or two words alone; the engagement line needed a comma and its note needed space; the Services closing said "Tell us" twice. The example headings on Performance Marketing and Google Setup & SEO now say what the work is, because those projects are not recorded as ad or search work.

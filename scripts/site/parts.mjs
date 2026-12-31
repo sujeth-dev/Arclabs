@@ -93,10 +93,10 @@ export const footer = `<footer class="footer">
 
 export const crumbs = (trail) => `<nav class="crumbs" aria-label="Breadcrumb"><ol role="list">${trail.map(([n, h]) => `<li>${h ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join("")}</ol></nav>`;
 
-export function page({ path, title, description, og = "home", body, scripts = [], css = [], ld, robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", preload = "", canonical }) {
+export function page({ path, title, description, og = "home", body, scripts = [], css = [], ld, robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", preload = "", canonical, brand }) {
   const url = config.siteUrl + (canonical || path), img = `${config.siteUrl}/assets/og/${og}.jpg`, t = esc(title), d = esc(description);
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${brand ? ` data-brand="${brand}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -133,7 +133,7 @@ export function page({ path, title, description, og = "home", body, scripts = []
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/inter-tight-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/${{ tesorio: "playfair-display-800", "nook-43": "fraunces-500" }[brand] || "inter-tight-800"}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="/css/styles.css">
 ${css.map((c) => `<link rel="stylesheet" href="/css/${c}.css">\n`).join("")}<script>(function(d){var t;try{t=localStorage.getItem("arc-theme")}catch(e){}d.dataset.theme=t==="light"?"light":"dark";d.classList.add("js","motion")})(document.documentElement)</script>

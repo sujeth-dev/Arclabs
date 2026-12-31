@@ -6,7 +6,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [x] 2. Services and the six service pages
 - [ ] 3. Creators Rush, including both forms
 - [ ] 4. Work page, filters and the four collections
-- [ ] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
+- [x] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
 - [ ] 6. The eight website project pages
 - [ ] 7. About, Contact, Privacy and 404
 - [ ] 8. Copy on every page: plain, short, specific, no repeated phrases, no claims we cannot prove
@@ -19,8 +19,17 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 ## Review changes
 
 - [x] Header and footer: glass, one-sided, more of the ARC mark
+- [x] Client pages: full brand feel, name, logo, pattern, Instagram, a short grid, very little text
+- [ ] The eight website project pages: same treatment, each in its own brand (do with item 6)
+
+## Later: needs time or new files
+
+- Nook 43: larger exports of the three Instagram posts (`ig-lamps`, `ig-corner`, `ig-pincode` are only 440 pixels wide).
+- Melukote Cafe: a larger logo and the brand's own pattern and lettering, if they exist.
+- Tesorio: the brand's own pattern and lettering files, if they exist.
 
 ## Needs owner
 
 - Release approval, client sign-off, form ID, analytics ID and Privacy page review (see `TODO.md`).
 - Is there paid ads or search work we may show on Performance Marketing and Google Setup & SEO? Both pages use posters and websites for now.
+- What are the Instagram names for Nook 43 and Quarter Stories? Their pages have no Instagram button until these are confirmed.

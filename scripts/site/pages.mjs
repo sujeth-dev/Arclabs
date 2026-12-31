@@ -7,7 +7,7 @@ import { logos } from "../../data/logos.js";
 import { films, stills } from "../../data/media.js";
 import { contact } from "../../js/config.js";
 import { esc, icon, arrow, out, btn, pic, loop, reel, media, chips, closing, crumbs } from "./parts.mjs";
-import { card, banner, clientCard, clientGround } from "./cards.mjs";
+import { card, banner, brandCover, clientCard, clientGround } from "./cards.mjs";
 
 const exhibits = (await readFile("scripts/site/brand-exhibits.html", "utf8")).replace(/\r\n/g, "\n");
 const logoMotion = (await readFile("scripts/site/logo-motion.svg", "utf8")).replace(/\r\n/g, "\n").trim();
@@ -133,9 +133,6 @@ function block(b) {
   const col = (n) => `(min-width:900px) ${Math.round(100 / n)}vw, 100vw`;
   if (b.wide) return `<div class="story__wide">${pic(b.wide.still, { alt: b.wide.alt, sizes: "100vw" })}${note}</div>`;
   if (b.pair) return `<div class="wrap"><div class="story__grid" style="--n:2">${b.pair.map((m) => pic(m.still, { alt: m.alt, sizes: col(2) })).join("")}</div>${note}</div>`;
-  if (b.trio) return `<div class="wrap"><div class="story__grid" style="--n:3">${b.trio.map((m) => pic(m.still, { alt: m.alt, sizes: col(3) })).join("")}</div>${note}</div>`;
-  if (b.reels) { const two = b.reels.length === 2; return `<div class="wrap"><div class="reels" style="--n:${Math.max(3, b.reels.length)}">${b.reels.map(reel).join("")}${two ? `<p class="title reels__note">${esc(b.note)}</p>` : ""}</div>${two ? "" : note}</div>`; }
-  if (b.posters) return `<div class="posters${b.pattern ? " posters--pattern" : ""}" style="--stage:${b.ground}${b.pattern ? `;--pattern:url(/media/work/${b.pattern}-${stills[b.pattern].widths.at(-1)}.webp);--tile:${b.tile ? `${b.tile}px` : "cover"}` : ""}"><div class="wrap"><div class="posters__row" style="--n:${b.posters.length}">${b.posters.map((m) => pic(m.still, { alt: m.alt, sizes: `(min-width:900px) ${Math.round(100 / b.posters.length)}vw, 50vw` })).join("")}</div></div></div>${b.note ? `<div class="wrap posters__note">${note}</div>` : ""}`;
   if (b.words) return `<div class="wrap"><p class="story__words title">${esc(b.words)}</p></div>`;
   if (b.screens) return `<div class="wrap"><div class="screens">${pic(b.screens.desktop, { alt: b.screens.alt, sizes: "(min-width:900px) 70vw, 100vw" })}${pic(b.screens.mobile, { alt: b.screens.altMobile, sizes: "(min-width:900px) 22vw, 60vw" })}</div></div>`;
   return "";
@@ -143,17 +140,31 @@ function block(b) {
 const light = (hex = "#000000") => [1, 3, 5].reduce((n, i, k) => n + parseInt(hex.slice(i, i + 2), 16) * [0.3, 0.59, 0.11][k], 0) > 140;
 const groundOf = (w) => clientGround[w.slug] || w.ground || "#0d0d0e";
 const digitalStory = (w) => [{ screens: { desktop: `${w.slug}/${w.cover.still.endsWith("-2") ? "desktop" : "desktop-2"}`, mobile: `${w.slug}/mobile`, alt: `A second view of the ${w.name} website`, altMobile: `The ${w.name} website on a phone` } }];
+/* A client page in the client's own colours, lettering and pattern: who they are, then the pictures. */
+const brandPage = (w, col, next) => `<article class="brand">
+<div class="brand__cover">${brandCover(w.slug)}</div>
+<header class="wrap brand__head">${crumbs([["Work", "/work/"], [col.name, `/work/${col.slug}/`], [w.name]])}
+  <h1 class="xl">${esc(w.name)}</h1>
+  <p class="brand__kind">${esc(w.kind)}</p>
+  <p class="lead">${esc(w.line)}</p>
+  ${w.handle ? `<div class="actions">${out(w.links[0].url, `@${w.handle}`, "btn brand__handle")}</div>` : ""}
+</header>
+<section class="wrap" aria-labelledby="grid"><h2 class="vh" id="grid">From the grid.</h2>
+<ul class="iggrid" role="list">${w.grid.map((m) => `<li>${m.film ? reel(m) : pic(m.still, { alt: m.alt, sizes: "(min-width:760px) 33vw, 50vw" })}</li>`).join("")}</ul>
+${w.note ? `<p class="caption">${esc(w.note)}</p>` : ""}
+<p class="brand__more">By ARC Labs: ${w.services.map(serviceBySlug).map((s) => `<a class="link" href="${serviceHref(s)}">${esc(s.name)}</a>`).join(", ")}</p></section>
+</article>
+${nextLink(next)}`;
+const nextLink = (next) => `<a class="next${light(groundOf(next)) ? " next--light" : ""}" style="--stage:${groundOf(next)}" href="${caseHref(next)}"><span class="wrap next__text"><span>Next project</span><span class="xl">${esc(next.name)}.</span></span></a>`;
 const projectPages = work.map((w, i) => {
-  const next = work[(i + 1) % work.length], digital = w.types[0] === "digital";
-  const hero = digital
-    ? `<div class="case__stage" style="--stage:${w.ground || "#101010"}"><div class="wrap">${pic((w.hero || w.cover).still, { alt: (w.hero || w.cover).alt, eager: true, sizes: "(min-width:900px) 80vw, 100vw" })}</div></div>`
-    : `<div class="case__hero">${w.hero.film ? loop(w.hero.film, { alt: w.hero.alt, eager: true }) : pic(w.hero.still, { alt: w.hero.alt, eager: true, sizes: "100vw" })}</div>`;
+  const next = work[(i + 1) % work.length];
+  const hero = `<div class="case__stage" style="--stage:${w.ground || "#101010"}"><div class="wrap">${pic((w.hero || w.cover).still, { alt: (w.hero || w.cover).alt, eager: true, sizes: "(min-width:900px) 80vw, 100vw" })}</div></div>`;
   const story = w.story || digitalStory(w);
   const col = collections.find((c) => c.type === w.types[0]);
   return {
-    path: caseHref(w), file: `work/${w.slug}/index.html`, name: w.name, og: w.slug, parent: "/work/", project: w,
+    path: caseHref(w), file: `work/${w.slug}/index.html`, name: w.name, og: w.slug, parent: "/work/", project: w, brand: w.grid && w.slug,
     title: `${w.name}: ${w.scope.slice(0, 2).join(" and ").replace(/^(.)(.*)$/, (_, a, b) => a + b.toLowerCase())} | ARC Labs`, description: w.description,
-    body: `<article class="case">
+    body: w.grid ? brandPage(w, col, next) : `<article class="case">
 <header class="top top--case"><div class="wrap">${crumbs([["Work", "/work/"], [col.name, `/work/${col.slug}/`], [w.name]])}
   <h1 class="xl">${esc(w.name)}.</h1>
   <div class="case__intro"><p class="lead">${esc(w.line)}</p>
@@ -165,7 +176,7 @@ ${hero}
 <div class="wrap case__end"><section aria-labelledby="made"><h2 class="title" id="made">What we made.</h2><ul class="plainlist" role="list">${w.deliverables.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></section>
 <section aria-labelledby="more"><h2 class="title" id="more">Go further.</h2><ul class="plainlist" role="list">${w.links.map((l) => `<li>${out(l.url, l.label)}</li>`).join("")}${w.services.map(serviceBySlug).map((s) => `<li><a class="link" href="${serviceHref(s)}">${esc(s.name)}</a></li>`).join("")}<li><a class="link" href="/contact/?service=${w.services[0]}">Start something like this</a></li></ul></section></div>
 </article>
-<a class="next${light(groundOf(next)) ? " next--light" : ""}" style="--stage:${groundOf(next)}" href="${caseHref(next)}"><span class="wrap next__text"><span>Next project</span><span class="xl">${esc(next.name)}.</span></span></a>`,
+${nextLink(next)}`,
   };
 });
 

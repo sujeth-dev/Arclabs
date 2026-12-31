@@ -5,6 +5,8 @@
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("/assets/fonts/inter-600.woff2") format("woff2"); }
 @font-face { font-family: "Inter Tight"; font-weight: 700; font-display: swap; src: url("/assets/fonts/inter-tight-700.woff2") format("woff2"); }
 @font-face { font-family: "Inter Tight"; font-weight: 800; font-display: swap; src: url("/assets/fonts/inter-tight-800.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 800; font-display: swap; src: url("/assets/fonts/playfair-display-800.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 500; font-display: swap; src: url("/assets/fonts/fraunces-500.woff2") format("woff2"); }
 /* Metric-matched stand-in, so headlines do not jump when the font arrives. */
 @font-face { font-family: "Tight Fallback"; font-weight: 700 800; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 95%; ascent-override: 102%; descent-override: 25%; line-gap-override: 0%; }
 
@@ -196,7 +198,6 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .reels--grid { --n: 4; margin-top: 28px; }
 .reel__play { position: relative; display: block; overflow: hidden; background: #0d0d0e; }
 .reel :is(img, video) { width: 100%; height: auto; }
-.reels__note { align-self: end; padding: 0 0 34px 8%; }
 .reel__btn { position: absolute; left: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; background: #F1EEE5; color: #17181A; display: grid; place-items: center; transition: transform .45s var(--ease); }
 .reel__btn svg { width: 22px; }
 .reel__play:hover .reel__btn { transform: scale(1.12); }
@@ -334,11 +335,6 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .story__grid img, .story__wide img, .screens img { width: 100%; }
 .story__wide .caption { padding-inline: var(--edge); }
 .story__words { max-width: 28em; }
-.posters { background: var(--stage); color: #F1EEE5; padding-block: clamp(40px, 6vw, 104px); }
-.posters__row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); align-items: center; }
-.posters--pattern { background: var(--pattern) center / var(--tile) var(--stage); }
-.posters__row img { box-shadow: 0 18px 50px rgb(0 0 0 / .28); }
-.posters__note { margin-top: calc(clamp(40px, 6vw, 104px) * -1 + 4px); }
 .wallgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 28px; }
 .tiles__more { margin-top: 40px; }
 .wallgrid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -346,6 +342,41 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .case__end { display: grid; grid-template-columns: 1fr 1fr; gap: 40px calc(var(--gap) * 3); padding-block: var(--section); }
 .plainlist { margin-top: 16px; }
 .plainlist li { padding-block: 5px; }
+/* ------------------------------------- client pages, in the client's brand
+   Cream shows the brand by day, Ink by evening. The footer stays ARC Labs. */
+[data-brand] :is(.nav, main) { color: var(--fg); }
+[data-brand] main { background: var(--bg); }
+[data-brand="melukote-cafe"] :is(.nav, main) { --bg: light-dark(#F1E3C8, #3A1C0C); --fg: light-dark(#4A2410, #F6E8CD); --muted: light-dark(#6E4A30, #D9BE97); --rule: light-dark(#D9C39C, #64402A); --rule-strong: light-dark(#8F6A47, #A98560); }
+[data-brand="tesorio"] :is(.nav, main) { --bg: light-dark(#F7F0E0, #2A130A); --fg: light-dark(#3A1A0E, #F9EFDC); --muted: light-dark(#6B4A3A, #D8B998); --rule: light-dark(#DFD0B4, #573324); --rule-strong: light-dark(#94745C, #A47C5F); }
+[data-brand="nook-43"] :is(.nav, main) { --bg: light-dark(#EFE3CC, #241611); --fg: light-dark(#2F1C14, #F2E6CF); --muted: light-dark(#694C3B, #CBB08C); --rule: light-dark(#D3C09D, #4E382C); --rule-strong: light-dark(#8E7255, #9C7E5B); }
+[data-brand="quarter-stories"] :is(.nav, main) { --bg: light-dark(#F5E8CF, #2B070D); --fg: light-dark(#4A0D18, #F3D9A2); --muted: light-dark(#73403F, #D2A98B); --rule: light-dark(#DCC6A0, #5A2229); --rule-strong: light-dark(#9A6F5C, #A56C5C); }
+[data-brand="tesorio"] main { --display: "Playfair Display", Georgia, serif; }
+[data-brand="nook-43"] main { --display: "Fraunces", Georgia, serif; }
+.brand { padding-bottom: var(--section); }
+.brand__cover { overflow: hidden; margin-top: calc(var(--nav-h) * -1); }
+.brand__cover > * { width: 100%; height: clamp(400px, 48vw, 84svh); }
+.brand__cover > .brand__crest { height: clamp(400px, 56.25vw, 100svh); }
+.brand__cover img.cc__logo { position: relative; height: auto; width: clamp(150px, 19vw, 300px); margin-top: 48px; }
+.brand__cover img.cc__logo--plate { width: clamp(260px, 34vw, 520px); padding: 3% 3.4%; background: var(--g); }
+.brand__cover .cc--check { background-image: url("/media/work/nook-43/check-rust-1920.webp"); }
+:root[data-theme="light"] .brand__cover .cc--check { background-image: url("/media/work/nook-43/check-brass-1920.webp"); }
+.brand__crest img { width: 100%; height: 100%; object-fit: cover; }
+[data-brand="tesorio"] .brand__cover::after { content: ""; display: block; height: 32px; background: repeating-conic-gradient(#F7F0E0 0 25%, #A32A1C 0 50%) 0 0 / 32px 32px; }
+.brand__head { padding-block: clamp(28px, 3vw, 48px) clamp(40px, 5vw, 80px); }
+.brand__head .xl { margin-top: clamp(20px, 2.4vw, 40px); }
+[data-brand] .next { --display: "Inter Tight", "Tight Fallback", Arial, sans-serif; }
+[data-brand="tesorio"] .brand .xl, [data-brand="nook-43"] .brand .xl { letter-spacing: -.025em; line-height: 1; }
+[data-brand="nook-43"] .brand .xl { font-weight: 500; }
+.brand__kind { margin-top: 14px; color: var(--muted); font-weight: 500; }
+.brand__head .lead { margin-top: 20px; max-width: 26em; text-wrap: balance; }
+.brand__head .actions { margin-top: 28px; }
+.brand__handle { max-width: 100%; }
+.iggrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+.iggrid :is(img, video) { width: 100%; height: auto; aspect-ratio: 4 / 5 !important; object-fit: cover; }
+.iggrid video { background: #0d0d0e; object-fit: contain; }
+.iggrid figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.brand__more { margin-top: clamp(28px, 3vw, 48px); }
+
 .next { position: relative; display: block; overflow: hidden; background: var(--stage); color: #F1EEE5; }
 .next:hover .xl { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
 .next--light { color: #17181A; }
@@ -519,11 +550,10 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .tile, .tile:not([style*="--span:12;"], [style*="--span:4;"]) { grid-column: auto; }
   .tile .tile__media, .tile:not([style*="--span:12;"]) .tile__media { aspect-ratio: 5 / 4; }
   .outcomes { grid-template-columns: minmax(0, 1fr); }
-  .reels, .posters__row, .wallgrid, .online { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .posters__row > :last-child:nth-child(3) { grid-column: 1 / -1; }
-  .story .reels { grid-template: none / auto-flow 66%; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
-  .story .reels > * { scroll-snap-align: start; }
+  .reels, .wallgrid, .online { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile[data-types^="digital"]:not([style*="--span:12;"]) .tile__media { aspect-ratio: 16 / 10; }
+  .iggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand__cover > *, .brand__cover > .brand__crest { height: 104vw; }
   .reel__btn { width: 46px; height: 46px; left: 10px; bottom: 10px; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shot--wide { aspect-ratio: 3 / 2; }
@@ -558,3 +588,12 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html.motion { scroll-behavior: auto; } }
 :root[data-motion="reduced"] :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
 @media print { .nav, .footer, .close, .loop__btn { display: none; } }
+/* Keeps the crest clear of the header; the pattern fades in behind the glass. */
+@media (max-width: 899px) {
+  .brand__crest { background: #2F0810; }
+  .brand__crest img { transform: translateY(38px); -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
+}
+@media (max-width: 759px) {
+  .brand__cover .cc--check { background-image: url("/media/work/nook-43/check-rust-960.webp"); }
+  :root[data-theme="light"] .brand__cover .cc--check { background-image: url("/media/work/nook-43/check-brass-960.webp"); }
+}

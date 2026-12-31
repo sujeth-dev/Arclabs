@@ -9,7 +9,9 @@
    sector  hospitality | retail | fitness | b2b
    status  Ongoing | In progress | Live | Ready for launch | Completed | Earlier work
    cover   { still } or { film } plus alt, ratio (grid crop) and span (columns)
-   story   blocks: wide, pair, trio, reels, posters, screens, words
+   grid    client page in the client's own brand: six pictures or reels, no case study
+   handle  Instagram name, only when confirmed
+   story   website and platform projects: wide, pair, screens, words
 */
 
 export const collections = [
@@ -34,25 +36,15 @@ export const work = [
     description: "Reels, food photography and social content for Melukote Cafe, a South Indian cafe. Work by ARC Labs, Bengaluru.",
     cover: { still: "melukote/dosa-tawa", alt: "A masala dosa crisping on a black iron tawa at Melukote Cafe" },
     hero: { still: "melukote/leaf-meal", alt: "A full South Indian meal laid out on a banana leaf at Melukote Cafe" },
-    brief: "People already love the food at Melukote Cafe. The content needed to make you hungry before you had read a word.",
-    approach: "We film in the kitchen while it works: batter hitting the tawa, vadas turning in hot oil, a leaf meal filling up one spoon at a time. The camera stays on hands and food, and the edit follows the cooking.",
-    story: [
-      { pair: [
-        { still: "melukote/cone-dosa", alt: "A cone dosa standing on a banana leaf with sambar and chutney" },
-        { still: "melukote/rice-bowl", alt: "Fried rice in a steel bowl on a wooden table" },
-      ] },
-      { reels: [
-        { film: "melukote/dosa-reel", title: "From batter to plate", alt: "Reel: a masala dosa made from start to finish" },
-        { film: "melukote/leaf-reel", title: "The leaf meal", alt: "Reel: a banana leaf meal being served and eaten" },
-      ], note: "Two reels, shot and cut by ARC Labs." },
-      { wide: { still: "melukote/spread", alt: "Starters, noodles and rice shared across a wooden table" } },
-      { trio: [
-        { still: "melukote/gobi", alt: "Crisp fried starter on a banana leaf plate" },
-        { still: "melukote/coffee-cup", alt: "Filter coffee in a steel tumbler and davara" },
-        { still: "melukote/noodles", alt: "Noodles in a hammered steel bowl" },
-      ] },
+    handle: "melukotecafeofficial",
+    grid: [
+      { still: "melukote/cone-dosa", alt: "A cone dosa standing on a banana leaf with sambar and chutney" },
+      { still: "melukote/coffee-cup", alt: "Filter coffee in a steel tumbler and davara" },
+      { still: "melukote/gobi", alt: "Crisp fried starter on a banana leaf plate" },
+      { film: "melukote/dosa-reel", title: "From batter to plate", alt: "Reel: a masala dosa made from start to finish" },
+      { still: "melukote/leaf-meal", alt: "A full South Indian meal laid out on a banana leaf" },
+      { still: "melukote/rice-bowl", alt: "Fried rice in a steel bowl on a wooden table" },
     ],
-    deliverables: ["Instagram reels, filmed in the kitchen", "Dish photography", "Editing and colour", "Social content planning"],
     links: [{ label: "Melukote Cafe on Instagram", url: "https://www.instagram.com/melukotecafeofficial/" }],
     services: ["social-media-marketing", "photography-film"],
   },
@@ -64,39 +56,16 @@ export const work = [
     description: "Menu photography, campaign posters, social content and reels for Tesorio, a sourdough pizza kitchen. Work by ARC Labs, Bengaluru.",
     cover: { still: "tesorio/margherita", alt: "A margherita with basil on a dark wooden board" },
     hero: { still: "tesorio/table-wide", alt: "Garlic bread on a wooden board, surrounded by nine small pots of toppings" },
-    brief: "Tesorio has an open-air garden and a wood-fired oven, and a long menu to introduce. Every post had to feel like sitting at that table.",
-    approach: "We photographed the menu where it is eaten, on the dark wood tables with the garden behind. Around the photographs we built the posters: loud colour for launches, quieter ones for the story of the dough.",
-    story: [
-      { posters: [
-        { still: "tesorio/poster-goat", alt: "Campaign poster for Tesorio: a pizza on a yellow and red ground" },
-        { still: "tesorio/poster-fizz", alt: "Campaign poster for Tesorio: Pick your fizz, three kombucha bottles" },
-        { still: "tesorio/poster-shake", alt: "Campaign poster for Tesorio: a cheesecake shake on pink" },
-        { still: "tesorio/poster-first-slice", alt: "New Year poster for Tesorio: the first slice of 2027" },
-      ], ground: "#7a1a12", note: "New menu and New Year campaign posters. Food in posters is styled artwork." },
-      { trio: [
-        { still: "tesorio/pepperoni", alt: "Pepperoni pizza on a round wooden board" },
-        { still: "tesorio/burrata", alt: "Burrata salad on a wooden table in the garden" },
-        { still: "tesorio/berry-mint", alt: "A deep pink berry drink with mint and pomegranate, garden behind" },
-      ] },
-      { wide: { still: "tesorio/brownie-wide", alt: "A brownie with ice cream and chocolate sauce in a cast-iron pan" } },
-      { posters: [
-        { still: "tesorio/dictionary-english", alt: "Tesorio dictionary post in English" },
-        { still: "tesorio/dictionary-kannada", alt: "Tesorio dictionary post in Kannada" },
-        { still: "tesorio/dictionary-italian", alt: "Tesorio dictionary post in Italian" },
-      ], ground: "#c98a2b", note: "One word, three languages." },
-      { trio: [
-        { still: "tesorio/coffee", alt: "A cappuccino with a chocolate pattern and coffee beans" },
-        { still: "tesorio/cannelloni", alt: "Baked cannelloni with toast on a white plate" },
-        { still: "tesorio/kiwi", alt: "A tall kiwi cooler in the garden" },
-      ] },
-      { posters: [
-        { still: "tesorio/poster-48", alt: "Carousel cover for Tesorio: 48 hours, one perfect slice" },
-        { still: "tesorio/poster-mix", alt: "Carousel slide: The mix, it starts with four ingredients" },
-        { still: "tesorio/poster-rest", alt: "Carousel slide: The rest, dough at 0, 12, 24 and 48 hours" },
-        { still: "tesorio/poster-making", alt: "Carousel slide: The making, a pizza topped in four stages" },
-      ], ground: "#24110a", note: "The sourdough story, a four-part carousel. Styled artwork, not menu photography." },
+    handle: "tesorio_sourdoughpizzakitchen",
+    grid: [
+      { still: "tesorio/pepperoni", alt: "Pepperoni pizza on a round wooden board" },
+      { still: "tesorio/poster-goat", alt: "Tesorio poster: a pizza on a yellow and red ground" },
+      { still: "tesorio/dictionary-kannada", alt: "Tesorio dictionary post in Kannada" },
+      { still: "tesorio/poster-shake", alt: "Tesorio poster: a cheesecake shake on pink" },
+      { still: "tesorio/berry-mint", alt: "A deep pink berry drink with mint, garden behind" },
+      { film: "tesorio/last-slice", title: "The last slice", alt: "Reel: hands compete for the last slice of pizza" },
     ],
-    deliverables: ["Menu and dish photography", "Instagram reels and carousels", "New menu campaign", "Poster and standee design"],
+    note: "Food in posters is styled artwork.",
     links: [{ label: "Tesorio on Instagram", url: "https://www.instagram.com/tesorio_sourdoughpizzakitchen/" }],
     services: ["social-media-marketing", "photography-film", "branding-creative-design"],
   },
@@ -108,37 +77,14 @@ export const work = [
     description: "Brand kit, interior and coffee photography, campaign posters and menu design for Nook 43, a neighbourhood cafe. Work by ARC Labs, Bengaluru.",
     cover: { still: "nook-43/arch-night", alt: "The lit #NookCafe arch at night, framed by plants" },
     hero: { still: "nook-43/garden-room", alt: "Nook 43's long dining room at night, lined with plants and warm lamps" },
-    brief: "A new cafe has one chance to feel familiar. Nook 43 opened with a mosaic wall, a room full of plants and very good lamps. People needed to see it before they visited.",
-    approach: "We shot the room after dark, when it looks its best, and kept every colour warm. Menus change with the hour: a light one for the day, a dark one for the evening. A wavy check runs under everything, cream by day and rust after dark.",
-    story: [
-      { posters: [
-        { still: "nook-43/ig-lamps", alt: "Instagram post for Nook 43: lamps on, kaapi poured" },
-        { still: "nook-43/poster-corner", alt: "Nook 43 poster: A cozy corner cafe, with a croissant and a speaker" },
-        { still: "nook-43/poster-tres-leches", alt: "Nook 43 poster: rose milk tres leches" },
-      ], ground: "#3a1d10", pattern: "nook-43/check-rust", note: "Campaign posters on the evening check." },
-      { pair: [
-        { still: "nook-43/mural", alt: "A mosaic mural of a woman with red flowers in her hair" },
-        { still: "nook-43/latte-check", alt: "A latte in window light on the cream Nook 43 check" },
-      ] },
-      { wide: { still: "nook-43/bar-lamps", alt: "The Nook 43 bar at night, with warm lamps on slatted wood" } },
-      { trio: [
-        { still: "nook-43/croissant", alt: "A benne masala croissant at Nook 43" },
-        { still: "nook-43/tres-leches", alt: "Rose milk tres leches at Nook 43" },
-        { still: "nook-43/latte-cookies", alt: "A latte served with cookies at Nook 43" },
-      ] },
-      { posters: [
-        { still: "nook-43/swirl-cup", alt: "Campaign artwork: latte art stretched into a cream and coffee swirl" },
-        { still: "nook-43/ig-corner", alt: "Instagram post for Nook 43: It started with a corner" },
-        { still: "nook-43/ig-pincode", alt: "Instagram post for Nook 43: And the 43? 560043" },
-        { still: "nook-43/swirl-crema", alt: "Campaign artwork: latte art stretched into an orange crema swirl" },
-      ], ground: "#e6d6b8", pattern: "nook-43/check-brass", note: "Coffee artwork and launch posts." },
-      { trio: [
-        { still: "nook-43/logo-espresso", alt: "Nook 43 logo in brass on espresso" },
-        { still: "nook-43/logo-rust", alt: "Nook 43 logo in cream on rust" },
-        { still: "nook-43/logo-cream", alt: "Nook 43 logo in espresso on cream" },
-      ], note: "Brand colourways." },
+    grid: [
+      { still: "nook-43/poster-latte", alt: "Nook 43 poster: Charges my phone, charges me, with a latte" },
+      { still: "nook-43/garden-room", alt: "The long dining room at night, lined with plants and warm lamps" },
+      { still: "nook-43/croissant", alt: "A benne masala croissant on a ribbed plate" },
+      { still: "nook-43/mural", alt: "A mosaic mural of a woman with red flowers in her hair" },
+      { still: "nook-43/poster-corner", alt: "Nook 43 poster: a cozy corner cafe, with a croissant and a speaker" },
+      { still: "nook-43/latte-check", alt: "A latte in window light on the cream Nook 43 check" },
     ],
-    deliverables: ["Brand kit and patterns", "Interior and coffee photography", "Campaign posters and social posts", "Day and evening menu design", "Launch reels"],
     links: [], services: ["social-media-marketing", "photography-film", "branding-creative-design"],
   },
   {
@@ -149,25 +95,15 @@ export const work = [
     description: "Seasonal campaign posters, brand patterns and food and drink content for Quarter Stories Bar & Kitchen. Work by ARC Labs, Bengaluru.",
     cover: { still: "quarter-stories/crest", alt: "The gold Quarter Stories crest on a maroon fan pattern" },
     hero: { still: "quarter-stories/crest", alt: "The gold Quarter Stories crest on a maroon fan pattern", next: "quarter-stories/spread" },
-    brief: "A new bar and kitchen opening just before Christmas needed to look established from day one, with a different reason to visit each week.",
-    approach: "The crest was already strong, so we built around it: a maroon and gold world with its own fan and lattice patterns. Each occasion then got one poster with one idea, big enough to read from across the street.",
-    story: [
-      { posters: [
-        { still: "quarter-stories/poster-hohoho", alt: "Christmas poster for Quarter Stories in red: Ho ho ho" },
-        { still: "quarter-stories/poster-ribbon", alt: "Christmas poster for Quarter Stories: a gold ribbon tree rising from a coupe glass" },
-        { still: "quarter-stories/poster-whisky", alt: "Christmas poster for Quarter Stories in green" },
-      ], ground: "#3a0a12", pattern: "quarter-stories/pattern-lattice", tile: 300, note: "Christmas posters on the brand lattice. Drinks shown are illustrative." },
-      { wide: { still: "quarter-stories/spread", alt: "A dark marble table covered in shared plates and colourful drinks at Quarter Stories" } },
-      { pair: [
-        { still: "quarter-stories/poster-2027", alt: "New Year 2027 poster for Quarter Stories with a mirror ball" },
-        { still: "quarter-stories/poster-martini", alt: "Black and gold New Year 2027 poster for Quarter Stories" },
-      ], note: "New Year’s Eve." },
-      { pair: [
-        { still: "quarter-stories/whiskypedia", alt: "The neon Whiskypedia sign over the bar" },
-        { still: "quarter-stories/blue", alt: "A blue cocktail with lime on a bar mat" },
-      ] },
+    grid: [
+      { still: "quarter-stories/poster-ribbon", alt: "Christmas poster: a gold ribbon tree rising from a coupe glass" },
+      { still: "quarter-stories/whiskypedia", alt: "The neon Whiskypedia sign over the bar" },
+      { still: "quarter-stories/poster-2027", alt: "New Year 2027 poster with a mirror ball" },
+      { still: "quarter-stories/spread", alt: "Shared plates and colourful drinks on a dark marble table" },
+      { still: "quarter-stories/poster-hohoho", alt: "Christmas poster in red: Ho ho ho" },
+      { still: "quarter-stories/poster-whisky", alt: "Christmas poster in green: a small tree in a whisky glass" },
     ],
-    deliverables: ["Christmas and New Year posters", "Brand patterns and lockups", "Food, drink and interior shoots", "Social content"],
+    note: "Drinks in posters are styled artwork.",
     links: [], services: ["social-media-marketing", "branding-creative-design", "photography-film"],
   },
   {

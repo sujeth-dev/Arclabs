@@ -1,6 +1,6 @@
 // ARC Labs placeholder art. Everything is drawn from the mark: a point, the arc
 // curve and rings. Used wherever a page needs a picture but not client media.
-import { icon } from "./parts.mjs";
+import { icon, pic } from "./parts.mjs";
 
 const f = (n) => +n.toFixed(1);
 /* The curve from the mark, between two points on one baseline. */
@@ -103,9 +103,13 @@ const ovens = `<svg class="cc__art" viewBox="0 0 900 600" preserveAspectRatio="x
 const logo = (src, w, h, cls = "") => `<img class="cc__logo ${cls}" src="${src}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
 const clients = {
   "melukote-cafe": () => `<div class="cc" style="--g:#EBD9B8;--c:#5A2F16">${rings(11, 40, 186)}${logo("/assets/clients/melukote.webp", 240, 240, "cc__logo--round")}</div>`,
-  tesorio: () => `<div class="cc" style="--g:#4A2113;--c:#7A3A20">${ovens}${logo("/assets/clients/tesorio-mark.webp", 640, 617, "cc__logo--stack")}</div>`,
+  tesorio: () => `<div class="cc" style="--g:#4A2113;--c:#7A3A20">${ovens}${logo("/assets/clients/tesorio-mark-600.webp", 600, 578, "cc__logo--stack")}</div>`,
   "nook-43": () => `<div class="cc cc--check" style="--g:#2A1A12">${logo("/assets/clients/nook-43.webp", 670, 240, "cc__logo--plate")}</div>`,
   "quarter-stories": () => `<div class="cc" style="--g:#3A0A12"><img class="cc__fill" src="/media/work/quarter-stories/crest-960.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>`,
 };
 export const clientGround = { "melukote-cafe": "#5A2F16", tesorio: "#4A2113", "nook-43": "#8F4526", "quarter-stories": "#3A0A12" };
 export const clientCard = (slug) => clients[slug]?.();
+/* The same card, large, at the top of the client's own page. */
+export const brandCover = (slug) => slug === "quarter-stories"
+  ? pic("quarter-stories/crest", { eager: true, cls: "brand__crest" })
+  : clientCard(slug).replace('loading="lazy" decoding="async"', 'fetchpriority="high"');
