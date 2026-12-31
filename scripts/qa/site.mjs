@@ -102,7 +102,7 @@ await test("services in the address are ticked in the form", async (p) => {
 });
 await test("form asks for what is missing, one contact detail is enough", async (p) => {
   await go(p, "/contact/"); await p.locator(".form [type=submit]").click(); assert.equal(await p.evaluate(() => document.activeElement.id), "p-name"); assert(await p.locator("#p-email-err").isVisible());
-  await p.fill("#p-name", "Test"); assert(await p.locator("#p-name-err").isHidden()); await p.fill("#p-phone", "8088506783"); assert(await p.locator("#p-email-err").isHidden());
+  await p.fill("#p-name", "Test"); assert(await p.locator("#p-name-err").isHidden()); await p.fill("#p-phone", "8618836562"); assert(await p.locator("#p-email-err").isHidden());
   await p.fill("#p-email", "nope"); await p.locator(".form [type=submit]").click(); assert(/incomplete/.test(await p.locator("#p-email-err").textContent()));
 });
 const mock = async (p, status) => {

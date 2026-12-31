@@ -1,6 +1,6 @@
 # Handoff
 
-State on 31 December 2026. Branch: `redesign/arc-in-motion`. The redesign is complete, every item in `LOOP.md` is done, all checks pass, and it is not released. `main` still holds the previous site.
+State on 31 December 2026. Branch: `redesign/arc-in-motion`. The redesign is complete, every item in `LOOP.md` is done, all checks pass, and the owner approved the merge to `main` on 31 December 2026. `main` publishes to the live site.
 
 ## Read first
 
@@ -48,10 +48,8 @@ npm run serve        # http://localhost:4321
 
 ## Next steps
 
-1. Review the preview deployment for this branch. It needs a Vercel login, so run the automatic checks on a local copy unless access is opened.
-2. Make the owner's review changes.
-3. Add the form and analytics IDs in `js/config.js` when supplied, and test on a preview.
-4. The live site was last deployed from `update/collaborative-pages`, which this branch already contains. `main` has an older variant. Before release, bring in `main`. Expect conflicts in `LOG.md` and the old `lab/` pages: keep both log histories, and keep this branch for the pages.
-5. After approval: merge, run `npm run qa:search -- --live`, check share previews, and add the result to `LOG.md`.
+1. After each release, run `npm run qa:search -- --live`, check share previews, and add the result to `LOG.md`.
+2. Add the form and analytics IDs in `js/config.js` when supplied, and test on a preview first.
+3. Work on a branch and merge to `main` only with the owner's approval: `main` publishes to the live site.
 
 Rollback: promote the previous deployment in Vercel or revert the merge.

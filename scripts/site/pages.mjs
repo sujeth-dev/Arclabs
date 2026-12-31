@@ -321,7 +321,7 @@ ${closing()}`,
 const contactPage = {
   path: "/contact/", file: "contact/index.html", name: "Contact", og: "contact", scripts: ["contact"],
   title: "Contact ARC Labs | Start a Project in Bengaluru",
-  description: "Tell ARC Labs what you’re building. Email hello@arclabs.live, WhatsApp or call +91 80885 06783, or send a short brief.",
+  description: `Tell ARC Labs what you’re building. Email hello@arclabs.live, WhatsApp or call ${contact.phone}, or send a short brief.`,
   body: `<section class="top"><div class="wrap"><h1 class="xl">Tell us what you’re building.</h1></div></section>
 <section class="section section--first" aria-label="Contact"><div class="wrap formgrid formgrid--contact"><div class="direct">
   <a href="${contact.whatsapp}" target="_blank" rel="noopener" data-track="whatsapp"><span>WhatsApp</span><strong>+91&nbsp;80885&nbsp;06783</strong><span class="vh"> (opens in a new tab)</span></a>

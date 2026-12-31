@@ -2,6 +2,16 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - New phone number and release
+
+**Requested by the owner:** change the website number to +91 86188 36562, the one in the brochure, and merge to `main`.
+
+**Done:** the number is updated for calls, WhatsApp, search descriptions and structured data. The Contact description now reads it from `js/config.js`. `main` is merged into this branch first. Its only extra commit repeats a search update already here, so this branch's pages are kept. `main` publishes to the live site, so this merge is the release.
+
+**Rollback:** promote the previous production deployment in Vercel (commit `b6b4cc2`), or revert the merge.
+
+**Still open:** the templates in `brand-assets/` (business card, closing slide, brochure) show the old number. Forms open the visitor's email app until a form ID is added.
+
 ## 2026-12-31 - Owner review changes
 
 **Requested by the owner:** client order, an opening pattern that never stops, fewer repeated Christmas posters, a logo for The Possah, a new Creators Rush, a better branding pattern, a sharper Nook 43 background, a better lead photograph for photography, and Instagram links.

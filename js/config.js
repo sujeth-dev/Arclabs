@@ -19,7 +19,7 @@ export const config = {
 
 export const contact = {
   email: "hello@arclabs.live",
-  phone: "+91 80885 06783",
-  phoneE164: "+918088506783",
-  whatsapp: "https://wa.me/918088506783",
+  phone: "+91 86188 36562",
+  phoneE164: "+918618836562",
+  whatsapp: "https://wa.me/918618836562",
 };
