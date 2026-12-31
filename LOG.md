@@ -2,6 +2,16 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Final checks and documents
+
+**Reviewed:** every check in `README.md`, run on the finished branch, and the project documents.
+
+**Updated:** `README.md` had most of its sections twice and now has one copy. `HANDOFF.md`, `TODO.md`, `REDESIGN-PLAN.md` and `DECISIONS.md` (D44) match the current state. `MEDIA-MANIFEST.md` now lists where each picture is really used.
+
+**Validation:** `npm run check` passes (629 internal references). Behaviour 39/39. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally. IndexNow tests pass. Script size is within budget on every page. Lighthouse mobile performance: Home 100, Services 100, Creators Rush 100, Work 99, Tesorio 99, Contact 99, with layout shift 0 on each. All seven client websites and the WhatsApp link answer.
+
+**Limits:** five Instagram links and the Svojas shop refuse automatic requests (429 and 403), so they need opening by hand. The preview needs a Vercel login, so checks ran on a local copy. Live checks wait for release. `npm audit` last reported six issues in development tools, none of which reach the site.
+
 ## 2026-12-31 - Image and media audit
 
 **Reviewed:** every picture, poster, film and logo shown on the 29 indexed pages, with its file size and the largest size it is drawn at. The full result, with the image sets needed, is in `MEDIA-AUDIT.md`.

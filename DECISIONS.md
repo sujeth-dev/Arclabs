@@ -47,3 +47,4 @@ Choices not covered by the plan, and why.
 | D41 | The system "reduce motion" setting is followed again. | Accessibility. Replaces D28. |
 | D42 | The header is a floating glass bar and the footer is one-sided, with a glass panel over the ARC rings. | Requested by the owner on 31 December 2026. |
 | D43 | Client pages use the client's own colours, lettering, pattern and logo, with six pictures in an Instagram-style grid, or up to three screens for website projects, and no case study text. Cream shows the brand by day, Ink by evening. The header takes the client's colours; the footer stays ARC Labs. | Requested by the owner on 31 December 2026. |
+| D44 | Pictures with placeholder text, working notes, a past offer or a cut-off screenshot are taken off pages. An ARC pattern fills the slot until a clean picture is supplied. | Owner asked for few, good pictures. A test guards the Brand Identity page. |

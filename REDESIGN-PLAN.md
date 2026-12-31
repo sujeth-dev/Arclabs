@@ -10,6 +10,9 @@
 - [x] Media prepared from approved folders
 - [x] ARC pattern cards in place of general photography
 - [x] Search metadata, structured data, sitemap, old addresses
+- [x] Client and project pages in each client's own brand
+- [x] Page-by-page review of copy, motion, search and speed (LOOP.md)
+- [x] Image and media audit (MEDIA-AUDIT.md)
 - [x] Automated checks (results in LOG.md)
 - [ ] Client approvals (TODO.md)
 - [ ] Form delivery and analytics IDs

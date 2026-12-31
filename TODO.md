@@ -8,15 +8,22 @@
 | Client sign-off | Owner confirms client approvals and credits. Details are kept outside this repository. |
 | Form delivery | Formspree form ID, and a Turnstile key if wanted. Until then forms open the visitor's email app. |
 | Analytics | GA4 or Plausible ID. |
-| Privacy page | Owner review. |
+| Privacy page | Owner review, including how long enquiries are kept and how to ask for deletion. |
+| Services | Confirm that each of the nineteen services listed is one ARC Labs offers. |
+| Logo grid | Confirm the project behind the "Smith and Wesson" mark, or take it down. |
 
 ## Can follow
 
 - Official Instagram addresses for Nook 43 and Quarter Stories.
 - Creator content for Creators Rush and team photographs for About.
-- Approve removal of older images the site no longer uses.
+- New pictures, listed in order in `MEDIA-AUDIT.md`.
+- Paid ads or search work to show on Performance Marketing and Google Setup & SEO.
+- Approve removal of older images the site no longer uses (`MEDIA-AUDIT.md`).
+- Open the five Instagram links and the Svojas shop link by hand. Those sites refuse automatic checks.
 
 ## Earlier list (October 2026, before the redesign)
+
+Kept as history. The lists above replace it.
 
 | # | Item | Blocking | What's needed |
 |---|---|---|---|
