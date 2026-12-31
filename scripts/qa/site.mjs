@@ -118,6 +118,13 @@ await test("the creator map lights only the chosen goal", async (p) => {
   await p.locator("#goal-1").focus(); await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("ArrowDown");
   assert.equal(await lit(), "Fitness,Music,Students"); assert(await p.locator("#goal-4-text").isVisible()); assert(!(await p.locator("#goal-1-text").isVisible()));
 });
+await test("every number shown is the one it dials", async (p) => {
+  for (const u of ["/", "/contact/", "/privacy/"]) {
+    await go(p, u); const digits = (t) => t.replace(/\D/g, "");
+    for (const [href, text] of await p.locator('a[href^="tel:"], a[data-contact="whatsapp"], .contact a[href*="wa.me"]').evaluateAll((l) => l.map((a) => [a.href, a.textContent]))) if (/\d{5}/.test(text)) assert.equal(digits(text), digits(href), `${u} shows ${text}`);
+    assert(!/80885/.test(await p.content()), u);
+  }
+});
 await test("clients on Home follow the agreed order", async (p) => {
   await go(p, "/"); const names = await p.locator("#work .tiles").first().locator("h3 a").allTextContents();
   assert.deepEqual(names, ["Tesorio", "Nook 43", "Melukote Cafe", "Quarter Stories"]);

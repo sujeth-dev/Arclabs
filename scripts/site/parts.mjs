@@ -83,7 +83,7 @@ export const footer = `<footer class="footer">
       <div class="footer__glass">
         <p class="footer__line">A creative, marketing and technology agency in Bengaluru.</p>
         <nav aria-label="Services"><ul role="list">${services.map((s) => `<li><a href="${serviceHref(s)}">${esc(s.name)}</a></li>`).join("")}</ul></nav>
-        <ul class="footer__direct" role="list"><li><a href="mailto:${contact.email}">${contact.email}</a></li><li><a href="tel:${contact.phoneE164}">+91&nbsp;80885&nbsp;06783</a></li><li>${out(contact.whatsapp, "WhatsApp", "")}</li></ul>
+        <ul class="footer__direct" role="list"><li><a href="mailto:${contact.email}">${contact.email}</a></li><li><a href="tel:${contact.phoneE164}">${contact.phone.replaceAll(" ", "&nbsp;")}</a></li><li>${out(contact.whatsapp, "WhatsApp", "")}</li></ul>
       </div>
     </div>
     <svg class="footer__sign" viewBox="50 56 1640 308" role="img" aria-label="ARC Labs"><use href="/assets/brand/arc.svg#lockup" width="1730.36" height="420"/></svg>

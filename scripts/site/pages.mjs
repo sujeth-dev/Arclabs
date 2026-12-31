@@ -324,9 +324,9 @@ const contactPage = {
   description: `Tell ARC Labs what you’re building. Email hello@arclabs.live, WhatsApp or call ${contact.phone}, or send a short brief.`,
   body: `<section class="top"><div class="wrap"><h1 class="xl">Tell us what you’re building.</h1></div></section>
 <section class="section section--first" aria-label="Contact"><div class="wrap formgrid formgrid--contact"><div class="direct">
-  <a href="${contact.whatsapp}" target="_blank" rel="noopener" data-track="whatsapp"><span>WhatsApp</span><strong>+91&nbsp;80885&nbsp;06783</strong><span class="vh"> (opens in a new tab)</span></a>
+  <a href="${contact.whatsapp}" target="_blank" rel="noopener" data-track="whatsapp"><span>WhatsApp</span><strong>${contact.phone.replaceAll(" ", "&nbsp;")}</strong><span class="vh"> (opens in a new tab)</span></a>
   <a href="mailto:${contact.email}"><span>Email</span><strong>${contact.email}</strong></a>
-  <a href="tel:${contact.phoneE164}"><span>Call</span><strong>+91&nbsp;80885&nbsp;06783</strong></a>
+  <a href="tel:${contact.phoneE164}"><span>Call</span><strong>${contact.phone.replaceAll(" ", "&nbsp;")}</strong></a>
   <p class="muted">Are you a creator? <a class="link" href="/creators-rush/#join">Join Creators Rush</a> instead.</p></div>
   <div><form class="form" data-form="project" action="mailto:${contact.email}" method="post">
   <p class="form__about" data-form-about hidden></p>
@@ -344,7 +344,7 @@ const privacy = {
   title: "Privacy | ARC Labs", description: "What the ARC Labs website collects when you visit or send a form, why we collect it, and how to have it deleted.",
   body: `<section class="top"><div class="wrap"><h1 class="xl">Privacy.</h1><p class="lead top__lead">What this website collects, why, and what we do with it.</p></div></section>
 <section class="section section--first" aria-label="Privacy details"><div class="wrap prose">
-<h2 class="title">Who we are</h2><p>ARC Labs is a creative, marketing and technology agency in Bengaluru. You can reach us at <a class="link" href="mailto:${contact.email}">${contact.email}</a> or <a class="link" href="tel:${contact.phoneE164}">+91&nbsp;80885&nbsp;06783</a>.</p>
+<h2 class="title">Who we are</h2><p>ARC Labs is a creative, marketing and technology agency in Bengaluru. You can reach us at <a class="link" href="mailto:${contact.email}">${contact.email}</a> or <a class="link" href="tel:${contact.phoneE164}">${contact.phone.replaceAll(" ", "&nbsp;")}</a>.</p>
 <h2 class="title">What you send us</h2><p>When you use the project or campaign form, we receive what you type: your name, business, email or phone number, the services you pick, your budget if you give one, and your message. We use it to reply to you and to talk about your project.</p><p>When you join as a creator, we receive your name, contact details, platform, profile link, what you make, your area and any portfolio link. We use it to contact you about campaigns that may fit. We don’t publish the list. We ask before sharing your contact details with a brand.</p><p>Depending on how the site is set up, a form either opens your own email app or is delivered to our inbox by Formspree. A spam check from Cloudflare Turnstile may run when you submit.</p>
 <h2 class="title">Analytics</h2><p>If you allow it, we use Google Analytics to see which pages are visited and which parts of the site are used, such as opening a project or tapping WhatsApp. What you type in a form is never included. We don’t use it for advertising. If you decline, it isn’t loaded. You can change your choice with “Cookie settings” in the footer.</p>
 <h2 class="title">Films and links</h2><p>Photographs and films on this site are served by us. We don’t embed Instagram posts or other websites. Links to Instagram, WhatsApp and client websites open those services, and their own privacy policies apply there.</p>

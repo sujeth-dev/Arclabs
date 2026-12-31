@@ -8,6 +8,10 @@ Dated entries: what was done, what was tested, what failed, the fix.
 
 **Done:** the number is updated for calls, WhatsApp, search descriptions and structured data. The Contact description now reads it from `js/config.js`. `main` is merged into this branch first. Its only extra commit repeats a search update already here, so this branch's pages are kept. `main` publishes to the live site, so this merge is the release.
 
+**Fixed after release:** the live check found the old number still shown as text, because it was written with fixed spaces and missed by the first search. All visible numbers now come from `js/config.js`, and a new test compares each number shown with the number it dials.
+
+**Validation:** the live metadata, redirect and crawler audit passes for 29 pages. Home, Creators Rush and Contact load without errors.
+
 **Rollback:** promote the previous production deployment in Vercel (commit `b6b4cc2`), or revert the merge.
 
 **Still open:** the templates in `brand-assets/` (business card, closing slide, brochure) show the old number. Forms open the visitor's email app until a form ID is added.
