@@ -53,7 +53,7 @@ const heroRings = '<circle class="hero__disc" cx="800" cy="900" r="800"/>' + [11
 const home = {
   path: "/", file: "index.html", name: "Home", og: "home", scripts: ["home"],
   title: "ARC Labs | Creative and Digital Marketing Agency in Bengaluru",
-  description: "ARC Labs is a Bengaluru (Bangalore) agency for brand design, social media, creators, photography, performance marketing, SEO, websites and custom systems. Design. Build. Grow.",
+  description: "ARC Labs is a Bengaluru (Bangalore) agency for branding, social media, creators, photography, ads, SEO, websites and custom systems. One team for all of it.",
   body: `<section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__top"><h1 class="hero__title" id="hero-title"><span>Design.</span> <span>Build.</span> <span>Grow.</span></h1></div>
   <div class="hero__stage">
@@ -98,7 +98,7 @@ const home = {
 ${process()}
 
 <section class="section section--tight" aria-labelledby="sectors-title"><div class="wrap">
-  <h2 class="title" id="sectors-title">Who we work with.</h2>
+  <div class="head"><h2 class="title" id="sectors-title">Who we work with.</h2><p>${btn("/about/", "About ARC Labs", true)}</p></div>
   <ul class="sectors" role="list">${sectors.map((s) => `<li><a href="/work/?sector=${s.key}"><span class="expert__name">${s.name}</span><span class="expert__line">${s.line}</span>${arrow}</a></li>`).join("")}</ul>
 </div></section>
 ${closing({ id: "contact" })}`,
@@ -259,7 +259,7 @@ ${closing({ title: ["Tell us", "where you are."], line: "New idea or busy shop, 
 const seoExtra = `<section class="section flip" id="search" aria-labelledby="where-title"><div class="wrap"><h2 class="l" id="where-title">Where people look.</h2><dl class="ways"><div><dt class="title">On Google Maps</dt><dd>Your profile, your listing and your reviews. For most local businesses this is the first thing to get right.</dd></div><div><dt class="title">On your website</dt><dd>Pages that load quickly on a phone and answer what customers ask before they call.</dd></div><div><dt class="title">Across the web</dt><dd>Directories and trusted sites that agree on who you are and where to find you.</dd></div></dl></div></section>`;
 const servicePages = services.filter((s) => !s.href).map((s) => ({
   path: serviceHref(s), file: `services/${s.slug}/index.html`, name: s.name, og: s.slug, parent: "/services/", service: s,
-  title: `${s.name} in Bengaluru | ARC Labs`, description: `${s.line} ${s.name} by ARC Labs, a creative, marketing and technology agency in Bengaluru.`,
+  title: `${s.name} in Bengaluru | ARC Labs`, description: s.search,
   body: `<header class="top"><div class="wrap">${crumbs([["Services", "/services/"], [s.name]])}<h1 class="xl">${esc(s.name)}.</h1><div class="case__intro"><p class="lead">${esc(s.line)}</p><p>${btn(`/contact/?service=${s.slug}`, "Ask about this")}</p></div></div></header>
 ${s.hero ? `<div class="case__hero case__hero--short">${pic(s.hero.still, { alt: s.hero.alt, eager: true, sizes: "100vw" })}</div>` : banner(s.slug)}
 <section class="section" aria-labelledby="helps"><div class="wrap svc"><h2 class="title" id="helps">What it helps with.</h2><p class="lead">${esc(s.helps)}</p></div>

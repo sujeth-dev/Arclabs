@@ -1,4 +1,5 @@
 /* The seven services. Rendered to /services/ and one page each.
+   `search` is the description shown in search results.
    `needs` are the enquiry values each service preselects on /contact/. */
 export const pillars = [
   { name: "Design", line: "Give the idea its shape.", services: ["branding-creative-design", "photography-film"] },
@@ -9,6 +10,7 @@ export const pillars = [
 export const services = [
   {
     slug: "social-media-marketing", name: "Social Media Marketing", need: "social-media",
+    search: "Social media management in Bengaluru: a monthly calendar, reels, posts, captions, publishing and a report in plain words. For cafes, shops and local brands.",
     line: "A page people want to follow, planned, made and posted for you.",
     helps: "You post when you remember to, and it shows. We give your page a clear idea, a regular schedule and work that looks like it came from one place.",
     deliverables: ["Audience and competitor research", "Content pillars and a monthly calendar", "Reels, posts, carousels and stories", "Creative direction and copy", "Publishing and community replies", "A monthly report in plain words"],
@@ -23,6 +25,7 @@ export const services = [
   },
   {
     slug: "performance-marketing", name: "Performance Marketing", need: "paid-ads",
+    search: "Meta and Google ads managed in Bengaluru: audience and offer planning, ad design and copy, landing page direction, testing and conversion tracking.",
     line: "Meta and Google ads with a clear offer and somewhere good to land.",
     helps: "Boosting a post is not a campaign. We start with who you want, what you are offering and what they should do next, then build the ads around that.",
     deliverables: ["Meta and Google campaign setup", "Audience and offer planning", "Ad creative and copy", "Landing page direction", "Creative testing and retargeting", "Conversion tracking and reporting"],
@@ -32,6 +35,7 @@ export const services = [
   },
   {
     slug: "google-setup-seo", name: "Google Setup & SEO", need: "seo",
+    search: "Google Business Profile, Maps and SEO for Bengaluru businesses: setup, hours and photos, help with reviews, and pages that answer what customers search for.",
     line: "Be there, and be right, when someone nearby is searching.",
     helps: "Before people visit or call, they search. We make sure your listing, your website and the facts about your business all agree.",
     deliverables: ["Google Business Profile setup and verification, with you as owner", "Hours, menu, services, categories and photos", "Maps and local search", "Help replying to reviews", "Technical and on-page SEO", "Search Console, analytics and content updates"],
@@ -42,6 +46,7 @@ export const services = [
   },
   {
     slug: "photography-film", name: "Photography & Film", need: "art-film",
+    search: "Food, menu, product and interior photography in Bengaluru, with reels and brand films. Shot on location and edited for your menu, website and social pages.",
     line: "Food, spaces and people, shot where they actually are.",
     hero: { still: "tesorio/brownie-wide", alt: "A brownie with ice cream in a cast-iron pan" },
     helps: "One good shoot can feed your menu, your website and your posts. We plan it that way from the start.",
@@ -52,6 +57,7 @@ export const services = [
   },
   {
     slug: "branding-creative-design", name: "Branding & Creative Design", need: "branding-design",
+    search: "Logo design, brand guidelines, menus, packaging and signage in Bengaluru. One identity that holds together everywhere people meet your business.",
     line: "An identity that holds together everywhere people meet it.",
     helps: "A logo is the start. We build the system around it, then make the things your customers actually hold, read and photograph.",
     deliverables: ["Brand strategy and identity", "Logo design and guidelines", "Menus, including QR menus", "Packaging and catalogues", "Signage and print", "Social and campaign creatives"],
@@ -61,6 +67,7 @@ export const services = [
   },
   {
     slug: "web-technology", name: "Web & Technology", need: "websites",
+    search: "Website design, online stores, booking systems, client portals and automation in Bengaluru, designed and built by one team around how your business runs.",
     line: "Websites, stores and systems built around how the business runs.",
     helps: "Sometimes you need a page that explains what you do. Sometimes you need the tool that does it. We design and build both.",
     deliverables: ["Marketing websites", "E-commerce and payments", "Bookings and digital menus", "Client portals and internal tools", "CRM setup", "AI workflows and automation", "Analytics and maintenance"],

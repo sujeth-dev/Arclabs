@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Search and share images
+
+**Reviewed:** titles, descriptions, heading order, links between pages, structured data and share images on all 30 pages. Every page has one main heading, no skipped heading levels and its own title; structured data types suit each page.
+
+**Found and fixed:** the twelve client share images showed photographs or screenshots, several cut mid-word, and now show the client's logo, colours and pattern over an ARC Labs strip; the six service descriptions all ended with the same sentence and now say what each service covers; no page content linked to About, and Home now does; the Home description is shorter (it was 175 characters).
+
+**Validation:** all share images viewed; the changed Home section viewed at 1440, 768 and 390 pixels. `npm run check` passes (688 internal references). Behaviour 39/39. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Search results themselves cannot be judged before release.
+
 ## 2026-12-31 - Motion
 
 **Reviewed:** every animation, transition and film on nine page types while scrolling, in three modes: normal, system reduced motion, and the footer switch. Nothing loops except the showreel, and layout shift was 0 in all of them.
