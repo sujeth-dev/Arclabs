@@ -40,10 +40,10 @@ npm run serve        # http://localhost:4321
 
 ## Next steps
 
-1. Open the preview deployment for this branch and run `QA_BASE=<address> npm run qa:pages` and `npm run qa:site` locally.
+1. Review the preview deployment for this branch. It needs a Vercel login, so run the automatic checks on a local copy unless access is opened.
 2. Make the owner's review changes.
 3. Add the form and analytics IDs in `js/config.js` when supplied, and test on a preview.
-4. Before release, bring in `main`. Expect conflicts in `LOG.md` and the old `lab/` pages: keep both log histories, and keep this branch for the pages.
+4. The live site was last deployed from `update/collaborative-pages`, which this branch already contains. `main` has an older variant. Before release, bring in `main`. Expect conflicts in `LOG.md` and the old `lab/` pages: keep both log histories, and keep this branch for the pages.
 5. After approval: merge, run `npm run qa:search -- --live`, check share previews, and add the result to `LOG.md`.
 
 Rollback: promote the previous deployment in Vercel or revert the merge.
