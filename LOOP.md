@@ -3,7 +3,7 @@
 One item per round, checked at 1440, 768 and 390 pixels in both themes. Results are in `LOG.md`.
 
 - [x] 1. Home
-- [ ] 2. Services and the six service pages
+- [x] 2. Services and the six service pages
 - [ ] 3. Creators Rush, including both forms
 - [ ] 4. Work page, filters and the four collections
 - [ ] 5. Quarter Stories, Tesorio, Nook 43 and Melukote Cafe pages
@@ -22,3 +22,4 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 ## Needs owner
 
 - Release approval, client sign-off, form ID, analytics ID and Privacy page review (see `TODO.md`).
+- Is there paid ads or search work we may show on Performance Marketing and Google Setup & SEO? Both pages use posters and websites for now.

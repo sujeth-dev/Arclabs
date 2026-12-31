@@ -2,6 +2,12 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Services refinements
+
+**Found and fixed:** the photography hero left empty space under its picture; the branding pattern showed hairline seams; example tiles in one row had different heights on tablets; the single example on Performance Marketing filled more than a screen on desktop; intro lines left one or two words alone; the engagement line needed a comma and its note needed space; the Services closing said "Tell us" twice. The example headings on Performance Marketing and Google Setup & SEO now say what the work is, because those projects are not recorded as ad or search work.
+
+**Validation:** reviewed all seven pages at 1440, 768 and 390 pixels in both themes. `npm run check` passes (36 HTML files, 885 internal references). Behaviour 37/37. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages.
+
 ## 2026-12-31 - Header and footer
 
 **Changed at the owner's request:** the header is now a floating glass bar, and the point from the ARC mark hops along an arc to the link in use. The services panel and the phone menu use the same glass. The footer puts large page links on one side, a glass panel over the ARC rings on the other, and the full-width mark below, with the local time in Bengaluru. The glass turns solid when a visitor asks for less transparency, and the point and rings stay still with reduced motion.

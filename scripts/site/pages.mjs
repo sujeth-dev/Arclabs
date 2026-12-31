@@ -18,10 +18,10 @@ const caseHref = (w) => `/work/${w.slug}/`;
 const status = (s) => (s === "In progress" || s === "Ready for launch" ? `<span class="status">${s}</span>` : "");
 
 /* One project in a grid. Picture first, then the name, one sentence and the scope. */
-function tile(w, { span = 6, ratio = "3/2", sizes, level = 3, id = "", eager = false, cover } = {}) {
+function tile(w, { span = 6, ratio = "3/2", sizes, level = 3, id = "", eager = false, cover, solo = false } = {}) {
   const c = cover || w.cover, size = sizes || `(min-width:900px) ${Math.round((span / 12) * 100)}vw, 100vw`;
   const pict = !cover && clientCard(w.slug) || (c.film ? loop(c.film, { alt: c.alt, eager }) : pic(c.still, { alt: c.alt, sizes: size }));
-  return `<article class="tile" style="--span:${span};--ratio:${ratio}"${id ? ` id="${id}"` : ""} data-types="${w.types.join(" ")}" data-sector="${w.sector}">
+  return `<article class="tile${solo ? " tile--solo" : ""}" style="--span:${span};--ratio:${ratio}"${id ? ` id="${id}"` : ""} data-types="${w.types.join(" ")}" data-sector="${w.sector}">
   <div class="tile__media">${pict}</div>
   <div class="tile__text"><h${level} class="title"><a href="${caseHref(w)}">${esc(w.name)}</a>${status(w.status)}</h${level}><p>${esc(w.line)}</p>${chips(w.scope.slice(0, 3))}</div>
 </article>`;
@@ -268,7 +268,7 @@ const servicesPage = {
 <div class="outcomes">${outcomes.map((o) => `<article class="outcome" id="${o.slug}" data-service-element="${o.slug}"><h3 class="title">${esc(o.name)}.</h3><p>${esc(o.need)}</p><ul class="plainlist" role="list">${o.capabilities.map((c) => capabilities.find((x) => x.slug === c)).map((c) => `<li><a href="#${c.slug}">${esc(c.name)}</a></li>`).join("")}</ul><p><a class="link" href="/contact/?element=${o.slug}">Talk about this</a></p></article>`).join("")}</div></div></section>
 <section class="section section--tight" id="capabilities" aria-labelledby="cap-title"><div class="wrap"><h2 class="title" id="cap-title">Looking for one specific thing?</h2><div class="caps">${capabilities.map((c) => `<details id="${c.slug}" data-capability="${c.slug}"><summary><span>${esc(c.name)}</span></summary><div><p>${esc(c.line)}</p><p class="muted">Can include ${esc(c.includes.slice(0, -1).join(", "))} and ${esc(c.includes.at(-1))}.</p><p><a class="link" href="${serviceHref(serviceBySlug(c.service))}">Part of ${esc(serviceBySlug(c.service).name)}</a> <a class="link" href="/contact/?need=${c.slug}">Ask about it</a></p></div></details>`).join("")}</div></div></section>
 <section class="section flip" id="going-online" aria-labelledby="online-title"><div class="wrap"><h2 class="l" id="online-title">Going online for the first time.</h2><ol class="online" role="list">${online.map(([a, b]) => `<li><h3 class="title">${a}</h3><p>${b}</p></li>`).join("")}</ol></div></section>
-${closing({ title: ["Tell us", "where you are."] }).replace(' flip"', '"')}`,
+${closing({ title: ["Tell us", "where you are."], line: "New idea or busy shop, a few sentences is plenty." }).replace(' flip"', '"')}`,
 };
 const seoExtra = `<section class="section flip" id="search" aria-labelledby="where-title"><div class="wrap"><h2 class="l" id="where-title">Where people look.</h2><dl class="ways"><div><dt class="title">On Google Maps</dt><dd>Your profile, your listing and your reviews. For most local businesses this is the first thing to get right.</dd></div><div><dt class="title">On your website</dt><dd>Pages that load quickly on a phone and answer what customers ask before they call.</dd></div><div><dt class="title">Across the web</dt><dd>Directories and trusted sites that agree on who you are and where to find you.</dd></div></dl></div></section>`;
 const servicePages = services.filter((s) => !s.href).map((s) => ({
@@ -279,9 +279,9 @@ ${s.hero ? `<div class="case__hero case__hero--short">${pic(s.hero.still, { alt:
 <section class="section" aria-labelledby="helps"><div class="wrap svc"><h2 class="title" id="helps">What it helps with.</h2><p class="lead">${esc(s.helps)}</p></div>
 <div class="wrap svc"><h2 class="title">What you get.</h2><ul class="biglist" role="list">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
 <div class="wrap svc"><h2 class="title">What we need from you.</h2><ul class="plainlist" role="list">${s.supply.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
-<div class="wrap svc"><h2 class="title">How it runs.</h2><div><p>Usually ${s.engagement.map((e) => ({ Project: "a one-off project", Ongoing: "ongoing, month to month", Campaign: "a campaign with a date" })[e]).join(" or ")}. We agree the scope and cost before anything starts.</p>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ""}</div></div></section>
+<div class="wrap svc"><h2 class="title">How it runs.</h2><div><p>Usually ${s.engagement.map((e) => ({ Project: "a one-off project", Ongoing: "ongoing, month to month", Campaign: "a campaign with a date" })[e]).join(", or ")}. We agree the scope and cost before anything starts.</p>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ""}</div></div></section>
 ${s.extra === "seo" ? seoExtra : ""}
-<section class="section${s.extra ? "" : " flip"}" aria-labelledby="eg"><div class="wrap"><h2 class="l" id="eg">See it in use.</h2><div class="tiles">${s.examples.map(bySlug).map((w, i, a) => tile(w, { span: a.length === 1 ? 12 : a.length === 2 || a.length === 4 ? 6 : 4, ratio: a.length === 1 ? "16/9" : "3/2" })).join("")}</div>${(s.more || []).map((m) => `<p class="tiles__more"><a class="link" href="${m.url}">${esc(m.label)}</a></p>`).join("")}</div></section>
+<section class="section${s.extra ? "" : " flip"}" aria-labelledby="eg"><div class="wrap"><h2 class="l" id="eg">${s.examplesTitle || "See it in use."}</h2><div class="tiles">${s.examples.map(bySlug).map((w, i, a) => tile(w, { span: a.length === 1 ? 12 : a.length === 2 || a.length === 4 ? 6 : 4, ratio: "3/2", solo: a.length === 1 })).join("")}</div>${(s.more || []).map((m) => `<p class="tiles__more"><a class="link" href="${m.url}">${esc(m.label)}</a></p>`).join("")}</div></section>
 ${closing({ href: `/contact/?service=${s.slug}` }).replace(' flip"', s.extra ? ' flip"' : '"')}`,
 }));
 

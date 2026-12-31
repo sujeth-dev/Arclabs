@@ -26,7 +26,7 @@ const draw = {
       }[t];
       if (solid) { on += `<path d="M${x} ${y}h${c}v${c}h-${c}z"/>`; off += shape; } else on += shape;
     }
-    return `<g stroke="currentColor" stroke-width=".8">${on}</g><g class="art__cut">${off}</g>`;
+    return `<g stroke="currentColor" stroke-width=".8">${on}</g><g class="art__cut" stroke="var(--cut)" stroke-width="1.6">${off}</g>`;
   },
   /* Photography: the arc turned eight times makes an aperture. */
   "photography-film"(w, h) {

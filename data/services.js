@@ -27,7 +27,7 @@ export const services = [
     helps: "Boosting a post is not a campaign. We start with who you want, what you are offering and what they should do next, then build the ads around that.",
     deliverables: ["Meta and Google campaign setup", "Audience and offer planning", "Ad creative and copy", "Landing page direction", "Creative testing and retargeting", "Conversion tracking and reporting"],
     supply: ["An ad budget, paid directly to the platform", "Your offer and any limits on it", "Access to your ad accounts and website"],
-    engagement: ["Campaign", "Ongoing"], examples: ["quarter-stories"],
+    engagement: ["Campaign", "Ongoing"], examples: ["quarter-stories"], examplesTitle: "Campaign posters we made.",
     note: "Your ad spend is separate from our fee. We don't guarantee a return; we do show you where the money went.",
   },
   {
@@ -36,7 +36,7 @@ export const services = [
     helps: "Before people visit or call, they search. We make sure your listing, your website and the facts about your business all agree.",
     deliverables: ["Google Business Profile setup and verification, with you as owner", "Hours, menu, services, categories and photos", "Maps and local search", "Help replying to reviews", "Technical and on-page SEO", "Search Console, analytics and content updates"],
     supply: ["Your business details and proof of address", "Access to your website and domain", "Photos, or a shoot with us"],
-    engagement: ["Project", "Ongoing"], examples: ["zingara", "fitness-garage"],
+    engagement: ["Project", "Ongoing"], examples: ["zingara", "fitness-garage"], examplesTitle: "Local websites we built.",
     note: "Nobody can guarantee a Google ranking. We work on the things that are known to help and report what changes.",
     extra: "seo",
   },
