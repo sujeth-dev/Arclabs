@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Quarter Stories pictures and film
+
+**Requested by the owner:** change the Christmas poster to the one with the tree in an ice glass, and use the supplied photograph and film in place of the food table and the plain pattern.
+
+**Done:** the tree poster replaces the ribbon poster. The three drinks photograph replaces the food table. The welcome film fills the pattern tile, with a cover of the host greeting guests at the door. The film has no sound, like the others on the site. The media list is refreshed from the built pages.
+
+**Validation:** viewed at 1440, 768 and 390 pixels in both themes, and the film plays. `npm run check` and the search audit pass. Behaviour 43/43. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Lighthouse mobile performance: 98.
+
 ## 2026-12-31 - About drawing
 
 **Requested by the owner:** replace the About drawing. The owner chose "One table" from four options.

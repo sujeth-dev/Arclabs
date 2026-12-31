@@ -118,6 +118,8 @@ export const stills = {
  },
  "quarter-stories/spread": { "w": 2200, "h": 1238, "widths": [ 480, 960, 1600, 2200 ]
  },
+ "quarter-stories/three-drinks": { "w": 1125, "h": 1406, "widths": [ 480, 960, 1125 ]
+ },
  "quarter-stories/whiskypedia": { "w": 1440, "h": 1800, "widths": [ 480, 960, 1440 ]
  },
  "tesorio/berry-mint": { "w": 1600, "h": 2000, "widths": [ 480, 960, 1600 ]
@@ -211,6 +213,8 @@ export const films = {
  "nook-43/brownie-reel": { "w": 720, "h": 1280, "kb": 623
  },
  "nook-43/table-reel": { "w": 720, "h": 1280, "kb": 1411
+ },
+ "quarter-stories/welcome-reel": { "w": 720, "h": 1280, "kb": 3225
  },
  "reel/arc-showreel": { "w": 1280, "h": 720, "kb": 2711
  },

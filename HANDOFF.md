@@ -44,7 +44,7 @@ npm run serve        # http://localhost:4321
 - The Nook 43 check is drawn as vector files in `assets/brand-kits/nook-43/`. `logoCard: true` on a website project shows its logo in grids instead of a screenshot.
 - The Creators Rush map is `net()` in `scripts/site/cards.mjs`; its goals and wording are in `scripts/site/pages.mjs`.
 - `npm run og` redraws the share images. Client pages use the client's own cover.
-- `nook-43/menu-evening` in `data/media.js` and the Nook 43 table film cover were made from finished files, so add them to the private source list before running `npm run media`.
+- `nook-43/menu-evening`, `quarter-stories/three-drinks` and `quarter-stories/welcome-reel` in `data/media.js`, and the Nook 43 table film cover, were made from finished files, so add them to the private source list before running `npm run media`.
 
 ## Next steps
 

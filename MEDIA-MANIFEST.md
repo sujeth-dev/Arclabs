@@ -56,9 +56,9 @@ What is in `media/work/` and where it is used. Source locations are kept private
 | File | Type | Used on |
 |---|---|---|
 | arch-night | still | not used |
-| bar-lamps | still | /work/photography-film/ |
-| check-brass | still | /work/nook-43/, client card |
-| check-rust | still | /work/nook-43/, client card |
+| bar-lamps | still | /work/nook-43/, /work/photography-film/ |
+| check-brass | still | not used |
+| check-rust | still | not used |
 | croissant | still | /work/nook-43/, /work/photography-film/ |
 | garden-room | still | /work/nook-43/ |
 | ig-corner | still | /work/social-campaigns/ |
@@ -80,8 +80,8 @@ What is in `media/work/` and where it is used. Source locations are kept private
 | swirl-crema | still | not used |
 | swirl-cup | still | not used |
 | tres-leches | still | /work/photography-film/ |
-| brownie-reel | film | /work/social-campaigns/ |
-| table-reel | film | /work/photography-film/ |
+| brownie-reel | film | not used |
+| table-reel | film | /work/photography-film/, /work/social-campaigns/ |
 
 ## nuanse
 
@@ -95,16 +95,18 @@ What is in `media/work/` and where it is used. Source locations are kept private
 
 | File | Type | Used on |
 |---|---|---|
-| blue | still | not used |
+| blue | still | /work/quarter-stories/ |
 | crest | still | /, /services/performance-marketing/, /services/photography-film/, /services/social-media-marketing/, /work/, /work/brand-identity/, /work/quarter-stories/, /work/social-campaigns/ |
 | pattern-lattice | still | not used |
 | poster-2027 | still | /work/quarter-stories/, /work/social-campaigns/ |
-| poster-hohoho | still | /work/quarter-stories/ |
+| poster-hohoho | still | not used |
 | poster-martini | still | not used |
-| poster-ribbon | still | /work/quarter-stories/, /work/social-campaigns/ |
+| poster-ribbon | still | /work/social-campaigns/ |
 | poster-whisky | still | /work/quarter-stories/ |
-| spread | still | /work/quarter-stories/ |
+| spread | still | not used |
+| three-drinks | still | /work/quarter-stories/ |
 | whiskypedia | still | /work/photography-film/, /work/quarter-stories/ |
+| welcome-reel | film | /work/quarter-stories/ |
 
 ## Tesorio
 
@@ -112,7 +114,7 @@ What is in `media/work/` and where it is used. Source locations are kept private
 |---|---|---|
 | berry-mint | still | /work/photography-film/, /work/tesorio/ |
 | brownie | still | not used |
-| brownie-wide | still | /services/photography-film/ |
+| brownie-wide | still | not used |
 | bruschetta | still | not used |
 | burrata | still | /work/photography-film/ |
 | cannelloni | still | not used |
@@ -141,7 +143,7 @@ What is in `media/work/` and where it is used. Source locations are kept private
 | poster-shake | still | /work/social-campaigns/, /work/tesorio/ |
 | rose-latte | still | not used |
 | skewers | still | not used |
-| table-wide | still | not used |
+| table-wide | still | /services/photography-film/ |
 | bocca | film | /work/photography-film/ |
 | kombucha | film | /work/social-campaigns/ |
 | last-slice | film | /work/social-campaigns/, /work/tesorio/ |
