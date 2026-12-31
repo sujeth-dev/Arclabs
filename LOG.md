@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - About drawing
+
+**Requested by the owner:** replace the About drawing. The owner chose "One table" from four options.
+
+**Done:** the row of joined arcs is now a team around one table, seen from above, with a laptop, colour cards, camera and phone. The About share image is redrawn.
+
+**Validation:** viewed at 1440, 768 and 390 pixels in both themes. `npm run check` and the search audit pass. Behaviour 43/43. Page, width and theme combinations 240/240. Axe: 76 states, no violations.
+
 ## 2026-12-31 - Creators Rush map and two service patterns
 
 **Requested by the owner:** the connected map looked like a virus; bring back the earlier look of rings with dots. Change the Social Media Marketing, Performance Marketing and Branding & Creative Design patterns: an Instagram-style profile for social and a brand kit for branding.

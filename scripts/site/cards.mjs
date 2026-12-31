@@ -125,10 +125,19 @@ const draw = {
   },
   /* The supergraphic rings from the brand kit. */
   rings(w, h) { return range(12).map((i) => ring(w / 2, h, 70 + i * 62, 22)).join("") + dot(w / 2, h, 34); },
-  /* About: one team. */
+  /* About: one team around one table, seen from above. */
   team(w, h) {
-    const n = 7, z = w / (n + 0.2), y = h * 0.86;
-    return range(n).map((i) => { const a = w / 2 + (i - n / 2) * z, k = [0.42, 0.56, 0.48, 0.66, 0.5, 0.58, 0.44][i] * h; return line(curve(a, a + z, y, k), 26) + dot(a, y, 25) + dot(a + z, y, 25) + dot(a + z / 2, y - k - 58, 27); }).join("");
+    const k = Math.min(w / 1600, h / 620), at = (x, y, a, body, z = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})">${body}</g>`;
+    const tint = (o, body) => `<g opacity="${o}">${body}</g>`, bar = (x, y, a, b, r = 6) => box(x, y, a, b, r);
+    const seat = (x, y, a, full) => at(x, y, a, tint(full ? 1 : 0.5, `<path d="M-64 16A64 54 0 0 1 64 16Z"/>`) + cut(dot(0, -4, 38)) + tint(full ? 1 : 0.5, dot(0, -4, 30)));
+    const laptop = bar(-130, -95, 260, 170, 14) + cut(bar(-116, -81, 232, 142)) + bar(-100, -64, 90, 14, 7) + tint(0.2, bar(-100, -40, 120, 84)) + bar(32, -64, 68, 108) + bar(-150, 80, 300, 16, 8);
+    const swatches = [0.3, 0.52, 0.76, 1].map((o, i) => `<g transform="rotate(${-30 + i * 20} 0 90)">${cut(bar(-31, -98, 62, 196, 12))}${tint(o, bar(-28, -95, 56, 190, 10))}</g>`).join("") + cut(dot(0, 72, 8));
+    const camera = bar(-95, -60, 190, 130, 20) + bar(-40, -84, 80, 40, 12) + cut(dot(0, 6, 46)) + dot(0, 6, 32) + cut(dot(0, 6, 12) + dot(68, -34, 8));
+    const phone = bar(-48, -95, 96, 190, 20) + cut(bar(-39, -84, 78, 168, 12)) + dot(0, -50, 20) + range(6).map((i) => tint(i % 2 ? 0.25 : 1, bar(-34.5 + (i % 3) * 24, -14 + Math.floor(i / 3) * 24, 21, 21, 2))).join("") + bar(-30, 48, 60, 16, 8);
+    const cup = cut(dot(0, 0, 58)) + ring(0, 0, 58, 8) + dot(0, 0, 40) + line("M56 -14C92 -20 92 26 54 22", 10);
+    const row = [360, 580, 800, 1020, 1240];
+    return `<g transform="translate(${f((w - 1600 * k) / 2)} ${f((h - 620 * k) / 2)}) scale(${+k.toFixed(4)})">${row.map((x, i) => seat(x, 82, 0, i % 2 === 0) + seat(x, 538, 180, i % 2 === 1)).join("")}${seat(150, 310, -90, true)}${seat(1450, 310, 90, true)}${soft(200, 128, 1200, 364, 182)}`
+      + at(372, 310, -8, laptop, 0.8) + at(584, 318, 0, swatches, 0.78) + dot(800, 310, 86) + cut(mark(800, 310, 98)) + at(1002, 310, -10, camera, 0.8) + at(1156, 310, 12, phone, 0.8) + at(1284, 310, 0, cup, 0.75) + "</g>";
   },
 };
 
