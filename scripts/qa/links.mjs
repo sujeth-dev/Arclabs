@@ -19,7 +19,8 @@ for (const f of ["css/styles.css", "css/exhibits.css"]) for (const m of (await r
 let bad = 0;
 for (const [link, from] of inside) {
   const [path, hash] = link.split("#"), url = path.split("?")[0];
-  const s = (await fetch(base + url, { method: "GET", redirect: "manual" })).status;
+  const r = await fetch(base + url, { redirect: "manual" }), s = r.status;
+  await r.arrayBuffer(); // frees the connection for the next request
   if (!(s === 200 || (url === "/404" && s === 404)) || (hash && !url.includes(".svg") && !ids[url]?.has(hash))) { bad++; console.log(`FAIL ${link} on ${from}: ${s}`); }
 }
 console.log(`internal: ${inside.size} checked, ${bad} broken`);

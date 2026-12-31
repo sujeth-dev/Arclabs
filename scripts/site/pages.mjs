@@ -10,7 +10,7 @@ import { esc, icon, arrow, out, btn, pic, loop, reel, media, chips, closing, cru
 import { card, banner, clientCard, clientGround } from "./cards.mjs";
 
 const exhibits = (await readFile("scripts/site/brand-exhibits.html", "utf8")).replace(/\r\n/g, "\n");
-const logoMotion = (await readFile("scripts/site/logo-motion.svg", "utf8")).trim();
+const logoMotion = (await readFile("scripts/site/logo-motion.svg", "utf8")).replace(/\r\n/g, "\n").trim();
 const blank = "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=";
 const typeName = (t) => collections.find((c) => c.type === t).name;
 const colHref = (t) => `/work/${collections.find((c) => c.type === t).slug}/`;
