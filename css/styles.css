@@ -306,15 +306,23 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .hero__orbit { transform-origin: 800px 900px; transform: rotate(var(--to)); animation: orbit 3.2s var(--ease) both; }
 @keyframes orbit { from { transform: rotate(var(--from)); } }
 .reelwide .loop { aspect-ratio: 16 / 9; }
+/* Client logos: one slow, endless row. Without motion they stand still and wrap. */
 .clients { padding-block: clamp(32px, 3.4vw, 56px); }
-.clients .wrap { display: flex; align-items: center; gap: 24px clamp(32px, 5vw, 88px); }
-.clients p { flex: none; color: var(--muted); }
-.clients ul { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px clamp(28px, 4vw, 72px); }
-.clients a { display: block; }
-.clients img { height: 54px; width: auto; }
-.clients li:first-child img { height: 84px; }
-.clients li:last-child img { height: 26px; }
-:root[data-theme="light"] .clients li:not(:first-child) img { filter: brightness(0) opacity(.88); }
+.clients__title { font: inherit; color: var(--muted); margin-bottom: clamp(20px, 2vw, 32px); }
+.clients ul { display: flex; flex-wrap: wrap; align-items: center; gap: 28px clamp(36px, 4.6vw, 84px); max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.clients ul[inert] { display: none; }
+.clients a { display: block; padding-block: 8px; opacity: .82; }
+.clients a:is(:hover, :focus-visible) { opacity: 1; }
+.clients img { height: calc(var(--h) * 1px); width: auto; max-width: none; }
+:root[data-theme="light"] .clients img { filter: brightness(0); }
+.motion .clients__view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.motion .clients__track { display: flex; width: max-content; animation: clients 64s linear infinite; }
+.motion .clients ul { display: flex; flex: none; flex-wrap: nowrap; justify-content: space-around; min-width: 100vw; max-width: none; margin: 0; padding-inline: calc(clamp(36px, 4.6vw, 84px) / 2); }
+.motion .clients__track:hover { animation-play-state: paused; }
+/* Keyboard: the row returns to its start, so each focused logo can scroll into view. */
+.motion .clients__track:has(:focus-visible) { animation: none; }
+@media (max-width: 599px) { .clients img { height: calc(var(--h) * .8px); } }
+@keyframes clients { to { transform: translateX(-50%); } }
 
 .rush { position: relative; overflow: hidden; }
 .rush__pattern, .rushtop__pattern { --c: circle at 78% 112%; position: absolute; inset: 0; opacity: .1; background: repeating-radial-gradient(var(--c), transparent 0 3.6vw, var(--fg) 3.65vw 6vw, transparent 6.05vw 6.1vw); mask: radial-gradient(var(--c), #000 48.8vw, transparent 48.85vw); }
@@ -556,8 +564,6 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .footer__rings { width: 130vw; right: -48vw; }
-  .clients .wrap { flex-direction: column; align-items: flex-start; }
-  .clients ul { width: 100%; }
 }
 @media (min-width: 600px) and (max-width: 899px) {
   .rush__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
@@ -586,10 +592,6 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
   .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case__hero > :is(picture, .loop), .case__hero img { height: 96vw; }
   .case__hero.case__hero--short > picture, .case__hero.case__hero--short img { height: 84vw; }
-  .clients ul { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; justify-items: start; }
-  .clients img { height: 44px; }
-  .clients li:first-child img { height: 68px; }
-  .clients li:last-child img { height: 20px; }
   .pairfield { grid-template-columns: minmax(0, 1fr); }
   .subhead { flex-wrap: wrap; }
   .close { padding-bottom: 64vw; }

@@ -21,6 +21,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [x] Header and footer: glass, one-sided, more of the ARC mark
 - [x] Client pages: full brand feel, name, logo, pattern, Instagram, a short grid, very little text
 - [x] The eight website project pages: same treatment, each in its own brand
+- [x] Home: all client logos in a slow, continuous loop
 
 ## Later: needs time or new files
 

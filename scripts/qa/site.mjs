@@ -45,6 +45,18 @@ await test("photo viewer: open, arrow keys, close, focus returns", async (p) => 
   await p.waitForFunction(() => document.querySelector("[data-viewer-img]").naturalWidth > 900); await p.keyboard.press("Escape"); assert(await p.evaluate(() => document.activeElement.matches("[data-shot]")));
 });
 await test("logo viewer shows ten marks", async (p) => { await go(p, "/work/brand-identity/"); assert.equal(await p.locator("[data-mark]").count(), 10); await p.locator("[data-mark]").first().click(); await p.keyboard.press("ArrowLeft"); assert.equal(await p.locator("[data-mark-count]").textContent(), "10 of 10"); });
+await test("client logos loop without a seam, pause on hover and work by keyboard", async (p) => {
+  await go(p, "/"); const x = () => p.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector(".clients__track")).transform).m41);
+  await p.locator(".clients").scrollIntoViewIfNeeded();
+  const r = await p.evaluate(() => { const [a, b] = [...document.querySelectorAll(".clients ul")].map((u) => u.getBoundingClientRect()); const t = document.querySelector(".clients__track"); return { same: Math.abs(a.width - b.width) < 1, joined: Math.abs(a.right - b.left) < 1, fills: a.width >= innerWidth, hidden: document.querySelectorAll(".clients ul")[1].inert, links: document.querySelectorAll(".clients ul:not([inert]) a").length, runs: getComputedStyle(t).animationIterationCount, page: document.documentElement.scrollWidth <= innerWidth }; });
+  assert.deepEqual(r, { same: true, joined: true, fills: true, hidden: true, links: 12, runs: "infinite", page: true });
+  const a = await x(); await p.waitForTimeout(400); assert(await x() < a, "moves");
+  await p.locator(".clients__view").hover(); const b = await x(); await p.waitForTimeout(300); assert.equal(await x(), b);
+  await p.mouse.move(5, 5); await p.locator(".clients a").first().focus(); for (let i = 0; i < 11; i++) await p.keyboard.press("Tab");
+  assert(await p.evaluate(() => { const q = document.activeElement.getBoundingClientRect(); return document.activeElement.pathname === "/work/nuanse/" && q.left >= 0 && q.right <= innerWidth; }), "focused logo is on screen");
+  await p.evaluate(() => document.querySelector("[data-motion-toggle]").click());
+  assert.deepEqual(await p.evaluate(() => { const t = document.querySelector(".clients__track"); return [getComputedStyle(t).animationName, getComputedStyle(t.children[1]).display, [...t.children[0].children].every((l) => { const q = l.getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth; })]; }), ["none", "none", true]);
+}, { reducedMotion: "no-preference" });
 await test("Cub & Co colourways work by click and arrow key", async (p) => {
   await go(p, "/work/brand-identity/"); const s = p.locator(".bk-swatch"); assert.equal(await s.count(), 13); await s.nth(3).click(); assert.equal(await s.nth(3).getAttribute("aria-pressed"), "true");
   await p.keyboard.press("ArrowRight"); assert.equal(await s.nth(4).getAttribute("aria-pressed"), "true");

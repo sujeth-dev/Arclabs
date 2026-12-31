@@ -36,7 +36,10 @@ function recordTile(r, { span = 4, ratio = "3/2", level = 3 } = {}) {
 }
 
 /* ------------------------------------------------------------------ Home */
-const clientLogos = [["melukote", "Melukote Cafe", "melukote-cafe", 240, 240], ["tesorio", "Tesorio, The Sourdough Pizza Kitchen", "tesorio", 714, 240], ["nook-43", "Nook 43", "nook-43", 670, 240], ["quarter-stories", "Quarter Stories Bar & Kitchen", "quarter-stories", 900, 111]];
+/* One-tone logos, [file, page, width, height, height on the page], sized so each carries the same weight. */
+const clientLogos = [["tesorio", "tesorio", 476, 160, 56], ["the-possah", "the-possah", 453, 77, 38], ["melukote", "melukote-cafe", 160, 160, 74], ["velmont", "velmont", 1000, 112, 28], ["fitness-garage", "fitness-garage", 557, 160, 54], ["nook-43", "nook-43", 447, 160, 56], ["zingara", "zingara", 178, 160, 66], ["quarter-stories", "quarter-stories", 900, 111, 36], ["lmf", "lmf", 167, 160, 72], ["aivora-india", "aivora-india", 558, 160, 54], ["assetly", "assetly", 173, 160, 50], ["nuanse", "nuanse", 111, 160, 58]];
+/* The row is printed twice so the loop has no seam; the copy is hidden from keyboards and screen readers. */
+const logoRow = (copy) => `<ul role="list"${copy ? ' aria-hidden="true" inert' : ""}>${clientLogos.map(([f, s, w, h, size]) => `<li><a href="/work/${s}/"${copy ? ' tabindex="-1"' : ""}><img src="/assets/clients/mono/${f}.webp" alt="${copy ? "" : esc(bySlug(s).name)}" width="${w}" height="${h}" style="--h:${size}" fetchpriority="low" decoding="async"></a></li>`).join("")}</ul>`;
 const steps = [["Discover", "Your business, your customers and the real problem."], ["Plan", "What to make, in what order, and how we will know it worked."], ["Create &amp; Build", "Designed, shot, written and built by one team."], ["Improve &amp; Grow", "Keep what works, change what doesn’t, and do more of it."]];
 /* The steps sit on the curve from the ARC mark, repeated. */
 const arcade = `<svg class="steps__arc" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">${[[0, 330, 95], [330, 660, 118], [660, 1000, 150]].map(([a, b, h]) => { const w = b - a, y = 160, t = y - h; return `<path pathLength="1" d="M${a} ${y}C${a + w * 0.15} ${y - h * 0.6} ${a + w * 0.317} ${t} ${a + w / 2} ${t}S${b - w * 0.15} ${y - h * 0.6} ${b} ${y}"/>`; }).join("")}</svg>`;
@@ -69,7 +72,7 @@ const home = {
   </div>
 </section>
 
-<section class="clients" aria-label="Current clients"><div class="wrap"><p>Working with</p><ul role="list">${clientLogos.map(([f, n, s, w, h]) => `<li><a href="/work/${s}/"><img src="/assets/clients/${f}.webp" alt="${esc(n)}" width="${w}" height="${h}" loading="lazy" decoding="async"></a></li>`).join("")}</ul></div></section>
+<section class="clients" aria-labelledby="clients-title"><div class="wrap"><h2 class="clients__title" id="clients-title">Brands we work with</h2></div><div class="clients__view"><div class="clients__track">${logoRow()}${logoRow(true)}</div></div></section>
 
 <section class="section flip" id="work" aria-labelledby="work-title"><span id="lab" class="anchor"></span><div class="wrap">
   <div class="head"><h2 class="l" id="work-title">Work you can<br>walk into.</h2><p>${btn("/work/", "See all work", true)}</p></div>

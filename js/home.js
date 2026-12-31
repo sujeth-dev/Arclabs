@@ -18,3 +18,7 @@ if (location.pathname === "/") {
 const open = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } };
 addEventListener("hashchange", open);
 open();
+
+/* After keyboard focus leaves the logo row, it goes back to its place and moves on. */
+const row = document.querySelector(".clients__view");
+row?.addEventListener("focusout", (e) => { if (!row.contains(e.relatedTarget)) row.scrollLeft = 0; });

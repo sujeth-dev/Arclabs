@@ -2,6 +2,14 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Moving client logos
+
+**Requested by the owner:** all client logos on Home in a continuous, endless loop.
+
+**Done:** the four still logos are now all twelve clients in one tone, moving slowly without a seam. Each logo opens that client's page. The row pauses while the pointer is on it, returns to its start for keyboard users, and stands still in rows when motion is reduced. The first paint now respects the system motion setting, so the row does not change shape while loading. The one-tone files come from `scripts/media/client-logos.mjs`.
+
+**Validation:** viewed at 1440, 768 and 390 pixels in both themes, and with motion reduced. `npm run check` passes (639 internal references). Behaviour 40/40 with a new test for the loop; its first run failed because the test had reduced motion on, and the test was corrected. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit and script size pass. Lighthouse mobile: Home 99, About 100, Tesorio 99, layout shift 0.
+
 ## 2026-12-31 - Final checks and documents
 
 **Reviewed:** every check in `README.md`, run on the finished branch, and the project documents.

@@ -136,7 +136,7 @@ export function page({ path, title, description, og = "home", body, scripts = []
 <link rel="preload" href="/assets/fonts/${font}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="/css/styles.css">
-${css.map((c) => `<link rel="stylesheet" href="/css/${c}.css">\n`).join("")}<script>(function(d){var t;try{t=localStorage.getItem("arc-theme")}catch(e){}d.dataset.theme=t==="light"?"light":"dark";d.classList.add("js","motion")})(document.documentElement)</script>
+${css.map((c) => `<link rel="stylesheet" href="/css/${c}.css">\n`).join("")}<script>(function(d){var t;try{t=localStorage.getItem("arc-theme")}catch(e){}d.dataset.theme=t==="light"?"light":"dark";d.classList.add("js");matchMedia("(prefers-reduced-motion:reduce)").matches||d.classList.add("motion")})(document.documentElement)</script>
 <script type="module" src="/js/main.js"></script>
 ${scripts.map((s) => `<script type="module" src="/js/${s}.js"></script>\n`).join("")}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
