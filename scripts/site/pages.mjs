@@ -7,7 +7,7 @@ import { logos } from "../../data/logos.js";
 import { films, stills } from "../../data/media.js";
 import { contact } from "../../js/config.js";
 import { esc, icon, arrow, out, btn, pic, loop, reel, media, chips, closing, crumbs } from "./parts.mjs";
-import { card, banner, curve, brandCover, brandFont, clientCard, clientGround } from "./cards.mjs";
+import { art, card, banner, curve, brandCover, brandFont, clientCard, clientGround } from "./cards.mjs";
 
 const exhibits = (await readFile("scripts/site/brand-exhibits.html", "utf8")).replace(/\r\n/g, "\n");
 const logoMotion = (await readFile("scripts/site/logo-motion.svg", "utf8")).replace(/\r\n/g, "\n").trim();
@@ -26,9 +26,11 @@ function tile(w, { span = 6, ratio = "3/2", sizes, level = 3, id = "", eager = f
   <div class="tile__text"><h${level} class="title"><a href="${caseHref(w)}">${esc(w.name)}</a>${status(w.status)}</h${level}><p>${esc(w.line)}</p>${chips(w.scope.slice(0, 3))}</div>
 </article>`;
 }
+/* Earlier work without a clean picture shows an ARC pattern instead. */
+const recordMedia = (r) => r.art ? art(r.art, 1200, 375) : `<img src="${r.image.src}" alt="${esc(r.image.alt)}" loading="lazy" decoding="async" width="${r.image.w}" height="${r.image.h}">`;
 function recordTile(r, { span = 4, ratio = "3/2", level = 3 } = {}) {
   return `<article class="tile tile--record" style="--span:${span};--ratio:${ratio}" data-types="${r.types.join(" ")}" data-sector="${r.sector}">
-  <div class="tile__media"><img src="${r.image.src}" alt="${esc(r.image.alt)}" loading="lazy" decoding="async" width="${r.image.w || 940}" height="${r.image.h || 840}"></div>
+  <div class="tile__media">${recordMedia(r)}</div>
   <div class="tile__text"><h${level} class="title"><a href="${r.href}">${esc(r.name)}</a>${r.status === "Earlier work" ? '<span class="status">Earlier work</span>' : ""}</h${level}><p>${esc(r.line)}</p>${chips([r.kind])}</div>
 </article>`;
 }
@@ -167,7 +169,7 @@ const socialReels = [
   { film: "nook-43/brownie-reel", title: "Gone, Nook 43", alt: "Reel: a walnut brownie disappears bite by bite" },
   { film: "tesorio/kombucha", title: "Kombucha, three ways, Tesorio", alt: "Reel: three kombucha bottles on a wooden bar" },
 ];
-const socialPosts = [["tesorio/post-garden", "Tesorio post: Pull up a chair, showing the garden tables"], ["quarter-stories/poster-2027", "New Year poster for Quarter Stories"], ["nook-43/ig-corner", "Nook 43 post: It started with a corner"], ["tesorio/poster-cupcake", "Christmas poster for Tesorio: a cupcake with a gift tag"], ["nook-43/poster-latte", "Nook 43 poster: a latte"], ["tesorio/post-oven", "Tesorio post: Brick by brick, showing the domed oven"], ["tesorio/poster-goat", "Pizza poster for Tesorio in yellow and red"], ["quarter-stories/poster-ribbon", "Christmas poster for Quarter Stories: a gold ribbon tree"]];
+const socialPosts = [["tesorio/post-garden", "Tesorio post: Pull up a chair, showing the garden tables"], ["quarter-stories/poster-2027", "New Year poster for Quarter Stories"], ["nook-43/ig-corner", "Nook 43 post: It started with a corner"], ["tesorio/poster-shake", "Tesorio poster: a cheesecake shake on pink"], ["nook-43/poster-latte", "Nook 43 poster: a latte"], ["tesorio/post-oven", "Tesorio post: Brick by brick, showing the domed oven"], ["tesorio/poster-goat", "Pizza poster for Tesorio in yellow and red"], ["quarter-stories/poster-ribbon", "Christmas poster for Quarter Stories: a gold ribbon tree"]];
 const earlier = {
   svojas: { text: "Jewellery needs to be seen up close, then worn and styled. We planned the content around the pieces and the occasions people buy for, with a path from the post to the store.", links: [["Svojas on Instagram", "https://www.instagram.com/svojas.co/"], ["Visit the store", "https://www.svojasshop.in/"]] },
   "iconic-bengaluru": { text: "A content collaboration with a Bengaluru discovery page, featuring local places, food and city life.", links: [["Iconic Bengaluru on Instagram", "https://www.instagram.com/iconicbengaluru/"]] },
@@ -182,7 +184,7 @@ const social = {
 <section class="section flip" id="brands" aria-labelledby="brands-title"><div class="wrap"><h2 class="l" id="brands-title">Current clients.</h2><div class="tiles">${["melukote-cafe", "tesorio", "nook-43", "quarter-stories"].map((s) => tile(bySlug(s))).join("")}</div></div></section>
 <section class="section" id="reels" aria-labelledby="reels-title"><div class="wrap"><h2 class="l" id="reels-title">Reels.</h2><div class="reels reels--grid">${socialReels.map(reel).join("")}</div><p class="caption">Shown without sound.</p></div></section>
 <section class="section section--tight" aria-labelledby="earlier-title"><div class="wrap"><h2 class="l" id="earlier-title">Earlier work and collaborations.</h2>
-${records.filter((r) => r.types.includes("social")).map((r) => `<article class="earlier" id="${r.slug}"><div class="earlier__media"><img src="${r.image.src}" alt="${esc(r.image.alt)}" width="${r.image.w}" height="${r.image.h}" loading="lazy" decoding="async"></div><div><h3 class="title">${esc(r.name)}</h3><p class="muted">${esc(r.kind)}</p><p>${earlier[r.slug].text}</p><ul class="plainlist" role="list">${earlier[r.slug].links.map(([l, u]) => `<li>${out(u, l)}</li>`).join("")}</ul></div></article>`).join("\n")}
+${records.filter((r) => r.types.includes("social")).map((r) => `<article class="earlier" id="${r.slug}"><div class="earlier__media">${recordMedia(r)}</div><div><h3 class="title">${esc(r.name)}</h3><p class="muted">${esc(r.kind)}</p><p>${earlier[r.slug].text}</p><ul class="plainlist" role="list">${earlier[r.slug].links.map(([l, u]) => `<li>${out(u, l)}</li>`).join("")}</ul></div></article>`).join("\n")}
 </div></section>
 <section class="section section--tight" aria-labelledby="related-title"><div class="wrap"><h2 class="vh" id="related-title">Related services</h2><ul class="sectors" role="list">
 <li id="campaigns"><a href="/creators-rush/"><span class="expert__name">Creators and communities</span><span class="expert__line">Launches, events and offers that go beyond your own page.</span>${arrow}</a></li>
@@ -234,7 +236,7 @@ const brand = {
 <div class="tiles">${records.filter((r) => r.types.includes("brand")).map((r) => recordTile({ ...r, href: `#${r.slug}` }, { span: 6, level: 2 })).join("")}</div></div></section>
 ${exhibits}
 <section class="section" aria-labelledby="venues-title"><div class="wrap"><h2 class="l" id="venues-title">Brands we help run.</h2><p class="lead">For these clients we design the menus, guidelines and campaigns around a mark they already own or are building with us.</p>
-<div class="tiles">${[["quarter-stories", "quarter-stories/crest", "The Quarter Stories crest on its maroon fan pattern", 7, "7/5"], ["nook-43", "nook-43/menu-day-evening", "Evening menu designs for Nook 43 on a rust check", 5, "1/1"], ["tesorio", "tesorio/dictionary-kannada", "A Tesorio dictionary post in Kannada", 5, "1/1"], ["lmf", "lmf/board", "LMF brand board", 7, "7/5"]].map(([s, still, alt, span, ratio]) => tile(bySlug(s), { span, ratio, cover: { still, alt } })).join("")}</div></div></section>
+<div class="tiles">${[["nook-43", "nook-43/menu-evening", "Evening menu designs for Nook 43 on a rust check", 7, "7/5"], ["quarter-stories", "quarter-stories/crest", "The Quarter Stories crest on its maroon fan pattern", 5, "1/1"], ["tesorio", "tesorio/dictionary-kannada", "A Tesorio dictionary post in Kannada", 5, "1/1"], ["lmf", "lmf/board", "LMF brand board", 7, "7/5"]].map(([s, still, alt, span, ratio]) => tile(bySlug(s), { span, ratio, cover: { still, alt } })).join("")}</div></div></section>
 <section class="section flip" id="logos" aria-labelledby="logos-title"><div class="wrap"><h2 class="l" id="logos-title">Ten marks.</h2>
 <div class="marks">${logos.map((l) => `<figure class="mark" id="mark-${l.slug}"><a href="/assets/logos/${l.slug}.webp" style="background:${l.bg}" data-mark aria-label="View the ${esc(l.name)} logo"><img src="/assets/logos/${l.slug}.webp" width="${l.width}" height="${l.height}" alt="${esc(l.name)} logo" loading="lazy" decoding="async"></a><figcaption>${esc(l.name)}</figcaption></figure>`).join("")}</div></div></section>
 <dialog class="viewer" data-mark-viewer aria-label="Logo"><div class="viewer__bar"><p data-mark-title></p><button class="btn btn--sm btn--ghost" type="button" data-mark-close>Close</button></div><div class="viewer__stage" data-mark-stage><img src="${blank}" alt="" width="500" height="500"></div><div class="viewer__bar"><button class="btn btn--sm btn--ghost" type="button" data-mark-prev>Previous</button><span data-mark-count></span><button class="btn btn--sm btn--ghost" type="button" data-mark-next>Next</button></div></dialog>

@@ -13,7 +13,7 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - [x] 9. Motion: smooth, purposeful, and still when reduced motion is on
 - [x] 10. Search: titles, descriptions, headings, internal links, structured data and share images
 - [x] 11. Speed on the main pages: mobile performance 95 or higher, nothing jumping while loading
-- [ ] 11a. Image and media audit, requested by the owner: look at every picture, poster, film and logo in use; list what to keep, replace or remove, taking off pages anything that is even slightly off; finish with a list of the new image sets needed. Files stay in the repository until the owner approves deleting them.
+- [x] 11a. Image and media audit, requested by the owner: look at every picture, poster, film and logo in use; list what to keep, replace or remove, taking off pages anything that is even slightly off; finish with a list of the new image sets needed. Files stay in the repository until the owner approves deleting them.
 - [ ] 12. Final full run of every check in `README.md`, then update `REDESIGN-PLAN.md`, `TODO.md` and `HANDOFF.md`
 
 ## Review changes
@@ -37,3 +37,5 @@ One item per round, checked at 1440, 768 and 390 pixels in both themes. Results 
 - Is there paid ads or search work we may show on Performance Marketing and Google Setup & SEO? Both pages use posters and websites for now.
 - What are the Instagram names for Nook 43 and Quarter Stories? Their pages have no Instagram button until these are confirmed.
 - Read the nineteen service descriptions on the Services page and confirm each one is something ARC Labs offers.
+- Read `MEDIA-AUDIT.md`: send the image sets listed there, and say whether the unused pictures may be deleted.
+- The logo grid shows a mark named "Smith and Wesson", which is also a well-known registered company name. Confirm the project behind it, or we take that mark down before release.

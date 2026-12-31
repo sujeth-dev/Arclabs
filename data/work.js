@@ -228,11 +228,11 @@ export const work = [
 
 /* Work without its own case page. It lives in full on a collection page. */
 export const records = [
-  { slug: "cub-and-co", name: "Cub & Co", types: ["brand"], sector: "retail", kind: "Kidswear", status: "Completed", line: "A full identity in thirteen colourways, from swing tag to storefront.", href: "/work/brand-identity/#cub-and-co", image: { src: "/assets/brand-kits/cub-preview.webp", alt: "Cub & Co brand identity applications" } },
+  { slug: "cub-and-co", name: "Cub & Co", types: ["brand"], sector: "retail", kind: "Kidswear", status: "Completed", line: "A full identity in thirteen colourways, with patterns, tags and packaging.", href: "/work/brand-identity/#cub-and-co", image: { src: "/assets/brand-kits/cub-preview.webp", alt: "Cub & Co brand identity applications" } },
   { slug: "sandune", name: "SanDune", types: ["brand"], sector: "retail", kind: "Fashion", status: "Completed", line: "A line system that runs from the logo to the packaging.", href: "/work/brand-identity/#sandune", image: { src: "/assets/brand-kits/sandune-preview.webp", alt: "SanDune brand identity applications" } },
   { slug: "svojas", name: "Svojas", types: ["social"], sector: "retail", kind: "Jewellery", status: "Earlier work", line: "Jewellery seen up close, then worn and styled.", href: "/work/social-campaigns/#svojas", image: { src: "/assets/growth/svojas-posts.webp", alt: "Three Svojas posts: a quote card, a model wearing gold earrings and an arm cuff, and the brand sign" } },
-  { slug: "iconic-bengaluru", name: "Iconic Bengaluru", types: ["social"], sector: "hospitality", kind: "City discovery page", status: "Earlier work", line: "Local places, food and city life.", href: "/work/social-campaigns/#iconic-bengaluru", image: { src: "/assets/growth/iconic-bengaluru-posts.webp", alt: "Three Iconic Bengaluru posts: a video offer, a sleeper train and a cafe in JP Nagar" } },
-  { slug: "the-shallot-kitchen", name: "The Shallot Kitchen", types: ["social"], sector: "hospitality", kind: "Restaurant", status: "Earlier work", line: "Short food videos for a Bengaluru restaurant.", href: "/work/social-campaigns/#the-shallot-kitchen", image: { src: "/assets/growth/the-shallot-kitchen-posts.webp", alt: "Three posts by The Shallot Kitchen showing the outlet and plates of biryani" } },
+  { slug: "iconic-bengaluru", name: "Iconic Bengaluru", types: ["social"], sector: "hospitality", kind: "City discovery page", status: "Earlier work", line: "Local places, food and city life.", href: "/work/social-campaigns/#iconic-bengaluru", art: "local" },
+  { slug: "the-shallot-kitchen", name: "The Shallot Kitchen", types: ["social"], sector: "hospitality", kind: "Restaurant", status: "Earlier work", line: "Short food videos for a Bengaluru restaurant.", href: "/work/social-campaigns/#the-shallot-kitchen", art: "rings" },
 ];
 
 export const bySlug = (slug) => work.find((w) => w.slug === slug);

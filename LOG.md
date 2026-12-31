@@ -2,6 +2,16 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2026-12-31 - Image and media audit
+
+**Reviewed:** every picture, poster, film and logo shown on the 29 indexed pages, with its file size and the largest size it is drawn at. The full result, with the image sets needed, is in `MEDIA-AUDIT.md`.
+
+**Found and fixed:** Brand Identity showed unfinished template pieces ("Photo placeholder", "handle to confirm", empty brackets). It now keeps the strongest finished pieces and is 3,900 pixels shorter on desktop. Working notes are cropped off the SanDune and Nook 43 artwork. Social & Campaigns swaps a Tesorio poster whose offer ends today, and two sets of small Instagram screenshots give way to ARC patterns. The Nook 43 table film has a better cover. No file was deleted.
+
+**Check changed:** the Brand Identity test expected more than ten sections. Five were removed on purpose, so it now expects the exact sections of each exhibit and fails if unfinished artwork or placeholder text returns.
+
+**Validation:** changed pages viewed at 1440, 768 and 390 pixels, with both themes covered across those widths. `npm run check` passes (629 internal references). Behaviour 39/39. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes. Lighthouse mobile: Brand Identity, Social, Photography and Work all 99, layout shift 0.
+
 ## 2026-12-31 - Speed review
 
 **Reviewed:** loading speed, page weight and layout shift on all 29 indexed pages with mobile throttling, run locally.

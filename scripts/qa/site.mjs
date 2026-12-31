@@ -47,7 +47,11 @@ await test("photo viewer: open, arrow keys, close, focus returns", async (p) => 
 await test("logo viewer shows ten marks", async (p) => { await go(p, "/work/brand-identity/"); assert.equal(await p.locator("[data-mark]").count(), 10); await p.locator("[data-mark]").first().click(); await p.keyboard.press("ArrowLeft"); assert.equal(await p.locator("[data-mark-count]").textContent(), "10 of 10"); });
 await test("Cub & Co colourways work by click and arrow key", async (p) => {
   await go(p, "/work/brand-identity/"); const s = p.locator(".bk-swatch"); assert.equal(await s.count(), 13); await s.nth(3).click(); assert.equal(await s.nth(3).getAttribute("aria-pressed"), "true");
-  await p.keyboard.press("ArrowRight"); assert.equal(await s.nth(4).getAttribute("aria-pressed"), "true"); assert(await p.evaluate(() => { const r = [...document.querySelectorAll("[data-bk-reveal]")]; return r.length > 10; }));
+  await p.keyboard.press("ArrowRight"); assert.equal(await s.nth(4).getAttribute("aria-pressed"), "true");
+  // Both exhibits are complete, and artwork with unfinished template text stays off the page.
+  assert.deepEqual(await p.evaluate(() => [".bk-cub", ".bk-sand"].map((c) => document.querySelectorAll(`${c} [data-bk-reveal]`).length)), [4, 6]);
+  assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll(".bk-exhibition img")].map((i) => i.getAttribute("src")).filter((u) => /care-label|thank-you-card|business-card|story-9x16|post-square|carousel-cover|pack-label|pack-tag|social-avatar|social-campaign|store-[dm]/.test(u))), []);
+  assert(!/\[ ?\w+ ?\]|placeholder/i.test(await p.locator(".bk-exhibition").innerText()));
 });
 await test("reels play on request with controls", async (p) => { await go(p, "/work/melukote-cafe/"); await p.locator("[data-reel]").first().click(); const v = p.locator(".reel video"); assert.equal(await v.count(), 1); assert(await v.evaluate((e) => e.controls && /dosa-reel\.mp4$/.test(e.src))); });
 await test("the Reduce motion switch stills everything and hides nothing", async (p) => {

@@ -78,6 +78,8 @@ export const stills = {
  },
  "nook-43/menu-day-evening": { "w": 1100, "h": 852, "widths": [ 480, 960, 1100 ]
  },
+ "nook-43/menu-evening": { "w": 1040, "h": 698, "widths": [ 480, 960, 1040 ]
+ },
  "nook-43/mural": { "w": 1600, "h": 2000, "widths": [ 480, 960, 1600 ]
  },
  "nook-43/poster-corner": { "w": 1080, "h": 1440, "widths": [ 480, 960, 1080 ]

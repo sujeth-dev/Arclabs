@@ -21,6 +21,13 @@ Object.assign(crops, {
   'social-posts':['marketing',456,0,1232,750],
   'social-story':['marketing',2554,0,422,750],
   'social-campaign':['marketing',3032,0,312,750],
+  // the finished artwork without the working notes under it
+  'mark-0-art':['marks',0,0,938,596],
+  'mark-2-art':['marks',2006,0,938,596],
+  'mark-4-art':['marks',1002,830,938,596],
+  'pack-mailer-art':['pack',2062,0,1282,539],
+  'pack-card-art':['pack2',0,0,840,424],
+  'pack-bag-art':['pack2',892,0,600,424],
 });
 for(const name of ['logo','type','lines','jackets','store-m','store-d-full',...Object.keys(crops)]) {
   const crop=crops[name];

@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { config } from "../../js/config.js";
 import { records } from "../../data/work.js";
 import { page } from "./parts.mjs";
-for (const r of records) { const m = await sharp("." + r.image.src).metadata(); r.image.w = m.width; r.image.h = m.height; }
+for (const r of records.filter((r) => r.image)) { const m = await sharp("." + r.image.src).metadata(); r.image.w = m.width; r.image.h = m.height; }
 const { pages, moved } = await import("./pages.mjs");
 const { graphFor } = await import("../seo.mjs");
 
