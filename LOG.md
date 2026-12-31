@@ -4,11 +4,11 @@ Dated entries: what was done, what was tested, what failed, the fix.
 
 ## 2026-12-31 - Speed review
 
-**Reviewed:** titles, descriptions, heading order, links between pages, structured data and share images on all 30 pages. Every page has one main heading, no skipped heading levels and its own title; structured data types suit each page.
+**Reviewed:** loading speed, page weight and layout shift on all 29 indexed pages with mobile throttling, run locally.
 
-**Found and fixed:** the twelve client share images showed photographs or screenshots, several cut mid-word, and now show the client's logo, colours and pattern over an ARC Labs strip; the six service descriptions all ended with the same sentence and now say what each service covers; no page content linked to About, and Home now does; the Home description is shorter (it was 175 characters).
+**Found:** no page below the target, so no page was changed. The heaviest download is the Home showreel (2.7 MB); it loads only as it comes into view and stays off when the visitor has data saving on.
 
-**Validation:** all share images viewed; the changed Home section viewed at 1440, 768 and 390 pixels. `npm run check` passes (688 internal references). Behaviour 39/39. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Search audit passes locally on 29 pages. Search results themselves cannot be judged before release.
+**Validation:** Lighthouse mobile performance is 98 to 100 on every page: Home 100, Services 100, Creators Rush 100, Work 99, About 100, Contact 99. Largest paint 1.5 to 2.3 seconds, blocking time 0, layout shift 0. A separate phone-sized check of 15 pages, scrolled to the end, also measured layout shift 0. First view is 87 to 312 KB on those pages. JavaScript is 5.9 to 11.5 KB compressed per page. `npm run check` passes and behaviour is 39/39. These are local results; the live site should be measured again after release.
 
 ## 2026-12-31 - Search and share images
 
