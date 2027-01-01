@@ -12,7 +12,7 @@ import sharp from "sharp";
 const small = async (png, base) => { const { width, height } = await sharp(png).metadata(); await sharp(png).resize({ width: Math.min(width, width > height ? 720 : 560) }).avif({ quality: 48 }).toFile(`${base}-poster-sm.avif`); };
 sharp.concurrency(2); sharp.cache(false);
 
-const { stills, films, reel } = await import(pathToFileURL("media/_raw/sources.mjs"));
+const { stills, films } = await import(pathToFileURL("media/_raw/sources.mjs"));
 const args = process.argv.slice(2), only = args.find((a) => !a.startsWith("--")), force = args.includes("--force") && !only; // a filter already redoes what it matches
 const has = (f) => stat(f).then(() => true, () => false);
 const ff = (a) => new Promise((ok, no) => {
@@ -74,28 +74,9 @@ await pool(films, 2, async (f) => {
   manifest.films[f.out] = { w: W, h: H, kb: Math.round(st.size / 1024) };
 });
 
-for (const [name, W, H] of [["reel/arc-showreel", 1280, 720], ["reel/arc-showreel-tall", 720, 900]]) {
+/* The Home film is edited and graded separately; only its size is recorded here. */
+for (const [name, W, H] of [["reel/arc-film", 1600, 900], ["reel/arc-film-tall", 720, 900]]) {
   const base = `media/work/${name}`;
-  if (force || (only && name.includes(only)) || !(await has(`${base}.mp4`))) {
-    await mkdir(dirname(base), { recursive: true });
-    const parts = [];
-    for (let i = 0; i < reel.length; i++) {
-      const s = reel[i], still = /\.(jpe?g|png)$/i.test(s.src), out = `media/_raw/seg${i}-${W}.mp4`, n = Math.round(s.d * 25);
-      const fy = s.fy ?? 0.5, fx = s.fx ?? 0.5;
-      const fit = `scale=${W * 1.0}:${H}:force_original_aspect_ratio=increase:flags=lanczos,crop=${W}:${H}:(iw-ow)*${fx}:(ih-oh)*${fy}`;
-      const vf = still
-        ? `scale=${W * 2}:${H * 2}:force_original_aspect_ratio=increase,crop=${W * 2}:${H * 2}:(iw-ow)*${fx}:(ih-oh)*${fy},zoompan=z='1+0.0016*on':d=${n}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${W}x${H}:fps=25`
-        : `${fit}${s.vf ? "," + s.vf : ""},fps=25`;
-      await ff([...(still ? [] : ["-ss", String(s.ss || 0)]), "-i", s.src, ...(still ? ["-frames:v", String(n)] : ["-t", String(s.d)]), "-an", "-vf", vf + ",setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "14", out]);
-      parts.push(out);
-    }
-    await writeFile("media/_raw/reel.txt", parts.map((p) => `file '${p.split("/").pop()}'`).join("\n"));
-    await ff(["-f", "concat", "-safe", "0", "-i", "media/_raw/reel.txt", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "1900k", "-bufsize", "3800k", "-movflags", "+faststart", `${base}.mp4`]);
-    await ff(["-i", `${base}.mp4`, "-frames:v", "1", "media/_raw/reelp.png"]);
-    await sharp("media/_raw/reelp.png").webp({ quality: 74 }).toFile(`${base}-poster.webp`); await sharp("media/_raw/reelp.png").avif({ quality: 50 }).toFile(`${base}-poster.avif`); await small("media/_raw/reelp.png", base);
-    for (const p of [...parts, "media/_raw/reelp.png"]) await rm(p);
-    console.log("reel", name);
-  }
   manifest.films[name] = { w: W, h: H, kb: Math.round((await stat(`${base}.mp4`)).size / 1024) };
 }
 const sort = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));

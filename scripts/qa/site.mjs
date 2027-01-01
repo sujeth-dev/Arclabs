@@ -73,6 +73,7 @@ await test("the Reduce motion switch stills everything and hides nothing", async
   assert.deepEqual(moving, []);
 }, { reducedMotion: "no-preference" });
 await test("loops stay still with reduced motion and offer Play", async (p) => { await go(p, "/"); assert.equal(await p.locator("video[src]").count(), 0); assert.equal((await p.locator(".reelwide [data-loop-toggle]").textContent()).trim(), "Play film"); });
+await test("phones get the tall showreel", async (p) => { await p.setViewportSize({ width: 390, height: 844 }); await go(p, "/"); await p.locator(".reelwide").scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector(".reelwide video").src.endsWith("arc-film-tall.mp4")); const b = await p.locator(".reelwide .loop").boundingBox(); assert.ok(b.height > b.width); }, { reducedMotion: "no-preference" });
 await test("the showreel loads only when it is near the screen", async (p) => { await go(p, "/"); await p.waitForTimeout(400); assert.equal(await p.locator("video[src]").count(), 0); await p.locator(".reelwide").scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector(".reelwide video").src); }, { reducedMotion: "no-preference" });
 for (const [from, to] of Object.entries({
   "/lab/": "/work/", "/lab/#web-projects": "/work/digital-experiences/", "/lab/#file-velmont": "/work/#file-velmont", "/lab/websites/": "/work/digital-experiences/", "/lab/logos/#mark-rose": "/work/brand-identity/#mark-rose",

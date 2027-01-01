@@ -97,7 +97,7 @@ const home = {
   <div class="rush__text"><h2 class="l" id="rush-title">Good stories travel further.</h2><p class="lead">Creators Rush matches your brand with people your customers already listen to.</p><p>We find the right creators, agree the terms, write the brief and run it through to the report. Pick a goal and see who carries it.</p><div class="actions">${btn("/creators-rush/", "See Creators Rush")}</div></div>
 </div></section>
 
-<section class="section" aria-labelledby="film-title"><div class="wrap"><div class="head"><h2 class="l" id="film-title">Shot where<br>it happens.</h2><p>${btn("/work/photography-film/", "See photography and film", true)}</p></div><div class="reelwide">${loop("reel/arc-showreel", { alt: "Our showreel, starting with a pizza leaving the wood-fired oven at Tesorio" })}</div><p class="caption">Filmed for Melukote Cafe, Tesorio, Nook 43 and Quarter Stories.</p></div></section>
+<section class="section" aria-labelledby="film-title"><div class="wrap"><div class="head"><h2 class="l" id="film-title">Shot where<br>it happens.</h2><p>${btn("/work/photography-film/", "See photography and film", true)}</p></div><div class="reelwide">${loop("reel/arc-film", { tall: "reel/arc-film-tall", alt: "Our showreel, starting with dosa batter being spread on the griddle at Melukote Cafe" })}</div><p class="caption">Filmed for Melukote Cafe, Tesorio and Quarter Stories.</p></div></section>
 
 <span id="approach" class="anchor"></span>
 ${process()}

@@ -33,7 +33,6 @@ Every picture, poster, film and logo shown on the site was viewed on 31 December
 | Melukote dosa reel cover | Cold colour and a bright, washed-out plate |
 | Nook 43 "It started with a corner" | Only 440 pixels wide |
 | Svojas strip | Instagram screenshot, small and cropped |
-| Home showreel | 1280 pixels wide, slightly soft on large screens |
 | Quarter Stories posters | All four are for Christmas and New Year |
 
 ## Image sets needed
@@ -48,7 +47,7 @@ Every picture, poster, film and logo shown on the site was viewed on 31 December
 8. **Logos:** larger files for LMF, The Possah and Assetly.
 9. **Earlier work:** two or three original posts each for Svojas, Iconic Bengaluru and The Shallot Kitchen, 1080 pixels wide, with permission to show them.
 10. **SanDune:** a finished store page and campaign image with real photographs, only if this project should show more.
-11. **ARC Labs:** the showreel at 1920 pixels wide. Photographs of the team at work are optional; none are invented or borrowed.
+11. **ARC Labs:** the original oven shot at Tesorio and new footage from Nook 43 for the showreel. Photographs of the team at work are optional; none are invented or borrowed.
 
 ## Not used on any page
 

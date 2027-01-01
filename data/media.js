@@ -216,9 +216,9 @@ export const films = {
  },
  "quarter-stories/welcome-reel": { "w": 720, "h": 1280, "kb": 3225
  },
- "reel/arc-showreel": { "w": 1280, "h": 720, "kb": 2711
+ "reel/arc-film": { "w": 1600, "h": 900, "kb": 4186
  },
- "reel/arc-showreel-tall": { "w": 720, "h": 900, "kb": 2167
+ "reel/arc-film-tall": { "w": 720, "h": 900, "kb": 2717
  },
  "tesorio/bocca": { "w": 960, "h": 720, "kb": 2180
  },

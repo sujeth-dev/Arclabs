@@ -18,16 +18,16 @@ export function pic(key, { alt = "", sizes = "100vw", eager = false, cls = "", r
   const mid = m.widths.includes(960) ? 960 : m.widths.at(-1);
   return `<picture${cls ? ` class="${cls}"` : ""}><source type="image/avif" srcset="${set("avif")}" sizes="${sizes}"><img src="/media/work/${key}-${mid}.webp" srcset="${set("webp")}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${ratio ? ` style="aspect-ratio:${ratio}"` : ""} ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
 }
-const poster = (key, alt, sizes) => {
+const poster = (key, alt, tall = "") => {
   const f = films[key];
   if (!f) throw new Error(`Missing film: ${key}`);
-  return `<picture><source type="image/avif" media="(max-width:759px)" srcset="/media/work/${key}-poster-sm.avif"><source type="image/avif" srcset="/media/work/${key}-poster.avif"><img src="/media/work/${key}-poster.webp" width="${f.w}" height="${f.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
+  return `<picture><source type="image/avif" media="(max-width:759px)" srcset="/media/work/${tall || key}-poster-sm.avif">${tall ? `<source type="image/webp" media="(max-width:759px)" srcset="/media/work/${tall}-poster.webp">` : ""}<source type="image/avif" srcset="/media/work/${key}-poster.avif"><img src="/media/work/${key}-poster.webp" width="${f.w}" height="${f.h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
 };
-/* A silent film loop: poster first, plays only while on screen, can be paused. */
-export function loop(key, { alt = "", eager = false } = {}) {
+/* A silent film loop: poster first, plays only while on screen, can be paused. `tall` is a separate phone cut. */
+export function loop(key, { alt = "", eager = false, tall = "" } = {}) {
   const f = films[key];
   if (!f) throw new Error(`Missing film: ${key}`);
-  return `<div class="loop" data-loop>${eager ? poster(key, alt).replace('loading="lazy" decoding="async"', 'fetchpriority="high"') : poster(key, alt)}<video muted loop playsinline preload="none" width="${f.w}" height="${f.h}" data-src="/media/work/${key}.mp4" aria-hidden="true" tabindex="-1"></video><button class="loop__btn" type="button" data-loop-toggle hidden><span class="vh">Pause film</span></button></div>`;
+  return `<div class="loop" data-loop>${eager ? poster(key, alt, tall).replace('loading="lazy" decoding="async"', 'fetchpriority="high"') : poster(key, alt, tall)}<video muted loop playsinline preload="none" width="${f.w}" height="${f.h}" data-src="/media/work/${key}.mp4"${tall ? ` data-src-tall="/media/work/${tall}.mp4"` : ""} aria-hidden="true" tabindex="-1"></video><button class="loop__btn" type="button" data-loop-toggle hidden><span class="vh">Pause film</span></button></div>`;
 }
 /* A reel: poster first, plays on request with controls. Works as a plain link without JS. */
 export function reel(r) {

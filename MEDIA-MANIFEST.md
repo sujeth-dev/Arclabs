@@ -176,5 +176,5 @@ What is in `media/work/` and where it is used. Source locations are kept private
 
 | File | Type | Used on |
 |---|---|---|
-| arc-showreel | film | / |
-| arc-showreel-tall | film | not used |
+| arc-film | film | / |
+| arc-film-tall | film | / (phones) |

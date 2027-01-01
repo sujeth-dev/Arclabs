@@ -2,6 +2,16 @@
 
 Dated entries: what was done, what was tested, what failed, the fix.
 
+## 2027-01-01 - New Home film
+
+**Requested by the owner:** replace the weak clips in the Home film and give it one colour look. After review: replace the pouring shot in the kitchen, steady the overhead dosa shot, and publish.
+
+**Done:** a new film of eight scenes, from the first dosa to the last pour, cut from the December shoots for Melukote Cafe and Quarter Stories with one oven shot from Tesorio. Phones now get their own tall cut. The two overhead shots are stabilised. The caption names the three clients shown; Nook 43 is not in this film. The files have new names, because browsers keep media for a week.
+
+**Validation:** viewed playing at 1440, 768 and 390 pixels in both themes. `npm run check` and the search audit pass. Behaviour 44/44, with a new test for the phone cut. Page, width and theme combinations 240/240. Axe: 76 states, no violations. Lighthouse mobile performance on Home: 99, layout shift 0.
+
+**Open:** the oven shot comes from a finished reel and is softer than the rest. Replace it when the original is available.
+
 ## 2026-12-31 - Quarter Stories pictures and film
 
 **Requested by the owner:** change the Christmas poster to the one with the tree in an ice glass, and use the supplied photograph and film in place of the food table and the plain pattern.

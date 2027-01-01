@@ -307,6 +307,7 @@ button.plain:hover { text-decoration: underline; text-underline-offset: .28em; }
 .hero__reel.is-away .hero__orbit { animation-play-state: paused; }
 @keyframes orbit { to { transform: rotate(calc(var(--at) + var(--turn))); } }
 .reelwide .loop { aspect-ratio: 16 / 9; }
+@media (max-width: 759.9px) { .reelwide .loop { aspect-ratio: 4 / 5; } }
 /* Client logos: one slow, endless row. Without motion they stand still and wrap. */
 .clients { padding-block: clamp(32px, 3.4vw, 56px); }
 .clients__title { font: inherit; color: var(--muted); margin-bottom: clamp(20px, 2vw, 32px); }
